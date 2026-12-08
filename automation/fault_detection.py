@@ -20,7 +20,7 @@ class FaultDetector:
 
         # Insufficient brightness only when the output
         # remains low and stable, not during normal transitions.
-        elif expected_brightness >= 0 and actual_brightness < expected_brightness * 0.7:
+        elif expected_brightness > 0 and actual_brightness < expected_brightness * 0.7:
 
             recent = brightness_history[-4:]
 
