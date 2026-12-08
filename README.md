@@ -24,13 +24,15 @@ Objectives
 
 Technologies Used
 
-Technology| Purpose
-Python| Core programming language
-YOLOv8| Object detection
-OpenCV| Video and frame processing
-Streamlit| Interactive monitoring dashboard
-Pandas| Traffic data handling
-CSV| Storing traffic analysis results
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| YOLOv8 | Object detection |
+| OpenCV | Video and frame processing |
+| Streamlit | Interactive monitoring dashboard |
+| Pandas | Traffic data handling |
+| CSV | Storing traffic analysis results |
+
 
 Key Features
 
@@ -83,8 +85,9 @@ The interactive dashboard provides:
 - Energy consumption and savings.
 - Processed video and fault records.
 
-Project Structure
+## Project Structure
 
+```text
 Smart-street-light-system/
 │
 ├── automation/
