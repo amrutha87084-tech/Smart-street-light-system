@@ -1,3 +1,4 @@
+
 class EnergyAnalyzer:
 
     def __init__(self, rated_power=100):
@@ -21,9 +22,9 @@ class EnergyAnalyzer:
         self.total_baseline_energy += baseline
 
         return {
-            "energy_consumed_kwh": round(energy, 4),
-            "normal_energy_kwh": round(baseline, 4),
-            "energy_saved_kwh": round(baseline - energy, 4)
+            "energy_consumed_kwh": round(energy, 8),
+            "normal_energy_kwh": round(baseline, 8),
+            "energy_saved_kwh": round(baseline - energy, 8)
         }
 
     def get_summary(self):
@@ -36,10 +37,10 @@ class EnergyAnalyzer:
         )
 
         return {
-            "total_energy_kwh": round(self.total_energy, 4),
+            "total_energy_kwh": round(self.total_energy, 8),
             "baseline_energy_kwh": round(
-                self.total_baseline_energy, 4
+                self.total_baseline_energy, 8
             ),
-            "total_energy_saved_kwh": round(saved, 4),
+            "total_energy_saved_kwh": round(saved, 8),
             "savings_percentage": round(savings_percentage, 2)
         }
