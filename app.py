@@ -35,24 +35,38 @@ st.sidebar.header("Simulation Settings")
 
 lighting = st.sidebar.radio(
     "Lighting Condition",
-    ["Night", "Day"]
+    ["Night", "Day"],
+    index=0,
+    key="lighting_condition"
 )
 
+st.sidebar.subheader("Fault Simulation")
+
 failure = st.sidebar.checkbox(
-    "Simulate complete light failure"
+    "Simulate complete light failure",
+    value=False,
+    key="fault_failure"
 )
 
 low_brightness = st.sidebar.checkbox(
-    "Simulate insufficient brightness"
+    "Simulate insufficient brightness",
+    value=False,
+    key="fault_low_brightness"
 )
 
 flickering = st.sidebar.checkbox(
-    "Simulate flickering"
+    "Simulate flickering",
+    value=False,
+    key="fault_flickering"
 )
 
 communication = st.sidebar.checkbox(
-    "Simulate communication failure"
+    "Simulate communication failure",
+    value=False,
+    key="fault_communication"
 )
+
+is_day = lighting == "Day"
 
 
 # VIDEO UPLOAD
@@ -83,7 +97,8 @@ if uploaded_file is not None:
                 temp.write(uploaded_file.getvalue())
                 video_path = temp.name
 
-            # Get video FPS
+            # VIDEO FPS
+
             capture = cv2.VideoCapture(video_path)
 
             fps = capture.get(cv2.CAP_PROP_FPS)
@@ -95,16 +110,15 @@ if uploaded_file is not None:
 
             frame_duration = 1 / (fps * 3600)
 
-            # Initialize modules
+            # INITIALIZE MODULES
+
             simulation = StreetlightSimulation()
             detector = FaultDetector()
             energy = EnergyAnalyzer(rated_power=100)
 
             brightness_history = []
 
-            is_day = lighting == "Day"
-
-            # LIVE DASHBOARD
+            # DASHBOARD
 
             st.subheader("Live Traffic and Streetlight Monitoring")
 
@@ -114,18 +128,26 @@ if uploaded_file is not None:
             pedestrian_display = col2.empty()
             density_display = col3.empty()
 
-            col4, col5, col6 = st.columns(3)
+            col4, col5, col6, col7 = st.columns(4)
 
             status_display = col4.empty()
             brightness_display = col5.empty()
-            energy_display = col6.empty()
+            target_display = col6.empty()
+            energy_display = col7.empty()
 
             frame_display = st.empty()
             fault_display = st.empty()
 
+            if is_day:
+                st.info("Day mode: Streetlights are switched OFF.")
+            else:
+                st.info("Night mode: Intelligent streetlight operation is enabled.")
+
             # FRAME UPDATE FUNCTION
 
             def update_dashboard(info):
+
+                # NORMAL BRIGHTNESS SIMULATION
 
                 result = simulation.simulate(
                     is_day,
@@ -134,46 +156,90 @@ if uploaded_file is not None:
                     info["traffic_density"]
                 )
 
-                target = result["target_brightness"]
-                actual = result["brightness"]
+                target = float(result["target_brightness"])
 
-                # Complete light failure
-                if failure and target > 0:
+                # IMPORTANT:
+                # In normal operation, actual brightness comes
+                # directly from the simulation.
+
+                actual = float(result["brightness"])
+
+                simulated_faults = []
+
+                # DAY MODE
+
+                if is_day:
 
                     actual = 0
 
-                # Insufficient brightness
+                # COMPLETE LIGHT FAILURE
+
+                elif failure and target > 0:
+
+                    actual = 0
+
+                    simulated_faults.append(
+                        "Complete Light Failure"
+                    )
+
+                # INSUFFICIENT BRIGHTNESS
+
                 elif low_brightness and target > 0:
 
                     actual = target * 0.5
 
-                # Flickering simulation
-                if flickering and target > 0:
-
-                    actual = (
-                        min(100, target + 20)
-                        if info["frame_number"] % 2 == 0
-                        else max(1, target - 20)
+                    simulated_faults.append(
+                        "Insufficient Brightness"
                     )
 
-                # Store brightness history
+                # FLICKERING
+
+                elif flickering and target > 0:
+
+                    if info["frame_number"] % 2 == 0:
+                        actual = min(100, target + 20)
+                    else:
+                        actual = max(0, target - 20)
+
+                    simulated_faults.append(
+                        "Streetlight Flickering"
+                    )
+
+                # COMMUNICATION FAILURE
+
+                if communication and not is_day:
+
+                    simulated_faults.append(
+                        "Communication Failure"
+                    )
+
+                actual = max(0.0, min(100.0, actual))
+
+                # BRIGHTNESS HISTORY
+
                 brightness_history.append(actual)
 
-                # Fault detection
+                # FAULT DETECTION
+
                 faults = detector.detect_faults(
                     actual,
                     target,
                     communication_ok=not communication,
-                    brightness_history=brightness_history[-10:]
+                    brightness_history=brightness_history[-10:],
+                    simulated_faults=simulated_faults
                 )
 
-                # Energy calculation
-                energy_result = energy.calculate_energy(
+                # ENERGY CALCULATION
+
+                energy.calculate_energy(
                     actual,
                     frame_duration
                 )
 
-                # Traffic metrics
+                energy_summary = energy.get_summary()
+
+                # TRAFFIC METRICS
+
                 vehicle_display.metric(
                     "Vehicles",
                     info["vehicle_count"]
@@ -189,23 +255,30 @@ if uploaded_file is not None:
                     info["traffic_density"]
                 )
 
-                # Streetlight metrics
+                # STREETLIGHT METRICS
+
                 status_display.metric(
                     "Streetlight Status",
                     "ON" if actual > 0 else "OFF"
                 )
 
                 brightness_display.metric(
-                    "Brightness",
+                    "Actual Brightness",
                     f"{actual:.1f}%"
+                )
+
+                target_display.metric(
+                    "Target Brightness",
+                    f"{target:.1f}%"
                 )
 
                 energy_display.metric(
                     "Energy Consumed",
-                    f"{energy_result['energy_consumed_kwh']:.8f} kWh"
+                    f"{energy_summary['total_energy_kwh']:.8f} kWh"
                 )
 
-                # Fault message
+                # FAULT MESSAGE
+
                 if faults:
 
                     fault_display.warning(
@@ -218,7 +291,8 @@ if uploaded_file is not None:
                         "No faults detected."
                     )
 
-                # Display processed frame
+                # LIVE PROCESSED FRAME
+
                 if info["frame_number"] % 5 == 0:
 
                     frame = cv2.cvtColor(
@@ -232,8 +306,11 @@ if uploaded_file is not None:
                         use_container_width=True
                     )
 
-                # Return brightness to video processor
-                return {"brightness": actual}
+                # RETURN ACTUAL BRIGHTNESS
+
+                return {
+                    "brightness": actual
+                }
 
             # PROCESS VIDEO
 
@@ -246,7 +323,7 @@ if uploaded_file is not None:
 
             st.success("Video processing completed!")
 
-            # CONVERT VIDEO TO H.264
+            # H.264 CONVERSION
 
             st.info("Preparing video for dashboard playback...")
 
@@ -284,18 +361,11 @@ if uploaded_file is not None:
             if os.path.exists(browser_output_path):
 
                 with open(browser_output_path, "rb") as video_file:
-
                     video_bytes = video_file.read()
 
                 st.video(
                     video_bytes,
                     format="video/mp4"
-                )
-
-            else:
-
-                st.warning(
-                    "Browser-compatible video was not found."
                 )
 
             # ENERGY ANALYSIS
@@ -307,7 +377,7 @@ if uploaded_file is not None:
             a, b, c = st.columns(3)
 
             a.metric(
-                "Energy Consumption",
+                "Total Energy Consumption",
                 f"{summary['total_energy_kwh']:.8f} kWh"
             )
 
@@ -354,5 +424,4 @@ if uploaded_file is not None:
         finally:
 
             if video_path and os.path.exists(video_path):
-
                 os.remove(video_path)

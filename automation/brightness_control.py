@@ -1,4 +1,13 @@
-def calculate_brightness(is_day, vehicle_count, pedestrian_count, traffic_density):
+
+def calculate_brightness(
+    is_day,
+    vehicle_count,
+    pedestrian_count,
+    traffic_density
+):
+    """
+    Calculate the target brightness based on traffic conditions.
+    """
 
     if is_day:
         return 0
@@ -12,30 +21,65 @@ def calculate_brightness(is_day, vehicle_count, pedestrian_count, traffic_densit
 
     if density == "high":
         return 100
+
     elif density == "medium":
         return 70
-    else:
-        return 40
+
+    return 40
 
 
-def smooth_brightness(current, target, step=5):
+def smooth_brightness(
+    current,
+    target,
+    delta_time=1 / 25,
+    rise_rate=90,
+    fall_rate=120
+):
+    """
+    Smoothly adjust brightness using elapsed time.
+
+    rise_rate and fall_rate are percentage points per second.
+    """
 
     if current < target:
-        current = min(current + step, target)
+        current = min(
+            current + rise_rate * delta_time,
+            target
+        )
+
     elif current > target:
-        current = max(current - step, target)
+        current = max(
+            current - fall_rate * delta_time,
+            target
+        )
 
-    return current
+    return round(current, 2)
 
 
-def update_brightness(current, is_day, vehicle_count,
-                      pedestrian_count, traffic_density):
+def update_brightness(
+    current,
+    is_day,
+    vehicle_count,
+    pedestrian_count,
+    traffic_density,
+    delta_time=1 / 25
+):
+    """
+    Calculate and smoothly update brightness.
+    """
 
     target = calculate_brightness(
-        is_day, vehicle_count, pedestrian_count, traffic_density
+        is_day,
+        vehicle_count,
+        pedestrian_count,
+        traffic_density
     )
 
-    brightness = smooth_brightness(current, target)
+    brightness = smooth_brightness(
+        current,
+        target,
+        delta_time
+    )
 
     return {
         "status": "ON" if brightness > 0 else "OFF",

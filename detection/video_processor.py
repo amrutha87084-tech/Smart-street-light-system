@@ -20,18 +20,13 @@ def apply_streetlight_glow(frame, brightness, previous_glow=None):
         upper_region = gray[:int(height * 0.75), :]
 
         _, mask = cv2.threshold(
-            upper_region,
-            220,
-            255,
-            cv2.THRESH_BINARY
+            upper_region, 220, 255, cv2.THRESH_BINARY
         )
 
         kernel = np.ones((3, 3), np.uint8)
 
         mask = cv2.morphologyEx(
-            mask,
-            cv2.MORPH_OPEN,
-            kernel
+            mask, cv2.MORPH_OPEN, kernel
         )
 
         contours, _ = cv2.findContours(
@@ -83,7 +78,6 @@ def apply_streetlight_glow(frame, brightness, previous_glow=None):
             255
         ).astype(np.uint8)
 
-    # Smooth glow between consecutive frames
     if previous_glow is not None:
 
         glow_layer = cv2.addWeighted(
@@ -94,10 +88,7 @@ def apply_streetlight_glow(frame, brightness, previous_glow=None):
             0
         )
 
-    result = cv2.add(
-        frame,
-        glow_layer
-    )
+    result = cv2.add(frame, glow_layer)
 
     return result, glow_layer
 
@@ -136,173 +127,188 @@ def process_video(video_path, on_frame=None):
         cap.release()
         raise ValueError("Unable to create the output video.")
 
-    csv_file = open(
-        csv_path,
-        "w",
-        newline="",
-        encoding="utf-8"
-    )
-
-    csv_writer = csv.writer(csv_file)
-
-    csv_writer.writerow([
-        "Frame Number",
-        "Vehicle Count",
-        "Pedestrian Count",
-        "Traffic Density"
-    ])
-
     previous_glow = None
 
     try:
 
-        while True:
+        with open(
+            csv_path,
+            "w",
+            newline="",
+            encoding="utf-8"
+        ) as csv_file:
 
-            ret, frame = cap.read()
+            csv_writer = csv.writer(csv_file)
 
-            if not ret:
-                break
+            csv_writer.writerow([
+                "Frame Number",
+                "Vehicle Count",
+                "Pedestrian Count",
+                "Traffic Density",
+                "Streetlight Brightness"
+            ])
 
-            frame_number += 1
+            while True:
 
-            detections = detect_objects(frame)
+                ret, frame = cap.read()
 
-            vehicle_count = 0
-            pedestrian_count = 0
+                if not ret:
+                    break
 
-            for item in detections:
+                frame_number += 1
 
-                label = item["label"]
-                confidence = item["confidence"]
+                detections = detect_objects(frame)
 
-                x1, y1, x2, y2 = item["box"]
+                vehicle_count = 0
+                pedestrian_count = 0
 
-                if label == "person":
-                    pedestrian_count += 1
+                for item in detections:
+
+                    label = item["label"]
+                    confidence = item["confidence"]
+
+                    x1, y1, x2, y2 = item["box"]
+
+                    if label == "person":
+                        pedestrian_count += 1
+                    else:
+                        vehicle_count += 1
+
+                    cv2.rectangle(
+                        frame,
+                        (x1, y1),
+                        (x2, y2),
+                        (0, 255, 0),
+                        2
+                    )
+
+                    cv2.putText(
+                        frame,
+                        f"{label} {confidence:.2f}",
+                        (x1, max(y1 - 10, 20)),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.6,
+                        (0, 255, 0),
+                        2
+                    )
+
+                total = vehicle_count + pedestrian_count
+
+                if total <= 2:
+                    density = "Low"
+                elif total <= 5:
+                    density = "Medium"
                 else:
-                    vehicle_count += 1
+                    density = "High"
+
+                cv2.putText(
+                    frame,
+                    f"Vehicles: {vehicle_count} | People: {pedestrian_count}",
+                    (20, 35),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7,
+                    (255, 255, 255),
+                    2
+                )
+
+                traffic_info = {
+                    "frame_number": frame_number,
+                    "vehicle_count": vehicle_count,
+                    "pedestrian_count": pedestrian_count,
+                    "traffic_density": density,
+                    "processed_frame": frame
+                }
+
+                callback_result = {}
+
+                if on_frame is not None:
+                    callback_result = on_frame(traffic_info) or {}
+
+                brightness = float(
+                    callback_result.get("brightness", 0)
+                )
+
+                brightness = max(0, min(100, brightness))
+
+                # Print brightness diagnostics for first 10 frames
+                if frame_number <= 10:
+                    print(
+                        f"Frame {frame_number}: "
+                        f"Callback brightness = {brightness}%"
+                    )
+
+                # Save traffic and brightness information
+
+                csv_writer.writerow([
+                    frame_number,
+                    vehicle_count,
+                    pedestrian_count,
+                    density,
+                    brightness
+                ])
+
+                # Apply streetlight glow
+
+                frame, previous_glow = apply_streetlight_glow(
+                    frame,
+                    brightness,
+                    previous_glow
+                )
+
+                # Brightness information panel
 
                 cv2.rectangle(
                     frame,
-                    (x1, y1),
-                    (x2, y2),
-                    (0, 255, 0),
-                    2
+                    (width - 310, 10),
+                    (width - 10, 65),
+                    (30, 30, 30),
+                    -1
                 )
 
                 cv2.putText(
                     frame,
-                    f"{label} {confidence:.2f}",
-                    (x1, max(y1 - 10, 20)),
+                    f"Streetlight Brightness: {brightness:.1f}%",
+                    (width - 300, 45),
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.6,
-                    (0, 255, 0),
+                    (0, 255, 255),
                     2
                 )
 
-            total = vehicle_count + pedestrian_count
+                # Brightness bar
 
-            if total <= 2:
-                density = "Low"
-            elif total <= 5:
-                density = "Medium"
-            else:
-                density = "High"
+                bar_x = width - 300
+                bar_y = 75
+                bar_width = 280
 
-            cv2.putText(
-                frame,
-                f"Vehicles: {vehicle_count} | People: {pedestrian_count}",
-                (20, 35),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (255, 255, 255),
-                2
-            )
+                cv2.rectangle(
+                    frame,
+                    (bar_x, bar_y),
+                    (bar_x + bar_width, bar_y + 12),
+                    (100, 100, 100),
+                    -1
+                )
 
-            traffic_info = {
-                "frame_number": frame_number,
-                "vehicle_count": vehicle_count,
-                "pedestrian_count": pedestrian_count,
-                "traffic_density": density,
-                "processed_frame": frame
-            }
+                filled_width = int(
+                    bar_width * brightness / 100
+                )
 
-            csv_writer.writerow([
-                frame_number,
-                vehicle_count,
-                pedestrian_count,
-                density
-            ])
+                if filled_width > 0:
 
-            callback_result = {}
+                    cv2.rectangle(
+                        frame,
+                        (bar_x, bar_y),
+                        (bar_x + filled_width, bar_y + 12),
+                        (0, 255, 255),
+                        -1
+                    )
 
-            if on_frame is not None:
-                callback_result = on_frame(traffic_info) or {}
-
-            brightness = float(
-                callback_result.get("brightness", 0)
-            )
-
-            brightness = max(0, min(100, brightness))
-
-            # Apply temporally smoothed streetlight glow
-            frame, previous_glow = apply_streetlight_glow(
-                frame,
-                brightness,
-                previous_glow
-            )
-
-            # Brightness information panel
-            cv2.rectangle(
-                frame,
-                (width - 310, 10),
-                (width - 10, 65),
-                (30, 30, 30),
-                -1
-            )
-
-            cv2.putText(
-                frame,
-                f"Streetlight Brightness: {brightness:.1f}%",
-                (width - 300, 45),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
-                (0, 255, 255),
-                2
-            )
-
-            # Brightness bar
-            bar_x = width - 300
-            bar_y = 75
-            bar_width = 280
-
-            cv2.rectangle(
-                frame,
-                (bar_x, bar_y),
-                (bar_x + bar_width, bar_y + 12),
-                (100, 100, 100),
-                -1
-            )
-
-            filled_width = int(
-                bar_width * brightness / 100
-            )
-
-            cv2.rectangle(
-                frame,
-                (bar_x, bar_y),
-                (bar_x + filled_width, bar_y + 12),
-                (0, 255, 255),
-                -1
-            )
-
-            out.write(frame)
+                out.write(frame)
 
     finally:
 
         cap.release()
         out.release()
-        csv_file.close()
 
     print("Video processing completed!")
     print("Output video:", output_path)
