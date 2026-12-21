@@ -24,15 +24,14 @@ Objectives
 
 Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| YOLOv8 | Object detection |
-| OpenCV | Video and frame processing |
-| Streamlit | Interactive monitoring dashboard |
-| Pandas | Traffic data handling |
-| CSV | Storing traffic analysis results |
-
+| Technology | Purpose                          |
+| ---------- | -------------------------------- |
+| Python     | Core programming language        |
+| YOLOv8     | Object detection                 |
+| OpenCV     | Video and frame processing       |
+| Streamlit  | Interactive monitoring dashboard |
+| Pandas     | Traffic data handling            |
+| CSV        | Storing traffic analysis results |
 
 Key Features
 
@@ -102,7 +101,11 @@ Smart-street-light-system/
 │   └── video_processor.py
 │
 ├── input_videos/
-│   └── road_traffic.mp4
+│   ├── empty_road.mp4
+│   ├── low_traffic.mp4
+│   ├── high_to_medium_traffic.mp4
+│   ├── cctv_road.mp4
+│   └── Complete_light_failure.mp4
 │
 ├── output/
 │   ├── processed_traffic.mp4
@@ -188,3 +191,4 @@ The Smart Streetlight Automation and Fault Detection System demonstrates how art
 
 Project: Smart Streetlight Automation and Fault Detection System
 Repository: "GitHub Repository" (https://github.com/amrutha87084-tech/Smart-street-light-system)
+```

@@ -1,7 +1,7 @@
 
 from detection.video_processor import process_video
 
-VIDEO_PATH = "input_videos/road_traffic.mp4"
+VIDEO_PATH = "input_videos/low_traffic.mp4"
 
 def show_traffic(info):
     print(

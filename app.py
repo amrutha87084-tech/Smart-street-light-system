@@ -153,7 +153,8 @@ if uploaded_file is not None:
                     is_day,
                     info["vehicle_count"],
                     info["pedestrian_count"],
-                    info["traffic_density"]
+                    info["traffic_density"],
+                    delta_time=1 / fps
                 )
 
                 target = float(result["target_brightness"])
@@ -222,9 +223,10 @@ if uploaded_file is not None:
                 # FAULT DETECTION
 
                 faults = detector.detect_faults(
+                    "SL-001",
                     actual,
                     target,
-                    communication_ok=not communication,
+                    communication_ok=not (communication and not is_day),
                     brightness_history=brightness_history[-10:],
                     simulated_faults=simulated_faults
                 )
@@ -232,6 +234,7 @@ if uploaded_file is not None:
                 # ENERGY CALCULATION
 
                 energy.calculate_energy(
+                    "SL1",
                     actual,
                     frame_duration
                 )
@@ -274,7 +277,7 @@ if uploaded_file is not None:
 
                 energy_display.metric(
                     "Energy Consumed",
-                    f"{energy_summary['total_energy_kwh']:.8f} kWh"
+                    f"{energy_summary['total']['total_energy_kwh']:.8f} kWh"
                 )
 
                 # FAULT MESSAGE
@@ -373,22 +376,23 @@ if uploaded_file is not None:
             st.subheader("⚡ Energy Analysis")
 
             summary = energy.get_summary()
+            total_summary = summary["total"]
 
             a, b, c = st.columns(3)
 
             a.metric(
                 "Total Energy Consumption",
-                f"{summary['total_energy_kwh']:.8f} kWh"
+                f"{total_summary['total_energy_kwh']:.8f} kWh"
             )
 
             b.metric(
                 "Estimated Energy Saved",
-                f"{summary['total_energy_saved_kwh']:.8f} kWh"
+                f"{total_summary['total_energy_saved_kwh']:.8f} kWh"
             )
 
             c.metric(
                 "Energy Savings",
-                f"{summary['savings_percentage']:.2f}%"
+                f"{total_summary['savings_percentage']:.2f}%"
             )
 
             # FAULT RECORDS

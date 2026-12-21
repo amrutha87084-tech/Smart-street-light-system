@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['streetlight']
+
+roboflow:
+  workspace: amruthas-workspace-llg17
+  project: streetlight-detection-r0fnr
+  version: 2
+  license: Platform Dataset License 1.0
+  url: https://universe.roboflow.com/amruthas-workspace-llg17/streetlight-detection-r0fnr/dataset/2
