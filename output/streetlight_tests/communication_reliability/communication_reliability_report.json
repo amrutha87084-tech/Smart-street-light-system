@@ -1,0 +1,846 @@
+{
+    "fps": 24,
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "total_frames": 2160,
+    "total_checks": 45,
+    "passed_checks": 45,
+    "test_results": [
+        {
+            "test_name": "Normal communication",
+            "total_frames": 240,
+            "configured_failures": [],
+            "expected_events": [],
+            "actual_events": [],
+            "event_details": [],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 20,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 120,
+                "total_missed": 0
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Single missing heartbeat",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SR1",
+                    2.0,
+                    2.5
+                ]
+            ],
+            "expected_events": [],
+            "actual_events": [],
+            "event_details": [],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 19,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 1,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 119,
+                "total_missed": 1
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Two missing heartbeats",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SR1",
+                    2.0,
+                    3.0
+                ]
+            ],
+            "expected_events": [],
+            "actual_events": [],
+            "event_details": [],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 18,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 2,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 118,
+                "total_missed": 2
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Prolonged communication interruption",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SR1",
+                    2.0,
+                    10.0
+                ]
+            ],
+            "expected_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    72
+                ]
+            ],
+            "actual_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    72
+                ]
+            ],
+            "event_details": [
+                {
+                    "light_id": "SR1",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 48,
+                    "confirmed_frame": 72,
+                    "time_seconds": 3.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                }
+            ],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 168,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "COMMUNICATION FAILURE",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 4,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 16,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 104,
+                "total_missed": 16
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Interrupted recovery",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SR1",
+                    2.0,
+                    5.0
+                ],
+                [
+                    "SR1",
+                    5.5,
+                    7.0
+                ]
+            ],
+            "expected_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    72
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "actual_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    72
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "event_details": [
+                {
+                    "light_id": "SR1",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 48,
+                    "confirmed_frame": 72,
+                    "time_seconds": 3.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR1",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 168,
+                    "confirmed_frame": 180,
+                    "time_seconds": 7.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                }
+            ],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 108,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 11,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 9,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 111,
+                "total_missed": 9
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Successful communication recovery",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SR1",
+                    2.0,
+                    7.0
+                ]
+            ],
+            "expected_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    72
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "actual_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    72
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "event_details": [
+                {
+                    "light_id": "SR1",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 48,
+                    "confirmed_frame": 72,
+                    "time_seconds": 3.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR1",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 168,
+                    "confirmed_frame": 180,
+                    "time_seconds": 7.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                }
+            ],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 108,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 10,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 10,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 110,
+                "total_missed": 10
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Multiple disconnected streetlights",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SL1",
+                    2.0,
+                    5.0
+                ],
+                [
+                    "SR2",
+                    3.0,
+                    7.0
+                ]
+            ],
+            "expected_events": [
+                [
+                    "SL1",
+                    "FAULT",
+                    72
+                ],
+                [
+                    "SR2",
+                    "FAULT",
+                    96
+                ],
+                [
+                    "SL1",
+                    "RECOVERY",
+                    132
+                ],
+                [
+                    "SR2",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "actual_events": [
+                [
+                    "SL1",
+                    "FAULT",
+                    72
+                ],
+                [
+                    "SR2",
+                    "FAULT",
+                    96
+                ],
+                [
+                    "SL1",
+                    "RECOVERY",
+                    132
+                ],
+                [
+                    "SR2",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "event_details": [
+                {
+                    "light_id": "SL1",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 48,
+                    "confirmed_frame": 72,
+                    "time_seconds": 3.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR2",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 72,
+                    "confirmed_frame": 96,
+                    "time_seconds": 4.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SL1",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 120,
+                    "confirmed_frame": 132,
+                    "time_seconds": 5.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR2",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 168,
+                    "confirmed_frame": 180,
+                    "time_seconds": 7.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                }
+            ],
+            "failure_frames": {
+                "SL1": 60,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 84,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 14,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 20,
+                    "SR2": 12,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 6,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 8,
+                    "SR3": 0
+                },
+                "total_sent": 106,
+                "total_missed": 14
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Repeated communication failures",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SR1",
+                    1.0,
+                    3.0
+                ],
+                [
+                    "SR1",
+                    5.0,
+                    7.0
+                ]
+            ],
+            "expected_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    48
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    84
+                ],
+                [
+                    "SR1",
+                    "FAULT",
+                    144
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "actual_events": [
+                [
+                    "SR1",
+                    "FAULT",
+                    48
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    84
+                ],
+                [
+                    "SR1",
+                    "FAULT",
+                    144
+                ],
+                [
+                    "SR1",
+                    "RECOVERY",
+                    180
+                ]
+            ],
+            "event_details": [
+                {
+                    "light_id": "SR1",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 24,
+                    "confirmed_frame": 48,
+                    "time_seconds": 2.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR1",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 72,
+                    "confirmed_frame": 84,
+                    "time_seconds": 3.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR1",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 120,
+                    "confirmed_frame": 144,
+                    "time_seconds": 6.0,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SR1",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 168,
+                    "confirmed_frame": 180,
+                    "time_seconds": 7.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                }
+            ],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 72,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 20,
+                    "SR1": 12,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 8,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 112,
+                "total_missed": 8
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        },
+        {
+            "test_name": "Missing heartbeat from startup",
+            "total_frames": 240,
+            "configured_failures": [
+                [
+                    "SL3",
+                    0.0,
+                    4.0
+                ]
+            ],
+            "expected_events": [
+                [
+                    "SL3",
+                    "FAULT",
+                    36
+                ],
+                [
+                    "SL3",
+                    "RECOVERY",
+                    108
+                ]
+            ],
+            "actual_events": [
+                [
+                    "SL3",
+                    "FAULT",
+                    36
+                ],
+                [
+                    "SL3",
+                    "RECOVERY",
+                    108
+                ]
+            ],
+            "event_details": [
+                {
+                    "light_id": "SL3",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "start_frame": 12,
+                    "confirmed_frame": 36,
+                    "time_seconds": 1.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                },
+                {
+                    "light_id": "SL3",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "start_frame": 96,
+                    "confirmed_frame": 108,
+                    "time_seconds": 4.5,
+                    "source": "SIMULATED IOT HEARTBEAT"
+                }
+            ],
+            "failure_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 72,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "final_status": {
+                "SL1": "CONNECTED",
+                "SL2": "CONNECTED",
+                "SL3": "CONNECTED",
+                "SR1": "CONNECTED",
+                "SR2": "CONNECTED",
+                "SR3": "CONNECTED"
+            },
+            "heartbeat_statistics": {
+                "sent_heartbeats": {
+                    "SL1": 20,
+                    "SL2": 20,
+                    "SL3": 12,
+                    "SR1": 20,
+                    "SR2": 20,
+                    "SR3": 20
+                },
+                "missed_heartbeats": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 8,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "total_sent": 112,
+                "total_missed": 8
+            },
+            "validation": {
+                "Expected events detected": true,
+                "Correct final disconnected lights": true,
+                "Correct final communication statuses": true,
+                "No premature recovery": true,
+                "Heartbeat accounting correct": true
+            },
+            "passed": true
+        }
+    ],
+    "final_result": "PASS"
+}

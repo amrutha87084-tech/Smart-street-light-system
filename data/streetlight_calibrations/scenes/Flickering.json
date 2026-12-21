@@ -1,0 +1,77 @@
+{
+    "video_name": "Flickering.mp4",
+    "fps": 24.0,
+    "total_frames": 240,
+    "duration": 10.0,
+    "total_scenes": 1,
+    "successful_scenes": 1,
+    "failed_scenes": 0,
+    "scenes": [
+        {
+            "scene_id": 1,
+            "start_frame": 0,
+            "end_frame": 239,
+            "total_frames": 240,
+            "start_time": 0.0,
+            "end_time": 10.0,
+            "duration": 10.0,
+            "calibration_success": true,
+            "calibration_message": "Six provisional streetlights selected using adaptive horizontal ordering. Visual validation required.",
+            "validation_status": "VISUAL VALIDATION REQUIRED",
+            "sampled_frames": 10,
+            "total_tracks": 9,
+            "accepted_candidates": 9,
+            "rejected_candidates": 0,
+            "lights": {
+                "SL1": {
+                    "x": 0.20331873263952865,
+                    "y": 0.04665531792900053,
+                    "confidence": 0.8185404479503632,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR1": {
+                    "x": 0.7644663864711545,
+                    "y": 0.05376649441579395,
+                    "confidence": 0.8188040614128113,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL2": {
+                    "x": 0.30530894477412385,
+                    "y": 0.13066051594881833,
+                    "confidence": 0.7917053818702697,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR2": {
+                    "x": 0.5420268760537201,
+                    "y": 0.13122283544500504,
+                    "confidence": 0.7981119871139526,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL3": {
+                    "x": 0.3267218697745845,
+                    "y": 0.1602857023103466,
+                    "confidence": 0.6366024792194367,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR3": {
+                    "x": 0.4778738363733831,
+                    "y": 0.15618234498730263,
+                    "confidence": 0.7978627920150757,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                }
+            }
+        }
+    ]
+}

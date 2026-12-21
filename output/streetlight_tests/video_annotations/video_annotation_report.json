@@ -1,0 +1,220 @@
+{
+    "total_checks": 53,
+    "passed_checks": 53,
+    "failed_checks": 0,
+    "final_result": "PASS",
+    "checks": [
+        {
+            "check": "Preview saved: 00_original_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Valid annotated frame",
+            "passed": true
+        },
+        {
+            "check": "Annotations modify output frame",
+            "passed": true
+        },
+        {
+            "check": "All six streetlight glow states available",
+            "passed": true
+        },
+        {
+            "check": "All six glow values initialized at 40%",
+            "passed": true
+        },
+        {
+            "check": "Original frame unchanged",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 01_normal_night.jpg",
+            "passed": true
+        },
+        {
+            "check": "Valid complete failure annotation",
+            "passed": true
+        },
+        {
+            "check": "SL1 artificial glow immediately zero",
+            "passed": true
+        },
+        {
+            "check": "Other five streetlights remain at 40%",
+            "passed": true
+        },
+        {
+            "check": "SL1 critical colour selected",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 02_complete_light_failure.jpg",
+            "passed": true
+        },
+        {
+            "check": "Dimming changes smoothly",
+            "passed": true
+        },
+        {
+            "check": "SR2 glow settles near 20%",
+            "passed": true
+        },
+        {
+            "check": "SR2 warning colour selected",
+            "passed": true
+        },
+        {
+            "check": "Other five lights remain unaffected",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 03_insufficient_brightness.jpg",
+            "passed": true
+        },
+        {
+            "check": "Intentional flickering preserved",
+            "passed": true
+        },
+        {
+            "check": "Other five lights remain stable",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 04_flickering_low_phase.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 05_flickering_high_phase.jpg",
+            "passed": true
+        },
+        {
+            "check": "Communication failure uses critical colour",
+            "passed": true
+        },
+        {
+            "check": "Communication failure does not force light OFF",
+            "passed": true
+        },
+        {
+            "check": "Valid communication failure annotation",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 06_communication_failure.jpg",
+            "passed": true
+        },
+        {
+            "check": "SL2 retains both active fault names",
+            "passed": true
+        },
+        {
+            "check": "Critical colour takes priority",
+            "passed": true
+        },
+        {
+            "check": "Three faults across two streetlights",
+            "passed": true
+        },
+        {
+            "check": "Valid simultaneous fault annotation",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 07_simultaneous_faults.jpg",
+            "passed": true
+        },
+        {
+            "check": "Daytime clears previous glow history",
+            "passed": true
+        },
+        {
+            "check": "Daytime prevents all artificial glow",
+            "passed": true
+        },
+        {
+            "check": "Valid daytime annotation",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 08_day_mode.jpg",
+            "passed": true
+        },
+        {
+            "check": "Scene 1 glow initialized at 100%",
+            "passed": true
+        },
+        {
+            "check": "New scene ID correctly updated",
+            "passed": true
+        },
+        {
+            "check": "Previous scene glow history cleared",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 09_scene_change.jpg",
+            "passed": true
+        },
+        {
+            "check": "No glow generated for failed calibration",
+            "passed": true
+        },
+        {
+            "check": "No fabricated streetlight annotations",
+            "passed": true
+        },
+        {
+            "check": "Valid calibration failure annotation",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 10_calibration_failure.jpg",
+            "passed": true
+        },
+        {
+            "check": "All invalid positions safely rejected",
+            "passed": true
+        },
+        {
+            "check": "All six valid positions accepted",
+            "passed": true
+        },
+        {
+            "check": "Boundary coordinates safely clamped",
+            "passed": true
+        },
+        {
+            "check": "Missing brightness returns unavailable",
+            "passed": true
+        },
+        {
+            "check": "No fabricated glow for missing brightness",
+            "passed": true
+        },
+        {
+            "check": "Other five streetlights still rendered",
+            "passed": true
+        },
+        {
+            "check": "Valid annotation with missing brightness",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: 11_missing_brightness.jpg",
+            "passed": true
+        },
+        {
+            "check": "Original frame unchanged after all tests",
+            "passed": true
+        },
+        {
+            "check": "Reset clears glow history",
+            "passed": true
+        },
+        {
+            "check": "Reset clears active scene ID",
+            "passed": true
+        }
+    ]
+}

@@ -1,0 +1,209 @@
+{
+    "video_name": "cctv_road.mp4",
+    "fps": 30.0,
+    "total_frames": 617,
+    "duration": 20.566666666666666,
+    "total_scenes": 3,
+    "successful_scenes": 3,
+    "failed_scenes": 0,
+    "scenes": [
+        {
+            "scene_id": 1,
+            "start_frame": 0,
+            "end_frame": 29,
+            "total_frames": 30,
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "duration": 1.0,
+            "calibration_success": true,
+            "calibration_message": "Six provisional streetlights selected using adaptive horizontal ordering. Visual validation required.",
+            "validation_status": "VISUAL VALIDATION REQUIRED",
+            "sampled_frames": 10,
+            "total_tracks": 13,
+            "accepted_candidates": 9,
+            "rejected_candidates": 4,
+            "lights": {
+                "SL1": {
+                    "x": 0.22009719992583648,
+                    "y": 0.08759452867707448,
+                    "confidence": 0.8300180852413177,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR1": {
+                    "x": 0.7545360745124098,
+                    "y": 0.09509391664959896,
+                    "confidence": 0.8157853662967682,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL2": {
+                    "x": 0.3558688217738889,
+                    "y": 0.18228973564243717,
+                    "confidence": 0.8055598974227905,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR2": {
+                    "x": 0.6130525804915519,
+                    "y": 0.1843762026671086,
+                    "confidence": 0.7790753304958343,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL3": {
+                    "x": 0.39739402375131283,
+                    "y": 0.21058985897686694,
+                    "confidence": 0.776439779996872,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR3": {
+                    "x": 0.5265957184557646,
+                    "y": 0.25327897331205873,
+                    "confidence": 0.5372526407241821,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                }
+            }
+        },
+        {
+            "scene_id": 2,
+            "start_frame": 30,
+            "end_frame": 316,
+            "total_frames": 287,
+            "start_time": 1.0,
+            "end_time": 10.566666666666666,
+            "duration": 9.566666666666666,
+            "calibration_success": true,
+            "calibration_message": "Six provisional streetlights selected using adaptive horizontal ordering. Visual validation required.",
+            "validation_status": "VISUAL VALIDATION REQUIRED",
+            "sampled_frames": 10,
+            "total_tracks": 16,
+            "accepted_candidates": 10,
+            "rejected_candidates": 6,
+            "lights": {
+                "SL1": {
+                    "x": 0.18013399232108637,
+                    "y": 0.13416574549974258,
+                    "confidence": 0.8401126444339753,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR1": {
+                    "x": 0.7938419917844376,
+                    "y": 0.13311482074370443,
+                    "confidence": 0.8305808246135712,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL2": {
+                    "x": 0.33093922093229466,
+                    "y": 0.18939106753680496,
+                    "confidence": 0.7540920913219452,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR2": {
+                    "x": 0.6511476804625314,
+                    "y": 0.18860521276625627,
+                    "confidence": 0.8482838869094849,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL3": {
+                    "x": 0.390384557112208,
+                    "y": 0.2113257084930292,
+                    "confidence": 0.700622171163559,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR3": {
+                    "x": 0.5862618176442271,
+                    "y": 0.21576463866932122,
+                    "confidence": 0.5387969672679901,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                }
+            }
+        },
+        {
+            "scene_id": 3,
+            "start_frame": 317,
+            "end_frame": 616,
+            "total_frames": 300,
+            "start_time": 10.566666666666666,
+            "end_time": 20.566666666666666,
+            "duration": 10.0,
+            "calibration_success": true,
+            "calibration_message": "Six provisional streetlights selected using adaptive horizontal ordering. Visual validation required.",
+            "validation_status": "VISUAL VALIDATION REQUIRED",
+            "sampled_frames": 10,
+            "total_tracks": 15,
+            "accepted_candidates": 11,
+            "rejected_candidates": 4,
+            "lights": {
+                "SL1": {
+                    "x": 0.23907659278725682,
+                    "y": 0.1787407687518387,
+                    "confidence": 0.8397974908351898,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR1": {
+                    "x": 0.7426397323608398,
+                    "y": 0.18105644800672974,
+                    "confidence": 0.7858724892139435,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL2": {
+                    "x": 0.3580194365303471,
+                    "y": 0.2979159574628375,
+                    "confidence": 0.8390945672988892,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR2": {
+                    "x": 0.5749043230740529,
+                    "y": 0.2954287046169138,
+                    "confidence": 0.7878142356872558,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SL3": {
+                    "x": 0.38818392843570354,
+                    "y": 0.32841653065701404,
+                    "confidence": 0.5987949430942535,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                },
+                "SR3": {
+                    "x": 0.528186017162395,
+                    "y": 0.3278003389366501,
+                    "confidence": 0.8049292087554931,
+                    "visibility": 1.0,
+                    "observations": 10,
+                    "selection_status": "STABLE CANDIDATE"
+                }
+            }
+        }
+    ]
+}

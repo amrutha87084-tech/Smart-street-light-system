@@ -1,0 +1,85 @@
+{
+    "video": "input_videos\\Flickering.mp4",
+    "fps": 24.0,
+    "total_frames": 240,
+    "flickering_events": [
+        {
+            "scene_id": 1,
+            "light_id": "SL2",
+            "event_type": "FAULT",
+            "status": "FLICKERING",
+            "start_frame": 54,
+            "confirmed_frame": 85,
+            "time_seconds": 3.542,
+            "brightness": 50.7,
+            "baseline": 53.07,
+            "frequency_hz": 2.0
+        },
+        {
+            "scene_id": 1,
+            "light_id": "SL2",
+            "event_type": "RECOVERY",
+            "status": "NORMAL",
+            "start_frame": 168,
+            "confirmed_frame": 191,
+            "time_seconds": 7.958,
+            "brightness": 53.77,
+            "baseline": 53.07,
+            "frequency_hz": 2.0
+        }
+    ],
+    "other_brightness_events": [],
+    "confirmed_flickering_frames": {
+        "SL1": 0,
+        "SL2": 106,
+        "SL3": 0,
+        "SR1": 0,
+        "SR2": 0,
+        "SR3": 0
+    },
+    "maximum_cycles": {
+        "SL1": 0,
+        "SL2": 6,
+        "SL3": 0,
+        "SR1": 0,
+        "SR2": 0,
+        "SR3": 0
+    },
+    "maximum_frequency": {
+        "SL1": 0.0,
+        "SL2": 2.0,
+        "SL3": 0.0,
+        "SR1": 0.0,
+        "SR2": 0.0,
+        "SR3": 0.0
+    },
+    "final_flickering_status": {
+        "SL1": "NO FLICKERING",
+        "SL2": "NO FLICKERING",
+        "SL3": "NO FLICKERING",
+        "SR1": "NO FLICKERING",
+        "SR2": "NO FLICKERING",
+        "SR3": "NO FLICKERING"
+    },
+    "final_brightness_status": {
+        "SL1": "NORMAL",
+        "SL2": "NORMAL",
+        "SL3": "NORMAL",
+        "SR1": "NORMAL",
+        "SR2": "NORMAL",
+        "SR3": "NORMAL"
+    },
+    "validation": {
+        "Frame count": true,
+        "Baseline established": true,
+        "SL2 flickering automatically detected": true,
+        "SL2 frequency approximately 2 Hz": true,
+        "SL2 recovery automatically detected": true,
+        "Other five lights have no flickering": true,
+        "No incorrect sustained brightness faults": true,
+        "All six lights free from flickering at end": true,
+        "All six lights have normal brightness at end": true,
+        "Fault and recovery previews saved": true
+    },
+    "final_result": "PASS"
+}

@@ -1,0 +1,269 @@
+{
+    "video": "input_videos\\Flickering.mp4",
+    "fps": 24.0,
+    "total_frames": 240,
+    "low_threshold": 0.6,
+    "high_threshold": 0.8,
+    "streetlight_analysis": {
+        "SL1": {
+            "minimum_brightness": 160.99,
+            "maximum_brightness": 168.91,
+            "maximum_reduction": 3.04,
+            "low_frames": 0,
+            "high_frames": 229,
+            "intermediate_frames": 0,
+            "total_transitions": 0,
+            "falling_edges": 0,
+            "rising_edges": 0,
+            "estimated_frequency": 0.0,
+            "longest_low_duration": 0.0,
+            "transition_details": []
+        },
+        "SL2": {
+            "minimum_brightness": 12.35,
+            "maximum_brightness": 54.94,
+            "maximum_reduction": 76.73,
+            "low_frames": 60,
+            "high_frames": 169,
+            "intermediate_frames": 0,
+            "total_transitions": 20,
+            "falling_edges": 10,
+            "rising_edges": 10,
+            "estimated_frequency": 2.0,
+            "longest_low_duration": 0.25,
+            "transition_details": [
+                {
+                    "frame": 54,
+                    "time": 2.25,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 12.39,
+                    "relative_brightness": 23.35
+                },
+                {
+                    "frame": 60,
+                    "time": 2.5,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 50.84,
+                    "relative_brightness": 95.8
+                },
+                {
+                    "frame": 66,
+                    "time": 2.75,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 12.49,
+                    "relative_brightness": 23.53
+                },
+                {
+                    "frame": 72,
+                    "time": 3.0,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 50.4,
+                    "relative_brightness": 94.97
+                },
+                {
+                    "frame": 78,
+                    "time": 3.25,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 12.53,
+                    "relative_brightness": 23.61
+                },
+                {
+                    "frame": 84,
+                    "time": 3.5,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 50.78,
+                    "relative_brightness": 95.68
+                },
+                {
+                    "frame": 90,
+                    "time": 3.75,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 12.52,
+                    "relative_brightness": 23.59
+                },
+                {
+                    "frame": 96,
+                    "time": 4.0,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 51.28,
+                    "relative_brightness": 96.63
+                },
+                {
+                    "frame": 102,
+                    "time": 4.25,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 12.67,
+                    "relative_brightness": 23.87
+                },
+                {
+                    "frame": 108,
+                    "time": 4.5,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 52.37,
+                    "relative_brightness": 98.68
+                },
+                {
+                    "frame": 114,
+                    "time": 4.75,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 13.18,
+                    "relative_brightness": 24.84
+                },
+                {
+                    "frame": 120,
+                    "time": 5.0,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 53.92,
+                    "relative_brightness": 101.6
+                },
+                {
+                    "frame": 126,
+                    "time": 5.25,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 13.41,
+                    "relative_brightness": 25.27
+                },
+                {
+                    "frame": 132,
+                    "time": 5.5,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 54.1,
+                    "relative_brightness": 101.94
+                },
+                {
+                    "frame": 138,
+                    "time": 5.75,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 13.22,
+                    "relative_brightness": 24.91
+                },
+                {
+                    "frame": 144,
+                    "time": 6.0,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 53.76,
+                    "relative_brightness": 101.3
+                },
+                {
+                    "frame": 150,
+                    "time": 6.25,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 13.34,
+                    "relative_brightness": 25.14
+                },
+                {
+                    "frame": 156,
+                    "time": 6.5,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 53.77,
+                    "relative_brightness": 101.32
+                },
+                {
+                    "frame": 162,
+                    "time": 6.75,
+                    "from": "HIGH",
+                    "to": "LOW",
+                    "brightness": 13.16,
+                    "relative_brightness": 24.8
+                },
+                {
+                    "frame": 168,
+                    "time": 7.0,
+                    "from": "LOW",
+                    "to": "HIGH",
+                    "brightness": 53.81,
+                    "relative_brightness": 101.39
+                }
+            ]
+        },
+        "SL3": {
+            "minimum_brightness": 47.34,
+            "maximum_brightness": 63.96,
+            "maximum_reduction": 23.14,
+            "low_frames": 0,
+            "high_frames": 199,
+            "intermediate_frames": 30,
+            "total_transitions": 0,
+            "falling_edges": 0,
+            "rising_edges": 0,
+            "estimated_frequency": 0.0,
+            "longest_low_duration": 0.0,
+            "transition_details": []
+        },
+        "SR1": {
+            "minimum_brightness": 156.51,
+            "maximum_brightness": 163.88,
+            "maximum_reduction": 2.49,
+            "low_frames": 0,
+            "high_frames": 229,
+            "intermediate_frames": 0,
+            "total_transitions": 0,
+            "falling_edges": 0,
+            "rising_edges": 0,
+            "estimated_frequency": 0.0,
+            "longest_low_duration": 0.0,
+            "transition_details": []
+        },
+        "SR2": {
+            "minimum_brightness": 52.28,
+            "maximum_brightness": 56.8,
+            "maximum_reduction": 6.06,
+            "low_frames": 0,
+            "high_frames": 229,
+            "intermediate_frames": 0,
+            "total_transitions": 0,
+            "falling_edges": 0,
+            "rising_edges": 0,
+            "estimated_frequency": 0.0,
+            "longest_low_duration": 0.0,
+            "transition_details": []
+        },
+        "SR3": {
+            "minimum_brightness": 26.99,
+            "maximum_brightness": 30.16,
+            "maximum_reduction": 7.66,
+            "low_frames": 0,
+            "high_frames": 229,
+            "intermediate_frames": 0,
+            "total_transitions": 0,
+            "falling_edges": 0,
+            "rising_edges": 0,
+            "estimated_frequency": 0.0,
+            "longest_low_duration": 0.0,
+            "transition_details": []
+        }
+    },
+    "flickering_candidates": [
+        "SL2"
+    ],
+    "validation": {
+        "Frame count": true,
+        "Baseline established": true,
+        "SL2 repeated fluctuations": true,
+        "SL2 expected transition count": true,
+        "SL2 frequency approximately 2 Hz": true,
+        "SL2 low intervals shorter than failure confirmation": true,
+        "No unintended SL3 low brightness": true,
+        "Other five lights have no low brightness transitions": true,
+        "Only SL2 identified as fluctuation candidate": true
+    },
+    "final_result": "PASS"
+}

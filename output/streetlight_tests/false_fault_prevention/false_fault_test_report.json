@@ -1,0 +1,306 @@
+[
+    {
+        "video_name": "empty_road.mp4",
+        "processed_frames": 240,
+        "processed_scenes": 1,
+        "confirmed_faults": 0,
+        "passed": true,
+        "scene_results": {
+            "1": {
+                "processed_frames": 240,
+                "baseline_ready": true,
+                "baseline_brightness": {
+                    "SL1": 185.19,
+                    "SL2": 50.11,
+                    "SL3": 36.39,
+                    "SR1": 140.16,
+                    "SR2": 23.48,
+                    "SR3": 42.43
+                },
+                "maximum_reduction": {
+                    "SL1": 0.49,
+                    "SL2": 1.76,
+                    "SL3": 1.57,
+                    "SR1": 1.65,
+                    "SR2": 2.64,
+                    "SR3": 2.43
+                },
+                "raw_failure_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "raw_dimming_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "final_status": {
+                    "SL1": "NORMAL",
+                    "SL2": "NORMAL",
+                    "SL3": "NORMAL",
+                    "SR1": "NORMAL",
+                    "SR2": "NORMAL",
+                    "SR3": "NORMAL"
+                }
+            }
+        },
+        "events": []
+    },
+    {
+        "video_name": "low_traffic.mp4",
+        "processed_frames": 240,
+        "processed_scenes": 1,
+        "confirmed_faults": 0,
+        "passed": true,
+        "scene_results": {
+            "1": {
+                "processed_frames": 240,
+                "baseline_ready": true,
+                "baseline_brightness": {
+                    "SL1": 168.03,
+                    "SL2": 54.57,
+                    "SL3": 63.22,
+                    "SR1": 162.21,
+                    "SR2": 57.42,
+                    "SR3": 31.14
+                },
+                "maximum_reduction": {
+                    "SL1": 2.94,
+                    "SL2": 4.47,
+                    "SL3": 5.24,
+                    "SR1": 2.45,
+                    "SR2": 5.26,
+                    "SR3": 6.84
+                },
+                "raw_failure_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "raw_dimming_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "final_status": {
+                    "SL1": "NORMAL",
+                    "SL2": "NORMAL",
+                    "SL3": "NORMAL",
+                    "SR1": "NORMAL",
+                    "SR2": "NORMAL",
+                    "SR3": "NORMAL"
+                }
+            }
+        },
+        "events": []
+    },
+    {
+        "video_name": "high_to_medium_traffic.mp4",
+        "processed_frames": 240,
+        "processed_scenes": 1,
+        "confirmed_faults": 0,
+        "passed": true,
+        "scene_results": {
+            "1": {
+                "processed_frames": 240,
+                "baseline_ready": true,
+                "baseline_brightness": {
+                    "SL1": 168.15,
+                    "SL2": 64.84,
+                    "SL3": 65.81,
+                    "SR1": 163.73,
+                    "SR2": 59.31,
+                    "SR3": 60.25
+                },
+                "maximum_reduction": {
+                    "SL1": 1.0,
+                    "SL2": 3.86,
+                    "SL3": 3.25,
+                    "SR1": 0.53,
+                    "SR2": 3.3,
+                    "SR3": 2.99
+                },
+                "raw_failure_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "raw_dimming_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "final_status": {
+                    "SL1": "NORMAL",
+                    "SL2": "NORMAL",
+                    "SL3": "NORMAL",
+                    "SR1": "NORMAL",
+                    "SR2": "NORMAL",
+                    "SR3": "NORMAL"
+                }
+            }
+        },
+        "events": []
+    },
+    {
+        "video_name": "cctv_road.mp4",
+        "processed_frames": 617,
+        "processed_scenes": 3,
+        "confirmed_faults": 0,
+        "passed": true,
+        "scene_results": {
+            "1": {
+                "processed_frames": 30,
+                "baseline_ready": true,
+                "baseline_brightness": {
+                    "SL1": 178.22,
+                    "SL2": 60.69,
+                    "SL3": 55.69,
+                    "SR1": 177.87,
+                    "SR2": 61.31,
+                    "SR3": 55.91
+                },
+                "maximum_reduction": {
+                    "SL1": 0.11,
+                    "SL2": 0.51,
+                    "SL3": 0.63,
+                    "SR1": 0.06,
+                    "SR2": 0.15,
+                    "SR3": 1.75
+                },
+                "raw_failure_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "raw_dimming_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "final_status": {
+                    "SL1": "NORMAL",
+                    "SL2": "NORMAL",
+                    "SL3": "NORMAL",
+                    "SR1": "NORMAL",
+                    "SR2": "NORMAL",
+                    "SR3": "NORMAL"
+                }
+            },
+            "2": {
+                "processed_frames": 287,
+                "baseline_ready": true,
+                "baseline_brightness": {
+                    "SL1": 168.1,
+                    "SL2": 64.27,
+                    "SL3": 66.03,
+                    "SR1": 163.87,
+                    "SR2": 59.03,
+                    "SR3": 59.95
+                },
+                "maximum_reduction": {
+                    "SL1": 0.97,
+                    "SL2": 2.91,
+                    "SL3": 2.21,
+                    "SR1": 0.7,
+                    "SR2": 2.49,
+                    "SR3": 2.45
+                },
+                "raw_failure_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "raw_dimming_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "final_status": {
+                    "SL1": "NORMAL",
+                    "SL2": "NORMAL",
+                    "SL3": "NORMAL",
+                    "SR1": "NORMAL",
+                    "SR2": "NORMAL",
+                    "SR3": "NORMAL"
+                }
+            },
+            "3": {
+                "processed_frames": 300,
+                "baseline_ready": true,
+                "baseline_brightness": {
+                    "SL1": 160.76,
+                    "SL2": 43.79,
+                    "SL3": 47.21,
+                    "SR1": 152.2,
+                    "SR2": 57.73,
+                    "SR3": 45.22
+                },
+                "maximum_reduction": {
+                    "SL1": 0.81,
+                    "SL2": 0.69,
+                    "SL3": 1.5,
+                    "SR1": 1.2,
+                    "SR2": 1.09,
+                    "SR3": 1.55
+                },
+                "raw_failure_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "raw_dimming_frames": {
+                    "SL1": 0,
+                    "SL2": 0,
+                    "SL3": 0,
+                    "SR1": 0,
+                    "SR2": 0,
+                    "SR3": 0
+                },
+                "final_status": {
+                    "SL1": "NORMAL",
+                    "SL2": "NORMAL",
+                    "SL3": "NORMAL",
+                    "SR1": "NORMAL",
+                    "SR2": "NORMAL",
+                    "SR3": "NORMAL"
+                }
+            }
+        },
+        "events": []
+    }
+]

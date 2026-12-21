@@ -1,0 +1,101 @@
+{
+    "video": "input_videos/cctv_road.mp4",
+    "pipeline_summary": {
+        "initialized": true,
+        "fps": 30.0,
+        "total_frames": 617,
+        "processed_frames": 617,
+        "scene_switches": 3,
+        "current_scene_id": 3,
+        "is_day": false,
+        "total_scenes": 3,
+        "successful_scenes": 3,
+        "failed_scenes": 0,
+        "total_brightness_measurements": 3702,
+        "heartbeat_statistics": {
+            "sent_heartbeats": {
+                "SL1": 42,
+                "SL2": 42,
+                "SL3": 42,
+                "SR1": 42,
+                "SR2": 42,
+                "SR3": 42
+            },
+            "missed_heartbeats": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "total_sent": 252,
+            "total_missed": 0
+        },
+        "total_fault_events": 0,
+        "visual_fault_events": 0,
+        "communication_fault_events": 0,
+        "fault_summary": {
+            "total_streetlights": 6,
+            "healthy_count": 6,
+            "faulty_count": 0,
+            "monitoring_count": 0,
+            "critical_count": 0,
+            "warning_count": 0,
+            "total_active_faults": 0,
+            "fault_counts": {
+                "COMPLETE LIGHT FAILURE": 0,
+                "INSUFFICIENT BRIGHTNESS": 0,
+                "FLICKERING": 0,
+                "COMMUNICATION FAILURE": 0
+            }
+        },
+        "fault_records": []
+    },
+    "scene_records": {
+        "1": {
+            "start_frame": 0,
+            "end_frame": 29,
+            "processed_frames": 30,
+            "baseline_ready_frame": 14,
+            "scene_change_count": 1
+        },
+        "2": {
+            "start_frame": 30,
+            "end_frame": 316,
+            "processed_frames": 287,
+            "baseline_ready_frame": 44,
+            "scene_change_count": 1
+        },
+        "3": {
+            "start_frame": 317,
+            "end_frame": 616,
+            "processed_frames": 300,
+            "baseline_ready_frame": 331,
+            "scene_change_count": 1
+        }
+    },
+    "total_measurements": 3702,
+    "checks": {
+        "Pipeline initialized successfully": true,
+        "Three camera scenes identified": true,
+        "All three scenes calibrated": true,
+        "Correct total video frames": true,
+        "All 617 frames processed": true,
+        "Correct scene boundaries": true,
+        "All six light positions available": true,
+        "All brightness readings valid": true,
+        "Original video frames unchanged": true,
+        "Total brightness measurements correct": true,
+        "Baseline established in every scene": true,
+        "Baseline resets correctly after scene changes": true,
+        "Each scene activated exactly once": true,
+        "Pipeline summary frame count correct": true,
+        "Pipeline summary scene activations correct": true,
+        "Final active scene is scene 3": true
+    },
+    "total_checks": 16,
+    "passed_checks": 16,
+    "failed_checks": 0,
+    "final_result": "PASS"
+}

@@ -1,0 +1,3562 @@
+{
+    "total_video_runs": 9,
+    "total_checks": 304,
+    "passed_checks": 304,
+    "failed_checks": 0,
+    "total_processed_frames": 2537,
+    "final_result": "PASS",
+    "checks": [
+        {
+            "check": "Legacy mode remains default",
+            "passed": true
+        },
+        {
+            "check": "Legacy callback keys preserved",
+            "passed": true
+        },
+        {
+            "check": "Legacy callback called for every frame",
+            "passed": true
+        },
+        {
+            "check": "Legacy preview callback called for every frame",
+            "passed": true
+        },
+        {
+            "check": "Legacy brightness override preserved",
+            "passed": true
+        },
+        {
+            "check": "Legacy CSV contains five original columns",
+            "passed": true
+        },
+        {
+            "check": "Legacy CSV frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Legacy output video readable",
+            "passed": true
+        },
+        {
+            "check": "Legacy mode has no individual streetlight CSV",
+            "passed": true
+        },
+        {
+            "check": "Legacy mode has no integrated energy summary",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "Normal video generates zero fault events",
+            "passed": true
+        },
+        {
+            "check": "All six lights healthy at end",
+            "passed": true
+        },
+        {
+            "check": "Normal operation has zero fault energy reduction",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_1_SL1_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "SL1 FAULT: COMPLETE LIGHT FAILURE",
+            "passed": true
+        },
+        {
+            "check": "SL1 final simulated brightness zero",
+            "passed": true
+        },
+        {
+            "check": "Complete failure remains active",
+            "passed": true
+        },
+        {
+            "check": "Fault energy reduction recorded separately",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_1_SR2_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_2_SR2_RECOVERY.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "SR2 FAULT: INSUFFICIENT BRIGHTNESS",
+            "passed": true
+        },
+        {
+            "check": "SR2 RECOVERY: NORMAL",
+            "passed": true
+        },
+        {
+            "check": "SR2 simulated brightness reduced during dimming",
+            "passed": true
+        },
+        {
+            "check": "SR2 returns to normal status",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_1_SL2_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_2_SL2_RECOVERY.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "SL2 FAULT: FLICKERING",
+            "passed": true
+        },
+        {
+            "check": "SL2 RECOVERY: NORMAL",
+            "passed": true
+        },
+        {
+            "check": "SL2 simulated flickering brightness varies",
+            "passed": true
+        },
+        {
+            "check": "SL2 returns to normal status",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_1_SR1_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_2_SR1_RECOVERY.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "SR1 FAULT: COMMUNICATION FAILURE",
+            "passed": true
+        },
+        {
+            "check": "SR1 RECOVERY: CONNECTED",
+            "passed": true
+        },
+        {
+            "check": "Exactly ten missed heartbeats",
+            "passed": true
+        },
+        {
+            "check": "Communication failure does not alter brightness",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_1_SL2_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_2_SL2_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_3_SR1_FAULT.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_4_SL2_RECOVERY.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_5_SR1_RECOVERY.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: event_6_SL2_RECOVERY.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "Simultaneous faults preserved on SL2",
+            "passed": true
+        },
+        {
+            "check": "Exactly six combined fault and recovery events",
+            "passed": true
+        },
+        {
+            "check": "Exactly fourteen missed heartbeats",
+            "passed": true
+        },
+        {
+            "check": "All six lights healthy after recovery",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_2_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_3_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "All three camera scenes identified",
+            "passed": true
+        },
+        {
+            "check": "Three scene activations recorded",
+            "passed": true
+        },
+        {
+            "check": "No false faults during scene transitions",
+            "passed": true
+        },
+        {
+            "check": "Integrated mode enabled",
+            "passed": true
+        },
+        {
+            "check": "All source frames processed",
+            "passed": true
+        },
+        {
+            "check": "All six logical streetlights available",
+            "passed": true
+        },
+        {
+            "check": "All video scenes successfully calibrated",
+            "passed": true
+        },
+        {
+            "check": "Original video frames preserved",
+            "passed": true
+        },
+        {
+            "check": "Integrated callback data available",
+            "passed": true
+        },
+        {
+            "check": "Frame callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Processed preview callback sequence correct",
+            "passed": true
+        },
+        {
+            "check": "Preview contains fully annotated callback frame",
+            "passed": true
+        },
+        {
+            "check": "All simulated brightness values within range",
+            "passed": true
+        },
+        {
+            "check": "Target brightness values valid",
+            "passed": true
+        },
+        {
+            "check": "Average brightness matches individual lights",
+            "passed": true
+        },
+        {
+            "check": "Initial brightness correct and callback override ignored",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Individual streetlight CSV row count correct",
+            "passed": true
+        },
+        {
+            "check": "Traffic CSV frame indices correct",
+            "passed": true
+        },
+        {
+            "check": "Exactly six individual CSV records per frame",
+            "passed": true
+        },
+        {
+            "check": "Output video readable",
+            "passed": true
+        },
+        {
+            "check": "Output video frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Output video resolution preserved",
+            "passed": true
+        },
+        {
+            "check": "Output video FPS preserved",
+            "passed": true
+        },
+        {
+            "check": "Energy analysis includes six streetlights",
+            "passed": true
+        },
+        {
+            "check": "Total rated power equals 600 W",
+            "passed": true
+        },
+        {
+            "check": "Full-power baseline energy correct",
+            "passed": true
+        },
+        {
+            "check": "Energy consumption within valid range",
+            "passed": true
+        },
+        {
+            "check": "Energy accounting identity correct",
+            "passed": true
+        },
+        {
+            "check": "Unique sequential fault event IDs",
+            "passed": true
+        },
+        {
+            "check": "Pipeline processed frame count correct",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: first_frame.jpg",
+            "passed": true
+        },
+        {
+            "check": "Preview saved: scene_1_start.jpg",
+            "passed": true
+        },
+        {
+            "check": "Only expected faults detected",
+            "passed": true
+        },
+        {
+            "check": "All daytime brightness values remain zero",
+            "passed": true
+        },
+        {
+            "check": "Zero daytime energy consumption",
+            "passed": true
+        },
+        {
+            "check": "Zero daytime visual fault events",
+            "passed": true
+        },
+        {
+            "check": "Zero daytime brightness measurements",
+            "passed": true
+        },
+        {
+            "check": "Daytime communication monitoring active",
+            "passed": true
+        }
+    ],
+    "reports": [
+        {
+            "test_name": "01_legacy_mode",
+            "processed_frames": 240,
+            "video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\01_legacy_mode\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\01_legacy_mode\\traffic_results.csv"
+            }
+        },
+        {
+            "test_name": "02_normal_night",
+            "video_name": "low_traffic.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00036024,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00130642,
+                "total_automation_saved_kwh": 0.00130642,
+                "total_fault_reduction_kwh": 0.0,
+                "savings_percentage": 78.39,
+                "automation_savings_percentage": 78.39
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": false,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 1440,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 20,
+                        "SL3": 20,
+                        "SR1": 20,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 0,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 120,
+                    "total_missed": 0
+                },
+                "total_fault_events": 0,
+                "visual_fault_events": 0,
+                "communication_fault_events": 0,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 6,
+                    "faulty_count": 0,
+                    "monitoring_count": 0,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": []
+            },
+            "fault_records": [],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 170.62,
+                    "baseline_brightness": 168.03,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 56.42,
+                    "baseline_brightness": 54.57,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 65.2,
+                    "baseline_brightness": 63.22,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 164.76,
+                    "baseline_brightness": 162.21,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 58.66,
+                    "baseline_brightness": 57.42,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 31.64,
+                    "baseline_brightness": 31.14,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\02_normal_night\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\02_normal_night\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\02_normal_night\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        },
+        {
+            "test_name": "03_complete_light_failure",
+            "video_name": "Complete_light_failure.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [
+                [
+                    "SL1",
+                    "COMPLETE LIGHT FAILURE"
+                ]
+            ],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00086707,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00079959,
+                "total_automation_saved_kwh": 0.00068984,
+                "total_fault_reduction_kwh": 0.00010975,
+                "savings_percentage": 47.98,
+                "automation_savings_percentage": 41.39
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": false,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 1440,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 20,
+                        "SL3": 20,
+                        "SR1": 20,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 0,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 120,
+                    "total_missed": 0
+                },
+                "total_fault_events": 1,
+                "visual_fault_events": 1,
+                "communication_fault_events": 0,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 5,
+                    "faulty_count": 1,
+                    "monitoring_count": 0,
+                    "critical_count": 1,
+                    "warning_count": 0,
+                    "total_active_faults": 1,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 1,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": [
+                    {
+                        "event_id": 1,
+                        "scene_id": 1,
+                        "light_id": "SL1",
+                        "category": "VISUAL",
+                        "event_type": "FAULT",
+                        "status": "COMPLETE LIGHT FAILURE",
+                        "previous_status": "NORMAL",
+                        "frame_number": 74,
+                        "time_seconds": 3.083,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 13.3,
+                            "baseline_brightness": 161.41,
+                            "brightness_reduction": 91.76,
+                            "flickering_frequency_hz": 0.0
+                        }
+                    }
+                ]
+            },
+            "fault_records": [
+                {
+                    "event_id": 1,
+                    "scene_id": 1,
+                    "light_id": "SL1",
+                    "category": "VISUAL",
+                    "event_type": "FAULT",
+                    "status": "COMPLETE LIGHT FAILURE",
+                    "previous_status": "NORMAL",
+                    "frame_number": 74,
+                    "time_seconds": 3.083,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 13.3,
+                        "baseline_brightness": 161.41,
+                        "brightness_reduction": 91.76,
+                        "flickering_frequency_hz": 0.0
+                    }
+                }
+            ],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 0.0,
+                    "normal_brightness": 40.0,
+                    "target_brightness": 40.0,
+                    "status": "OFF",
+                    "visual_status": "COMPLETE LIGHT FAILURE",
+                    "communication_status": "CONNECTED",
+                    "severity": "CRITICAL",
+                    "active_faults": [
+                        "COMPLETE LIGHT FAILURE"
+                    ],
+                    "measured_brightness": 14.41,
+                    "baseline_brightness": 161.41,
+                    "brightness_reduction": 91.07,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 4.6e-07,
+                        "automation_saved_kwh": 6.9e-07,
+                        "fault_reduction_kwh": 4.6e-07
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 40.0,
+                    "normal_brightness": 40.0,
+                    "target_brightness": 40.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 69.29,
+                    "baseline_brightness": 66.73,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 4.6e-07,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 6.9e-07,
+                        "expected_energy_kwh": 4.6e-07,
+                        "automation_saved_kwh": 6.9e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 40.0,
+                    "normal_brightness": 40.0,
+                    "target_brightness": 40.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 73.73,
+                    "baseline_brightness": 70.17,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 4.6e-07,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 6.9e-07,
+                        "expected_energy_kwh": 4.6e-07,
+                        "automation_saved_kwh": 6.9e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 40.0,
+                    "normal_brightness": 40.0,
+                    "target_brightness": 40.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 111.24,
+                    "baseline_brightness": 104.92,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 4.6e-07,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 6.9e-07,
+                        "expected_energy_kwh": 4.6e-07,
+                        "automation_saved_kwh": 6.9e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 40.0,
+                    "normal_brightness": 40.0,
+                    "target_brightness": 40.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 59.35,
+                    "baseline_brightness": 54.59,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 4.6e-07,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 6.9e-07,
+                        "expected_energy_kwh": 4.6e-07,
+                        "automation_saved_kwh": 6.9e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 40.0,
+                    "normal_brightness": 40.0,
+                    "target_brightness": 40.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 53.07,
+                    "baseline_brightness": 48.02,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 4.6e-07,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 6.9e-07,
+                        "expected_energy_kwh": 4.6e-07,
+                        "automation_saved_kwh": 6.9e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\03_complete_light_failure\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\03_complete_light_failure\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\03_complete_light_failure\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        },
+        {
+            "test_name": "04_insufficient_brightness",
+            "video_name": "Insufficient_brightness.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [
+                [
+                    "SR2",
+                    "INSUFFICIENT BRIGHTNESS"
+                ]
+            ],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00035365,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00131302,
+                "total_automation_saved_kwh": 0.0013033,
+                "total_fault_reduction_kwh": 9.72e-06,
+                "savings_percentage": 78.78,
+                "automation_savings_percentage": 78.2
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": false,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 1440,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 20,
+                        "SL3": 20,
+                        "SR1": 20,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 0,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 120,
+                    "total_missed": 0
+                },
+                "total_fault_events": 2,
+                "visual_fault_events": 2,
+                "communication_fault_events": 0,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 6,
+                    "faulty_count": 0,
+                    "monitoring_count": 0,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": [
+                    {
+                        "event_id": 1,
+                        "scene_id": 1,
+                        "light_id": "SR2",
+                        "category": "VISUAL",
+                        "event_type": "FAULT",
+                        "status": "INSUFFICIENT BRIGHTNESS",
+                        "previous_status": "NORMAL",
+                        "frame_number": 81,
+                        "time_seconds": 3.375,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 28.4,
+                            "baseline_brightness": 55.65,
+                            "brightness_reduction": 48.97,
+                            "flickering_frequency_hz": 0.0
+                        }
+                    },
+                    {
+                        "event_id": 2,
+                        "scene_id": 1,
+                        "light_id": "SR2",
+                        "category": "VISUAL",
+                        "event_type": "RECOVERY",
+                        "status": "NORMAL",
+                        "previous_status": "INSUFFICIENT BRIGHTNESS",
+                        "frame_number": 169,
+                        "time_seconds": 7.042,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 56.15,
+                            "baseline_brightness": 55.65,
+                            "brightness_reduction": 0.0,
+                            "flickering_frequency_hz": 0.0
+                        }
+                    }
+                ]
+            },
+            "fault_records": [
+                {
+                    "event_id": 1,
+                    "scene_id": 1,
+                    "light_id": "SR2",
+                    "category": "VISUAL",
+                    "event_type": "FAULT",
+                    "status": "INSUFFICIENT BRIGHTNESS",
+                    "previous_status": "NORMAL",
+                    "frame_number": 81,
+                    "time_seconds": 3.375,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 28.4,
+                        "baseline_brightness": 55.65,
+                        "brightness_reduction": 48.97,
+                        "flickering_frequency_hz": 0.0
+                    }
+                },
+                {
+                    "event_id": 2,
+                    "scene_id": 1,
+                    "light_id": "SR2",
+                    "category": "VISUAL",
+                    "event_type": "RECOVERY",
+                    "status": "NORMAL",
+                    "previous_status": "INSUFFICIENT BRIGHTNESS",
+                    "frame_number": 169,
+                    "time_seconds": 7.042,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 56.15,
+                        "baseline_brightness": 55.65,
+                        "brightness_reduction": 0.0,
+                        "flickering_frequency_hz": 0.0
+                    }
+                }
+            ],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 168.4,
+                    "baseline_brightness": 166.03,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 54.77,
+                    "baseline_brightness": 53.07,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 63.69,
+                    "baseline_brightness": 61.59,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 162.84,
+                    "baseline_brightness": 160.51,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 56.51,
+                    "baseline_brightness": 55.65,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 29.7,
+                    "baseline_brightness": 29.23,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\04_insufficient_brightness\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\04_insufficient_brightness\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\04_insufficient_brightness\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        },
+        {
+            "test_name": "05_flickering",
+            "video_name": "Flickering.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [
+                [
+                    "SL2",
+                    "FLICKERING"
+                ]
+            ],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00035605,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00131062,
+                "total_automation_saved_kwh": 0.0013033,
+                "total_fault_reduction_kwh": 7.32e-06,
+                "savings_percentage": 78.64,
+                "automation_savings_percentage": 78.2
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": false,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 1440,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 20,
+                        "SL3": 20,
+                        "SR1": 20,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 0,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 120,
+                    "total_missed": 0
+                },
+                "total_fault_events": 2,
+                "visual_fault_events": 2,
+                "communication_fault_events": 0,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 6,
+                    "faulty_count": 0,
+                    "monitoring_count": 0,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": [
+                    {
+                        "event_id": 1,
+                        "scene_id": 1,
+                        "light_id": "SL2",
+                        "category": "VISUAL",
+                        "event_type": "FAULT",
+                        "status": "FLICKERING",
+                        "previous_status": "NORMAL",
+                        "frame_number": 85,
+                        "time_seconds": 3.542,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 50.7,
+                            "baseline_brightness": 53.07,
+                            "brightness_reduction": 4.47,
+                            "flickering_frequency_hz": 2.0
+                        }
+                    },
+                    {
+                        "event_id": 2,
+                        "scene_id": 1,
+                        "light_id": "SL2",
+                        "category": "VISUAL",
+                        "event_type": "RECOVERY",
+                        "status": "NORMAL",
+                        "previous_status": "FLICKERING",
+                        "frame_number": 191,
+                        "time_seconds": 7.958,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 53.77,
+                            "baseline_brightness": 53.07,
+                            "brightness_reduction": 0.0,
+                            "flickering_frequency_hz": 0.0
+                        }
+                    }
+                ]
+            },
+            "fault_records": [
+                {
+                    "event_id": 1,
+                    "scene_id": 1,
+                    "light_id": "SL2",
+                    "category": "VISUAL",
+                    "event_type": "FAULT",
+                    "status": "FLICKERING",
+                    "previous_status": "NORMAL",
+                    "frame_number": 85,
+                    "time_seconds": 3.542,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 50.7,
+                        "baseline_brightness": 53.07,
+                        "brightness_reduction": 4.47,
+                        "flickering_frequency_hz": 2.0
+                    }
+                },
+                {
+                    "event_id": 2,
+                    "scene_id": 1,
+                    "light_id": "SL2",
+                    "category": "VISUAL",
+                    "event_type": "RECOVERY",
+                    "status": "NORMAL",
+                    "previous_status": "FLICKERING",
+                    "frame_number": 191,
+                    "time_seconds": 7.958,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 53.77,
+                        "baseline_brightness": 53.07,
+                        "brightness_reduction": 0.0,
+                        "flickering_frequency_hz": 0.0
+                    }
+                }
+            ],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 168.4,
+                    "baseline_brightness": 166.03,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 54.77,
+                    "baseline_brightness": 53.07,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 63.69,
+                    "baseline_brightness": 61.59,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 162.84,
+                    "baseline_brightness": 160.51,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 56.51,
+                    "baseline_brightness": 55.65,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 29.7,
+                    "baseline_brightness": 29.23,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\05_flickering\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\05_flickering\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\05_flickering\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        },
+        {
+            "test_name": "06_communication_failure",
+            "video_name": "low_traffic.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [
+                [
+                    "SR1",
+                    "COMMUNICATION FAILURE"
+                ]
+            ],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00036024,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00130642,
+                "total_automation_saved_kwh": 0.00130642,
+                "total_fault_reduction_kwh": 0.0,
+                "savings_percentage": 78.39,
+                "automation_savings_percentage": 78.39
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": false,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 1440,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 20,
+                        "SL3": 20,
+                        "SR1": 10,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 10,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 110,
+                    "total_missed": 10
+                },
+                "total_fault_events": 2,
+                "visual_fault_events": 0,
+                "communication_fault_events": 2,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 6,
+                    "faulty_count": 0,
+                    "monitoring_count": 0,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": [
+                    {
+                        "event_id": 1,
+                        "scene_id": 1,
+                        "light_id": "SR1",
+                        "category": "COMMUNICATION",
+                        "event_type": "FAULT",
+                        "status": "COMMUNICATION FAILURE",
+                        "previous_status": "CONNECTED",
+                        "frame_number": 72,
+                        "time_seconds": 3.0,
+                        "source": "SIMULATED IOT HEARTBEAT",
+                        "details": {
+                            "last_heartbeat_frame": 36,
+                            "seconds_since_heartbeat": 1.5,
+                            "received_heartbeats": 4
+                        }
+                    },
+                    {
+                        "event_id": 2,
+                        "scene_id": 1,
+                        "light_id": "SR1",
+                        "category": "COMMUNICATION",
+                        "event_type": "RECOVERY",
+                        "status": "CONNECTED",
+                        "previous_status": "COMMUNICATION FAILURE",
+                        "frame_number": 180,
+                        "time_seconds": 7.5,
+                        "source": "SIMULATED IOT HEARTBEAT",
+                        "details": {
+                            "last_heartbeat_frame": 180,
+                            "seconds_since_heartbeat": 0.0,
+                            "received_heartbeats": 6
+                        }
+                    }
+                ]
+            },
+            "fault_records": [
+                {
+                    "event_id": 1,
+                    "scene_id": 1,
+                    "light_id": "SR1",
+                    "category": "COMMUNICATION",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "previous_status": "CONNECTED",
+                    "frame_number": 72,
+                    "time_seconds": 3.0,
+                    "source": "SIMULATED IOT HEARTBEAT",
+                    "details": {
+                        "last_heartbeat_frame": 36,
+                        "seconds_since_heartbeat": 1.5,
+                        "received_heartbeats": 4
+                    }
+                },
+                {
+                    "event_id": 2,
+                    "scene_id": 1,
+                    "light_id": "SR1",
+                    "category": "COMMUNICATION",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "previous_status": "COMMUNICATION FAILURE",
+                    "frame_number": 180,
+                    "time_seconds": 7.5,
+                    "source": "SIMULATED IOT HEARTBEAT",
+                    "details": {
+                        "last_heartbeat_frame": 180,
+                        "seconds_since_heartbeat": 0.0,
+                        "received_heartbeats": 6
+                    }
+                }
+            ],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 170.62,
+                    "baseline_brightness": 168.03,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 56.42,
+                    "baseline_brightness": 54.57,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 65.2,
+                    "baseline_brightness": 63.22,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 164.76,
+                    "baseline_brightness": 162.21,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 58.66,
+                    "baseline_brightness": 57.42,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 31.64,
+                    "baseline_brightness": 31.14,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\06_communication_failure\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\06_communication_failure\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\06_communication_failure\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        },
+        {
+            "test_name": "07_simultaneous_faults",
+            "video_name": "Flickering.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [
+                [
+                    "SL2",
+                    "COMMUNICATION FAILURE"
+                ],
+                [
+                    "SL2",
+                    "FLICKERING"
+                ],
+                [
+                    "SR1",
+                    "COMMUNICATION FAILURE"
+                ]
+            ],
+            "dual_fault_frames": 47,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00035605,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00131062,
+                "total_automation_saved_kwh": 0.0013033,
+                "total_fault_reduction_kwh": 7.32e-06,
+                "savings_percentage": 78.64,
+                "automation_savings_percentage": 78.2
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": false,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 1440,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 14,
+                        "SL3": 20,
+                        "SR1": 12,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 6,
+                        "SL3": 0,
+                        "SR1": 8,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 106,
+                    "total_missed": 14
+                },
+                "total_fault_events": 6,
+                "visual_fault_events": 2,
+                "communication_fault_events": 4,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 6,
+                    "faulty_count": 0,
+                    "monitoring_count": 0,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": [
+                    {
+                        "event_id": 1,
+                        "scene_id": 1,
+                        "light_id": "SL2",
+                        "category": "COMMUNICATION",
+                        "event_type": "FAULT",
+                        "status": "COMMUNICATION FAILURE",
+                        "previous_status": "CONNECTED",
+                        "frame_number": 72,
+                        "time_seconds": 3.0,
+                        "source": "SIMULATED IOT HEARTBEAT",
+                        "details": {
+                            "last_heartbeat_frame": 36,
+                            "seconds_since_heartbeat": 1.5,
+                            "received_heartbeats": 4
+                        }
+                    },
+                    {
+                        "event_id": 2,
+                        "scene_id": 1,
+                        "light_id": "SL2",
+                        "category": "VISUAL",
+                        "event_type": "FAULT",
+                        "status": "FLICKERING",
+                        "previous_status": "NORMAL",
+                        "frame_number": 85,
+                        "time_seconds": 3.542,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 50.7,
+                            "baseline_brightness": 53.07,
+                            "brightness_reduction": 4.47,
+                            "flickering_frequency_hz": 2.0
+                        }
+                    },
+                    {
+                        "event_id": 3,
+                        "scene_id": 1,
+                        "light_id": "SR1",
+                        "category": "COMMUNICATION",
+                        "event_type": "FAULT",
+                        "status": "COMMUNICATION FAILURE",
+                        "previous_status": "CONNECTED",
+                        "frame_number": 96,
+                        "time_seconds": 4.0,
+                        "source": "SIMULATED IOT HEARTBEAT",
+                        "details": {
+                            "last_heartbeat_frame": 60,
+                            "seconds_since_heartbeat": 1.5,
+                            "received_heartbeats": 6
+                        }
+                    },
+                    {
+                        "event_id": 4,
+                        "scene_id": 1,
+                        "light_id": "SL2",
+                        "category": "COMMUNICATION",
+                        "event_type": "RECOVERY",
+                        "status": "CONNECTED",
+                        "previous_status": "COMMUNICATION FAILURE",
+                        "frame_number": 132,
+                        "time_seconds": 5.5,
+                        "source": "SIMULATED IOT HEARTBEAT",
+                        "details": {
+                            "last_heartbeat_frame": 132,
+                            "seconds_since_heartbeat": 0.0,
+                            "received_heartbeats": 6
+                        }
+                    },
+                    {
+                        "event_id": 5,
+                        "scene_id": 1,
+                        "light_id": "SR1",
+                        "category": "COMMUNICATION",
+                        "event_type": "RECOVERY",
+                        "status": "CONNECTED",
+                        "previous_status": "COMMUNICATION FAILURE",
+                        "frame_number": 180,
+                        "time_seconds": 7.5,
+                        "source": "SIMULATED IOT HEARTBEAT",
+                        "details": {
+                            "last_heartbeat_frame": 180,
+                            "seconds_since_heartbeat": 0.0,
+                            "received_heartbeats": 8
+                        }
+                    },
+                    {
+                        "event_id": 6,
+                        "scene_id": 1,
+                        "light_id": "SL2",
+                        "category": "VISUAL",
+                        "event_type": "RECOVERY",
+                        "status": "NORMAL",
+                        "previous_status": "FLICKERING",
+                        "frame_number": 191,
+                        "time_seconds": 7.958,
+                        "source": "CCTV VIDEO ANALYSIS",
+                        "details": {
+                            "measured_brightness": 53.77,
+                            "baseline_brightness": 53.07,
+                            "brightness_reduction": 0.0,
+                            "flickering_frequency_hz": 0.0
+                        }
+                    }
+                ]
+            },
+            "fault_records": [
+                {
+                    "event_id": 1,
+                    "scene_id": 1,
+                    "light_id": "SL2",
+                    "category": "COMMUNICATION",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "previous_status": "CONNECTED",
+                    "frame_number": 72,
+                    "time_seconds": 3.0,
+                    "source": "SIMULATED IOT HEARTBEAT",
+                    "details": {
+                        "last_heartbeat_frame": 36,
+                        "seconds_since_heartbeat": 1.5,
+                        "received_heartbeats": 4
+                    }
+                },
+                {
+                    "event_id": 2,
+                    "scene_id": 1,
+                    "light_id": "SL2",
+                    "category": "VISUAL",
+                    "event_type": "FAULT",
+                    "status": "FLICKERING",
+                    "previous_status": "NORMAL",
+                    "frame_number": 85,
+                    "time_seconds": 3.542,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 50.7,
+                        "baseline_brightness": 53.07,
+                        "brightness_reduction": 4.47,
+                        "flickering_frequency_hz": 2.0
+                    }
+                },
+                {
+                    "event_id": 3,
+                    "scene_id": 1,
+                    "light_id": "SR1",
+                    "category": "COMMUNICATION",
+                    "event_type": "FAULT",
+                    "status": "COMMUNICATION FAILURE",
+                    "previous_status": "CONNECTED",
+                    "frame_number": 96,
+                    "time_seconds": 4.0,
+                    "source": "SIMULATED IOT HEARTBEAT",
+                    "details": {
+                        "last_heartbeat_frame": 60,
+                        "seconds_since_heartbeat": 1.5,
+                        "received_heartbeats": 6
+                    }
+                },
+                {
+                    "event_id": 4,
+                    "scene_id": 1,
+                    "light_id": "SL2",
+                    "category": "COMMUNICATION",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "previous_status": "COMMUNICATION FAILURE",
+                    "frame_number": 132,
+                    "time_seconds": 5.5,
+                    "source": "SIMULATED IOT HEARTBEAT",
+                    "details": {
+                        "last_heartbeat_frame": 132,
+                        "seconds_since_heartbeat": 0.0,
+                        "received_heartbeats": 6
+                    }
+                },
+                {
+                    "event_id": 5,
+                    "scene_id": 1,
+                    "light_id": "SR1",
+                    "category": "COMMUNICATION",
+                    "event_type": "RECOVERY",
+                    "status": "CONNECTED",
+                    "previous_status": "COMMUNICATION FAILURE",
+                    "frame_number": 180,
+                    "time_seconds": 7.5,
+                    "source": "SIMULATED IOT HEARTBEAT",
+                    "details": {
+                        "last_heartbeat_frame": 180,
+                        "seconds_since_heartbeat": 0.0,
+                        "received_heartbeats": 8
+                    }
+                },
+                {
+                    "event_id": 6,
+                    "scene_id": 1,
+                    "light_id": "SL2",
+                    "category": "VISUAL",
+                    "event_type": "RECOVERY",
+                    "status": "NORMAL",
+                    "previous_status": "FLICKERING",
+                    "frame_number": 191,
+                    "time_seconds": 7.958,
+                    "source": "CCTV VIDEO ANALYSIS",
+                    "details": {
+                        "measured_brightness": 53.77,
+                        "baseline_brightness": 53.07,
+                        "brightness_reduction": 0.0,
+                        "flickering_frequency_hz": 0.0
+                    }
+                }
+            ],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 168.4,
+                    "baseline_brightness": 166.03,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 54.77,
+                    "baseline_brightness": 53.07,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 63.69,
+                    "baseline_brightness": 61.59,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 162.84,
+                    "baseline_brightness": 160.51,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 56.51,
+                    "baseline_brightness": 55.65,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 29.7,
+                    "baseline_brightness": 29.23,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 6e-08,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.1e-06,
+                        "expected_energy_kwh": 6e-08,
+                        "automation_saved_kwh": 1.1e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\07_simultaneous_faults\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\07_simultaneous_faults\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\07_simultaneous_faults\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        },
+        {
+            "test_name": "08_multiple_camera_scenes",
+            "video_name": "cctv_road.mp4",
+            "processed_frames": 617,
+            "scene_ids": [
+                1,
+                2,
+                3
+            ],
+            "detected_faults": [],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.00194539,
+                "baseline_energy_kwh": 0.00342778,
+                "total_energy_saved_kwh": 0.00148239,
+                "total_automation_saved_kwh": 0.00148239,
+                "total_fault_reduction_kwh": 0.0,
+                "savings_percentage": 43.25,
+                "automation_savings_percentage": 43.25
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 30.0,
+                "total_frames": 617,
+                "processed_frames": 617,
+                "scene_switches": 3,
+                "current_scene_id": 3,
+                "is_day": false,
+                "total_scenes": 3,
+                "successful_scenes": 3,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 3702,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 42,
+                        "SL2": 42,
+                        "SL3": 42,
+                        "SR1": 42,
+                        "SR2": 42,
+                        "SR3": 42
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 0,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 252,
+                    "total_missed": 0
+                },
+                "total_fault_events": 0,
+                "visual_fault_events": 0,
+                "communication_fault_events": 0,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 6,
+                    "faulty_count": 0,
+                    "monitoring_count": 0,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": []
+            },
+            "fault_records": [],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 160.8,
+                    "baseline_brightness": 160.76,
+                    "brightness_reduction": 0.0,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 5e-08,
+                        "normal_energy_kwh": 9.3e-07,
+                        "energy_saved_kwh": 8.8e-07,
+                        "expected_energy_kwh": 5e-08,
+                        "automation_saved_kwh": 8.8e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 43.66,
+                    "baseline_brightness": 43.79,
+                    "brightness_reduction": 0.3,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 5e-08,
+                        "normal_energy_kwh": 9.3e-07,
+                        "energy_saved_kwh": 8.8e-07,
+                        "expected_energy_kwh": 5e-08,
+                        "automation_saved_kwh": 8.8e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 46.55,
+                    "baseline_brightness": 47.21,
+                    "brightness_reduction": 1.4,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 5e-08,
+                        "normal_energy_kwh": 9.3e-07,
+                        "energy_saved_kwh": 8.8e-07,
+                        "expected_energy_kwh": 5e-08,
+                        "automation_saved_kwh": 8.8e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 150.7,
+                    "baseline_brightness": 152.2,
+                    "brightness_reduction": 0.99,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 5e-08,
+                        "normal_energy_kwh": 9.3e-07,
+                        "energy_saved_kwh": 8.8e-07,
+                        "expected_energy_kwh": 5e-08,
+                        "automation_saved_kwh": 8.8e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 57.22,
+                    "baseline_brightness": 57.73,
+                    "brightness_reduction": 0.88,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 5e-08,
+                        "normal_energy_kwh": 9.3e-07,
+                        "energy_saved_kwh": 8.8e-07,
+                        "expected_energy_kwh": 5e-08,
+                        "automation_saved_kwh": 8.8e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 5.0,
+                    "normal_brightness": 5.0,
+                    "target_brightness": 5.0,
+                    "status": "ON",
+                    "visual_status": "NORMAL",
+                    "communication_status": "CONNECTED",
+                    "severity": "HEALTHY",
+                    "active_faults": [],
+                    "measured_brightness": 44.73,
+                    "baseline_brightness": 45.22,
+                    "brightness_reduction": 1.08,
+                    "flickering_frequency_hz": 0.0,
+                    "energy": {
+                        "energy_consumed_kwh": 5e-08,
+                        "normal_energy_kwh": 9.3e-07,
+                        "energy_saved_kwh": 8.8e-07,
+                        "expected_energy_kwh": 5e-08,
+                        "automation_saved_kwh": 8.8e-07,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\08_multiple_camera_scenes\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\08_multiple_camera_scenes\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\08_multiple_camera_scenes\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 30.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 617
+            }
+        },
+        {
+            "test_name": "09_day_mode",
+            "video_name": "Complete_light_failure.mp4",
+            "processed_frames": 240,
+            "scene_ids": [
+                1
+            ],
+            "detected_faults": [],
+            "dual_fault_frames": 0,
+            "daytime_protection": true,
+            "energy_summary": {
+                "total_streetlights": 6,
+                "total_rated_power_w": 600.0,
+                "total_energy_kwh": 0.0,
+                "baseline_energy_kwh": 0.00166667,
+                "total_energy_saved_kwh": 0.00166667,
+                "total_automation_saved_kwh": 0.00166667,
+                "total_fault_reduction_kwh": 0.0,
+                "savings_percentage": 100.0,
+                "automation_savings_percentage": 100.0
+            },
+            "pipeline_summary": {
+                "initialized": true,
+                "fps": 24.0,
+                "total_frames": 240,
+                "processed_frames": 240,
+                "scene_switches": 1,
+                "current_scene_id": 1,
+                "is_day": true,
+                "total_scenes": 1,
+                "successful_scenes": 1,
+                "failed_scenes": 0,
+                "total_brightness_measurements": 0,
+                "heartbeat_statistics": {
+                    "sent_heartbeats": {
+                        "SL1": 20,
+                        "SL2": 20,
+                        "SL3": 20,
+                        "SR1": 20,
+                        "SR2": 20,
+                        "SR3": 20
+                    },
+                    "missed_heartbeats": {
+                        "SL1": 0,
+                        "SL2": 0,
+                        "SL3": 0,
+                        "SR1": 0,
+                        "SR2": 0,
+                        "SR3": 0
+                    },
+                    "total_sent": 120,
+                    "total_missed": 0
+                },
+                "total_fault_events": 0,
+                "visual_fault_events": 0,
+                "communication_fault_events": 0,
+                "fault_summary": {
+                    "total_streetlights": 6,
+                    "healthy_count": 0,
+                    "faulty_count": 0,
+                    "monitoring_count": 6,
+                    "critical_count": 0,
+                    "warning_count": 0,
+                    "total_active_faults": 0,
+                    "fault_counts": {
+                        "COMPLETE LIGHT FAILURE": 0,
+                        "INSUFFICIENT BRIGHTNESS": 0,
+                        "FLICKERING": 0,
+                        "COMMUNICATION FAILURE": 0
+                    }
+                },
+                "fault_records": []
+            },
+            "fault_records": [],
+            "final_light_states": {
+                "SL1": {
+                    "light_id": "SL1",
+                    "brightness": 0.0,
+                    "normal_brightness": 0.0,
+                    "target_brightness": 0.0,
+                    "status": "OFF",
+                    "visual_status": "OFF - DAY MODE",
+                    "communication_status": "CONNECTED",
+                    "severity": "MONITORING",
+                    "active_faults": [],
+                    "measured_brightness": null,
+                    "baseline_brightness": null,
+                    "brightness_reduction": null,
+                    "flickering_frequency_hz": null,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 0.0,
+                        "automation_saved_kwh": 1.16e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL2": {
+                    "light_id": "SL2",
+                    "brightness": 0.0,
+                    "normal_brightness": 0.0,
+                    "target_brightness": 0.0,
+                    "status": "OFF",
+                    "visual_status": "OFF - DAY MODE",
+                    "communication_status": "CONNECTED",
+                    "severity": "MONITORING",
+                    "active_faults": [],
+                    "measured_brightness": null,
+                    "baseline_brightness": null,
+                    "brightness_reduction": null,
+                    "flickering_frequency_hz": null,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 0.0,
+                        "automation_saved_kwh": 1.16e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SL3": {
+                    "light_id": "SL3",
+                    "brightness": 0.0,
+                    "normal_brightness": 0.0,
+                    "target_brightness": 0.0,
+                    "status": "OFF",
+                    "visual_status": "OFF - DAY MODE",
+                    "communication_status": "CONNECTED",
+                    "severity": "MONITORING",
+                    "active_faults": [],
+                    "measured_brightness": null,
+                    "baseline_brightness": null,
+                    "brightness_reduction": null,
+                    "flickering_frequency_hz": null,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 0.0,
+                        "automation_saved_kwh": 1.16e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR1": {
+                    "light_id": "SR1",
+                    "brightness": 0.0,
+                    "normal_brightness": 0.0,
+                    "target_brightness": 0.0,
+                    "status": "OFF",
+                    "visual_status": "OFF - DAY MODE",
+                    "communication_status": "CONNECTED",
+                    "severity": "MONITORING",
+                    "active_faults": [],
+                    "measured_brightness": null,
+                    "baseline_brightness": null,
+                    "brightness_reduction": null,
+                    "flickering_frequency_hz": null,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 0.0,
+                        "automation_saved_kwh": 1.16e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR2": {
+                    "light_id": "SR2",
+                    "brightness": 0.0,
+                    "normal_brightness": 0.0,
+                    "target_brightness": 0.0,
+                    "status": "OFF",
+                    "visual_status": "OFF - DAY MODE",
+                    "communication_status": "CONNECTED",
+                    "severity": "MONITORING",
+                    "active_faults": [],
+                    "measured_brightness": null,
+                    "baseline_brightness": null,
+                    "brightness_reduction": null,
+                    "flickering_frequency_hz": null,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 0.0,
+                        "automation_saved_kwh": 1.16e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                },
+                "SR3": {
+                    "light_id": "SR3",
+                    "brightness": 0.0,
+                    "normal_brightness": 0.0,
+                    "target_brightness": 0.0,
+                    "status": "OFF",
+                    "visual_status": "OFF - DAY MODE",
+                    "communication_status": "CONNECTED",
+                    "severity": "MONITORING",
+                    "active_faults": [],
+                    "measured_brightness": null,
+                    "baseline_brightness": null,
+                    "brightness_reduction": null,
+                    "flickering_frequency_hz": null,
+                    "energy": {
+                        "energy_consumed_kwh": 0.0,
+                        "normal_energy_kwh": 1.16e-06,
+                        "energy_saved_kwh": 1.16e-06,
+                        "expected_energy_kwh": 0.0,
+                        "automation_saved_kwh": 1.16e-06,
+                        "fault_reduction_kwh": 0.0
+                    }
+                }
+            },
+            "saved_files": {
+                "output_path": "output\\streetlight_tests\\integrated_video_processor\\09_day_mode\\processed_traffic.mp4",
+                "csv_path": "output\\streetlight_tests\\integrated_video_processor\\09_day_mode\\traffic_results.csv",
+                "streetlight_csv_path": "output\\streetlight_tests\\integrated_video_processor\\09_day_mode\\streetlight_results.csv"
+            },
+            "output_video": {
+                "opened": true,
+                "fps": 24.0,
+                "width": 848,
+                "height": 478,
+                "frame_count": 240
+            }
+        }
+    ]
+}

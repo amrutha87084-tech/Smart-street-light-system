@@ -1,0 +1,28 @@
+[
+    {
+        "scene_id": 1,
+        "light_id": "SR2",
+        "event_type": "FAULT",
+        "status": "INSUFFICIENT BRIGHTNESS",
+        "previous_status": "NORMAL",
+        "start_frame": 58,
+        "confirmed_frame": 81,
+        "time_seconds": 3.375,
+        "brightness": 28.4,
+        "baseline": 55.65,
+        "reduction": 48.97
+    },
+    {
+        "scene_id": 1,
+        "light_id": "SR2",
+        "event_type": "RECOVERY",
+        "status": "NORMAL",
+        "previous_status": "INSUFFICIENT BRIGHTNESS",
+        "start_frame": 158,
+        "confirmed_frame": 169,
+        "time_seconds": 7.042,
+        "brightness": 56.15,
+        "baseline": 55.65,
+        "reduction": 0.0
+    }
+]

@@ -1,0 +1,353 @@
+{
+    "total_videos": 6,
+    "passed_videos": 6,
+    "failed_videos": 0,
+    "total_frames": 1817,
+    "total_scenes": 8,
+    "total_flickering_events": 0,
+    "total_brightness_events": 3,
+    "video_results": [
+        {
+            "video": "empty_road.mp4",
+            "fps": 24.0,
+            "total_frames": 240,
+            "total_scenes": 1,
+            "maximum_cycles": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "confirmed_flickering_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "flickering_events": [],
+            "brightness_events": [],
+            "final_flickering_status": {
+                "SL1": "NO FLICKERING",
+                "SL2": "NO FLICKERING",
+                "SL3": "NO FLICKERING",
+                "SR1": "NO FLICKERING",
+                "SR2": "NO FLICKERING",
+                "SR3": "NO FLICKERING"
+            },
+            "final_brightness_status": {
+                "SL1": "NORMAL",
+                "SL2": "NORMAL",
+                "SL3": "NORMAL",
+                "SR1": "NORMAL",
+                "SR2": "NORMAL",
+                "SR3": "NORMAL"
+            },
+            "validation": {
+                "All frames processed": true,
+                "All scenes processed": true,
+                "Baseline established for every scene": true,
+                "No incorrect flickering events": true,
+                "No confirmed flickering frames": true,
+                "Expected brightness events preserved": true,
+                "All lights free from flickering at end": true
+            },
+            "passed": true
+        },
+        {
+            "video": "low_traffic.mp4",
+            "fps": 24.0,
+            "total_frames": 240,
+            "total_scenes": 1,
+            "maximum_cycles": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "confirmed_flickering_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "flickering_events": [],
+            "brightness_events": [],
+            "final_flickering_status": {
+                "SL1": "NO FLICKERING",
+                "SL2": "NO FLICKERING",
+                "SL3": "NO FLICKERING",
+                "SR1": "NO FLICKERING",
+                "SR2": "NO FLICKERING",
+                "SR3": "NO FLICKERING"
+            },
+            "final_brightness_status": {
+                "SL1": "NORMAL",
+                "SL2": "NORMAL",
+                "SL3": "NORMAL",
+                "SR1": "NORMAL",
+                "SR2": "NORMAL",
+                "SR3": "NORMAL"
+            },
+            "validation": {
+                "All frames processed": true,
+                "All scenes processed": true,
+                "Baseline established for every scene": true,
+                "No incorrect flickering events": true,
+                "No confirmed flickering frames": true,
+                "Expected brightness events preserved": true,
+                "All lights free from flickering at end": true
+            },
+            "passed": true
+        },
+        {
+            "video": "high_to_medium_traffic.mp4",
+            "fps": 24.0,
+            "total_frames": 240,
+            "total_scenes": 1,
+            "maximum_cycles": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "confirmed_flickering_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "flickering_events": [],
+            "brightness_events": [],
+            "final_flickering_status": {
+                "SL1": "NO FLICKERING",
+                "SL2": "NO FLICKERING",
+                "SL3": "NO FLICKERING",
+                "SR1": "NO FLICKERING",
+                "SR2": "NO FLICKERING",
+                "SR3": "NO FLICKERING"
+            },
+            "final_brightness_status": {
+                "SL1": "NORMAL",
+                "SL2": "NORMAL",
+                "SL3": "NORMAL",
+                "SR1": "NORMAL",
+                "SR2": "NORMAL",
+                "SR3": "NORMAL"
+            },
+            "validation": {
+                "All frames processed": true,
+                "All scenes processed": true,
+                "Baseline established for every scene": true,
+                "No incorrect flickering events": true,
+                "No confirmed flickering frames": true,
+                "Expected brightness events preserved": true,
+                "All lights free from flickering at end": true
+            },
+            "passed": true
+        },
+        {
+            "video": "cctv_road.mp4",
+            "fps": 30.0,
+            "total_frames": 617,
+            "total_scenes": 3,
+            "maximum_cycles": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "confirmed_flickering_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "flickering_events": [],
+            "brightness_events": [],
+            "final_flickering_status": {
+                "SL1": "NO FLICKERING",
+                "SL2": "NO FLICKERING",
+                "SL3": "NO FLICKERING",
+                "SR1": "NO FLICKERING",
+                "SR2": "NO FLICKERING",
+                "SR3": "NO FLICKERING"
+            },
+            "final_brightness_status": {
+                "SL1": "NORMAL",
+                "SL2": "NORMAL",
+                "SL3": "NORMAL",
+                "SR1": "NORMAL",
+                "SR2": "NORMAL",
+                "SR3": "NORMAL"
+            },
+            "validation": {
+                "All frames processed": true,
+                "All scenes processed": true,
+                "Baseline established for every scene": true,
+                "No incorrect flickering events": true,
+                "No confirmed flickering frames": true,
+                "Expected brightness events preserved": true,
+                "All lights free from flickering at end": true
+            },
+            "passed": true
+        },
+        {
+            "video": "Complete_light_failure.mp4",
+            "fps": 24.0,
+            "total_frames": 240,
+            "total_scenes": 1,
+            "maximum_cycles": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "confirmed_flickering_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "flickering_events": [],
+            "brightness_events": [
+                {
+                    "scene_id": 1,
+                    "light_id": "SL1",
+                    "event_type": "FAULT",
+                    "status": "COMPLETE LIGHT FAILURE",
+                    "previous_status": "NORMAL",
+                    "start_frame": 63,
+                    "confirmed_frame": 74,
+                    "time_seconds": 3.083,
+                    "brightness": 13.3,
+                    "baseline": 161.41,
+                    "reduction": 91.76
+                }
+            ],
+            "final_flickering_status": {
+                "SL1": "NO FLICKERING",
+                "SL2": "NO FLICKERING",
+                "SL3": "NO FLICKERING",
+                "SR1": "NO FLICKERING",
+                "SR2": "NO FLICKERING",
+                "SR3": "NO FLICKERING"
+            },
+            "final_brightness_status": {
+                "SL1": "COMPLETE LIGHT FAILURE",
+                "SL2": "NORMAL",
+                "SL3": "NORMAL",
+                "SR1": "NORMAL",
+                "SR2": "NORMAL",
+                "SR3": "NORMAL"
+            },
+            "validation": {
+                "All frames processed": true,
+                "All scenes processed": true,
+                "Baseline established for every scene": true,
+                "No incorrect flickering events": true,
+                "No confirmed flickering frames": true,
+                "Expected brightness events preserved": true,
+                "All lights free from flickering at end": true
+            },
+            "passed": true
+        },
+        {
+            "video": "Insufficient_brightness.mp4",
+            "fps": 24.0,
+            "total_frames": 240,
+            "total_scenes": 1,
+            "maximum_cycles": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "confirmed_flickering_frames": {
+                "SL1": 0,
+                "SL2": 0,
+                "SL3": 0,
+                "SR1": 0,
+                "SR2": 0,
+                "SR3": 0
+            },
+            "flickering_events": [],
+            "brightness_events": [
+                {
+                    "scene_id": 1,
+                    "light_id": "SR2",
+                    "event_type": "FAULT",
+                    "status": "INSUFFICIENT BRIGHTNESS",
+                    "previous_status": "NORMAL",
+                    "start_frame": 58,
+                    "confirmed_frame": 81,
+                    "time_seconds": 3.375,
+                    "brightness": 28.4,
+                    "baseline": 55.65,
+                    "reduction": 48.97
+                },
+                {
+                    "scene_id": 1,
+                    "light_id": "SR2",
+                    "event_type": "RECOVERY",
+                    "status": "NORMAL",
+                    "previous_status": "INSUFFICIENT BRIGHTNESS",
+                    "start_frame": 158,
+                    "confirmed_frame": 169,
+                    "time_seconds": 7.042,
+                    "brightness": 56.15,
+                    "baseline": 55.65,
+                    "reduction": 0.0
+                }
+            ],
+            "final_flickering_status": {
+                "SL1": "NO FLICKERING",
+                "SL2": "NO FLICKERING",
+                "SL3": "NO FLICKERING",
+                "SR1": "NO FLICKERING",
+                "SR2": "NO FLICKERING",
+                "SR3": "NO FLICKERING"
+            },
+            "final_brightness_status": {
+                "SL1": "NORMAL",
+                "SL2": "NORMAL",
+                "SL3": "NORMAL",
+                "SR1": "NORMAL",
+                "SR2": "NORMAL",
+                "SR3": "NORMAL"
+            },
+            "validation": {
+                "All frames processed": true,
+                "All scenes processed": true,
+                "Baseline established for every scene": true,
+                "No incorrect flickering events": true,
+                "No confirmed flickering frames": true,
+                "Expected brightness events preserved": true,
+                "All lights free from flickering at end": true
+            },
+            "passed": true
+        }
+    ],
+    "final_result": "PASS"
+}

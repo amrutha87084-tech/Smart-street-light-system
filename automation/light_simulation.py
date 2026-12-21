@@ -8,8 +8,8 @@ from automation.brightness_control import (
 class StreetlightSimulation:
 
     LIGHT_IDS = [
-        "SL1", "SL2", "SL3", "SL4",
-        "SR1", "SR2", "SR3", "SR4"
+        "SL1", "SL2", "SL3",
+        "SR1", "SR2", "SR3"
     ]
 
     def __init__(self):
@@ -36,6 +36,8 @@ class StreetlightSimulation:
         delta_time=1 / 25
     ):
 
+        delta_time = max(0.0, float(delta_time))
+
         target = calculate_brightness(
             is_day,
             vehicle_count,
@@ -43,53 +45,80 @@ class StreetlightSimulation:
             traffic_density
         )
 
-        # Daytime: all lights OFF
+        # DAYTIME: ALL SIX STREETLIGHTS OFF
+
         if is_day:
 
             for light_id in self.LIGHT_IDS:
 
-                self.lights[light_id]["brightness"] = 0.0
-                self.lights[light_id]["target_brightness"] = 0.0
-                self.lights[light_id]["status"] = "OFF"
+                light = self.lights[light_id]
+
+                light["previous_brightness"] = (
+                    light["brightness"]
+                )
+
+                light["brightness"] = 0.0
+                light["target_brightness"] = 0.0
+                light["status"] = "OFF"
 
             self.first_night_frame = True
 
+        # NIGHTTIME OPERATION
+
         else:
 
-            # Start nighttime at exactly 5%
+            # First nighttime frame starts at exactly 5%
+
             if self.first_night_frame:
 
                 for light_id in self.LIGHT_IDS:
 
-                    self.lights[light_id]["brightness"] = 5.0
+                    light = self.lights[light_id]
+
+                    light["previous_brightness"] = (
+                        light["brightness"]
+                    )
+
+                    light["brightness"] = 5.0
+                    light["target_brightness"] = target
+                    light["status"] = "ON"
 
                 self.first_night_frame = False
 
-            # Independently update all eight lights
-            for light_id in self.LIGHT_IDS:
+            # Smooth brightness adjustment
 
-                light = self.lights[light_id]
+            else:
 
-                current = light["brightness"]
+                for light_id in self.LIGHT_IDS:
 
-                light["previous_brightness"] = current
+                    light = self.lights[light_id]
 
-                updated = smooth_brightness(
-                    current,
-                    target,
-                    delta_time=delta_time
-                )
+                    current = light["brightness"]
 
-                light["brightness"] = updated
-                light["target_brightness"] = target
+                    light["previous_brightness"] = current
 
-                light["status"] = (
-                    "ON" if updated > 0 else "OFF"
-                )
+                    updated = smooth_brightness(
+                        current,
+                        target,
+                        delta_time=delta_time
+                    )
+
+                    updated = max(
+                        0.0,
+                        min(100.0, updated)
+                    )
+
+                    light["brightness"] = updated
+                    light["target_brightness"] = target
+
+                    light["status"] = (
+                        "ON" if updated > 0 else "OFF"
+                    )
 
         self.previous_is_day = is_day
 
-        # Return individual light information
+        # INDIVIDUAL STREETLIGHT RESULTS
+
         light_results = {}
 
         for light_id in self.LIGHT_IDS:
@@ -101,8 +130,15 @@ class StreetlightSimulation:
                 "brightness": round(
                     light["brightness"], 2
                 ),
-                "target_brightness": light["target_brightness"]
+                "target_brightness": (
+                    light["target_brightness"]
+                ),
+                "previous_brightness": round(
+                    light["previous_brightness"], 2
+                )
             }
+
+        # AVERAGE BRIGHTNESS
 
         average_brightness = sum(
             item["brightness"]
@@ -111,7 +147,9 @@ class StreetlightSimulation:
 
         return {
             "lights": light_results,
-            "brightness": round(average_brightness, 2),
+            "brightness": round(
+                average_brightness, 2
+            ),
             "target_brightness": target,
             "condition": "Day" if is_day else "Night",
             "vehicles": vehicle_count,

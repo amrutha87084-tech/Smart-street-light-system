@@ -1,0 +1,15 @@
+[
+    {
+        "scene_id": 1,
+        "light_id": "SL1",
+        "event_type": "FAULT",
+        "status": "COMPLETE LIGHT FAILURE",
+        "previous_status": "NORMAL",
+        "start_frame": 63,
+        "confirmed_frame": 74,
+        "time_seconds": 3.083,
+        "brightness": 13.3,
+        "baseline": 161.41,
+        "reduction": 91.76
+    }
+]
