@@ -96,9 +96,54 @@ Smart-street-light-system/
 │   └── light_simulation.py
 │
 ├── detection/
+│   ├── __init__.py
+│   ├── automatic_calibration.py
+│   ├── calibration_manager.py
+│   ├── streetlight_detection.py
+│   ├── streetlight_monitor.py
+│   ├── streetlight_selector.py
 │   ├── test_yolo.py
 │   ├── vehicle_detection.py
 │   └── video_processor.py
+│
+├── models/
+│   ├── streetlight_best.pt
+│   └── yolov8n.pt
+│
+├── data/
+│   ├── dataset/
+│   │   └── streetlight/
+│   │       └── images/
+│   ├── streetlight_calibrations/
+│   │   ├── auto_complete_failure.json
+│   │   ├── auto_low_traffic.json
+│   │   └── complete_light_failure.json
+│   └── streetlight_dataset/
+│       ├── data.yaml
+│       ├── train/
+│       ├── valid/
+│       └── test/
+│
+├── scripts/
+│   ├── prepare_streetlight_dataset.py
+│   └── train_streetlight.py
+│
+├── tests/
+│   ├── test_all_detection_boxes.py
+│   ├── test_automatic_calibration.py
+│   ├── test_brightness_classification.py
+│   ├── test_calibration_loader.py
+│   ├── test_calibration_visual.py
+│   ├── test_custom_streetlight.py
+│   ├── test_detection_multiple_frames.py
+│   ├── test_streetlight_detection.py
+│   ├── test_streetlight_monitor.py
+│   ├── test_streetlight_selector.py
+│   └── test_video.py
+│
+├── runs/
+│   └── detect/
+│       └── YOLO training and prediction outputs
 │
 ├── input_videos/
 │   ├── empty_road.mp4
@@ -108,12 +153,15 @@ Smart-street-light-system/
 │   └── Complete_light_failure.mp4
 │
 ├── output/
+│   ├── previews/
+│   │   └── test preview images (.jpg)
+│   ├── streetlight_tests/
+│   │   └── streetlight detection test images (.jpg)
 │   ├── processed_traffic.mp4
+│   ├── processed_traffic_browser.mp4
 │   └── traffic_results.csv
 │
 ├── app.py
-├── test_video.py
-├── yolov8n.pt
 ├── README.md
 └── .gitignore
 

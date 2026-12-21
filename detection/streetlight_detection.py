@@ -8,7 +8,7 @@ LIGHT_IDS = [
     "SR1", "SR2", "SR3"
 ]
 
-MODEL_PATH = "streetlight_best.pt"
+MODEL_PATH = "models/streetlight_best.pt"
 
 # Load custom-trained model
 model = YOLO(MODEL_PATH)

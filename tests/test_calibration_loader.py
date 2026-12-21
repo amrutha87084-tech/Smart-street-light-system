@@ -1,7 +1,11 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from detection.calibration_manager import load_calibration
 
-CALIBRATION_FILE = "streetlight_calibrations/low_traffic.json"
+CALIBRATION_FILE = "data/streetlight_calibrations/low_traffic.json"
 
 lights = load_calibration(CALIBRATION_FILE)
 

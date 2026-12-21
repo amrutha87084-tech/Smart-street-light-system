@@ -2,7 +2,7 @@
 from ultralytics import YOLO
 
 # Load the YOLOv8 Nano model
-model = YOLO("yolov8n.pt")
+model = YOLO("models/yolov8n.pt")
 
 # COCO classes we want to detect
 TARGET_CLASSES = {

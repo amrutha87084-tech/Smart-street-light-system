@@ -1,3 +1,7 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import cv2
 from detection.streetlight_detection import detect_candidates
@@ -36,7 +40,7 @@ for item in candidates:
         2
     )
 
-cv2.imwrite("low_traffic_detection.jpg", output)
+cv2.imwrite("output/previews/low_traffic_detection.jpg", output)
 
 cap.release()
 

@@ -3,10 +3,10 @@ from ultralytics import YOLO
 from pathlib import Path
 
 # Dataset configuration
-DATASET = Path("streetlight_dataset/data.yaml")
+DATASET = Path("data/streetlight_dataset/data.yaml")
 
 # Load pretrained YOLOv8 nano model
-model = YOLO("yolov8n.pt")
+model = YOLO("models/yolov8n.pt")
 
 # Train custom streetlight detector
 results = model.train(

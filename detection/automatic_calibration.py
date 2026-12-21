@@ -81,12 +81,12 @@ def automatic_calibration(video_path, output_name):
         }
 
     os.makedirs(
-        "streetlight_calibrations",
+        "data/streetlight_calibrations",
         exist_ok=True
     )
 
     output_path = os.path.join(
-        "streetlight_calibrations",
+        "data/streetlight_calibrations",
         output_name + ".json"
     )
 

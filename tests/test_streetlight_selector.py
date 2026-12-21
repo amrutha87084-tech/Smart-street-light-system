@@ -1,3 +1,7 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
 import os
@@ -10,9 +14,9 @@ selected_lights = select_streetlights(VIDEO_PATH)
 
 if selected_lights:
 
-    os.makedirs("streetlight_calibrations", exist_ok=True)
+    os.makedirs("data/streetlight_calibrations", exist_ok=True)
 
-    calibration_file = "streetlight_calibrations/low_traffic.json"
+    calibration_file = "data/streetlight_calibrations/low_traffic.json"
 
     with open(calibration_file, "w") as file:
         json.dump(selected_lights, file, indent=4)

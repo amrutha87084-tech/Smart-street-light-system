@@ -1,8 +1,13 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from detection.calibration_manager import load_calibration
 from detection.streetlight_monitor import StreetlightMonitor
 
 calibration = load_calibration(
-    "streetlight_calibrations/low_traffic.json"
+    "data/streetlight_calibrations/low_traffic.json"
 )
 
 monitor = StreetlightMonitor(calibration)

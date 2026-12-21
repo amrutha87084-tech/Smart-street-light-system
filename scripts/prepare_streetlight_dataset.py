@@ -3,7 +3,7 @@ import cv2
 import os
 
 VIDEO_FOLDER = "input_videos"
-OUTPUT_FOLDER = "dataset/streetlight/images"
+OUTPUT_FOLDER = "data/dataset/streetlight/images"
 
 VIDEOS = [
     "empty_road.mp4",

@@ -1,3 +1,8 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import cv2
 from detection.streetlight_detection import detect_candidates
 
@@ -37,7 +42,7 @@ for i, item in enumerate(candidates):
         2
     )
 
-cv2.imwrite("all_detection_candidates.jpg", frame)
+cv2.imwrite("output/previews/all_detection_candidates.jpg", frame)
 
 print("Total detections:", len(candidates))
 print("Saved: all_detection_candidates.jpg")
