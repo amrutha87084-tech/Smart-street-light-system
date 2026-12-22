@@ -1,6 +1,6 @@
 # Smart Streetlight dashboard handoff
 
-The redesigned dashboard runs from [app.py](app.py). The local instance is listening on [localhost:8779](http://localhost:8779/). The separate [design preview](premium_prototype/app.py) uses recorded examples for visual review.
+The redesigned dashboard runs from [app.py](../../../app.py). The local instance is listening on [localhost:8779](http://localhost:8779/). The separate [design preview](../../../premium_prototype/app.py) uses recorded examples for visual review.
 
 ## Run locally
 
@@ -25,14 +25,14 @@ If the local server is already running, open or refresh its existing URL.
 
 | File | Responsibility |
 | --- | --- |
-| [app.py](app.py) | Controls, run state, processing callbacks, and the three dashboard views |
-| [dashboard_ui.py](dashboard_ui.py) | Preview, metrics, charts, reports, and component registration |
-| [dashboard_assets/](dashboard_assets/) | Appearance, typography, navigation, startup, lamp inspection, and video seeks |
-| [detection/video_processor.py](detection/video_processor.py) | Processing entry point and export paths. Dashboard runs use individual folders under `output/dashboard_runs/`. Command-line runs default to `output/`. |
+| [app.py](../../../app.py) | Controls, run state, processing callbacks, and the three dashboard views |
+| [dashboard_ui.py](../../../dashboard_ui.py) | Preview, metrics, charts, reports, and component registration |
+| [dashboard_assets/](../../../dashboard_assets/) | Appearance, typography, navigation, startup, lamp inspection, and video seeks |
+| [detection/video_processor.py](../../../detection/video_processor.py) | Processing entry point and export paths. Dashboard runs use individual folders under `output/dashboard_runs/`. Command-line runs default to `output/`. |
 
 ## Verification
 
-- The integration passed **606 of 606 checks** across the seven core regression modules, plus both video-dimension tests. [Test commands](README.md) · [Integration results](PREMIUM_FRONTEND_REDESIGN_REPORT.md)
+- The integration passed **606 of 606 checks** across the seven core regression modules, plus both video-dimension tests. [Test commands](../../../README.md) · [Integration results](PREMIUM_FRONTEND_REDESIGN_REPORT.md)
 - Edge verified Night processing, an SL2 recovery seek at **7.958 s**, and the synthetic Day run with a **0%** command. The Day run exported **240 traffic rows** and **1,440 lamp rows**. Browser checks also covered uploads, camera confirmation, all three downloads, mobile navigation, and the final typography and tab changes in both appearances.
 - The Day lights-ON result uses a synthetic demo. These checks validate the software workflow. Field detection accuracy and physical energy consumption require separate measurements.
 

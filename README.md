@@ -4,6 +4,20 @@ The system uses YOLOv8 and OpenCV to analyze road video, simulate brightness con
 
 Brightness commands, heartbeat traffic, and energy use are simulated. The demo footage exercises the software under controlled conditions. Field accuracy and physical electricity savings require separate measurements.
 
+## Key features
+
+- YOLOv8 vehicle, pedestrian and custom streetlight detection.
+- Six-lamp adaptive brightness simulation with gradual transitions.
+- Automatic nighttime scene calibration and streetlight tracking.
+- Visual detection of complete light failure, insufficient brightness and flickering.
+- Simulated heartbeat-based communication fault monitoring.
+- Daytime light-on fault monitoring with matching calibration.
+- Interactive monitoring, analytics, fault and recovery reports, and downloadable results.
+
+## Technology stack
+
+Python 3.11, YOLOv8 (Ultralytics), OpenCV, PyTorch, NumPy, Pandas, Streamlit, Altair, HTML/CSS/JavaScript and imageio-ffmpeg.
+
 ## Install and run
 
 Use 64-bit Python 3.11. The tested setup is Windows with the CPU-capable PyTorch installation from the requirements file. Run the app and tests from the repository root so the model, video, and calibration paths resolve.
@@ -65,6 +79,36 @@ The selector writes `output/streetlight_tests/manual_calibration/my_daytime_came
 
 The app accepts MP4, AVI, and MOV inputs supported by the local OpenCV decoder. The current MP4 export requires even input width and height to prevent cropping. Back up existing results before a new processing run if you need to keep them. The dashboard offers downloads of the processed video, traffic CSV, and per-lamp CSV. It displays fault and recovery history separately. The energy calculation assumes a rated 100 W per lamp.
 
+## Project structure
+
+```text
+Smart-street-light-system/
+├── .streamlit/
+├── docs/
+│   └── archive/
+│       ├── backups/
+│       └── reports/
+├── automation/
+├── dashboard_assets/
+├── data/
+│   └── streetlight_calibrations/
+├── dataset/
+├── detection/
+├── input_videos/
+├── models/
+├── output/                  # Generated during analysis
+├── premium_prototype/       # Separate design preview
+├── runs/                    # YOLO training and prediction artifacts
+├── scripts/
+├── tests/
+├── app.py
+├── dashboard_ui.py
+├── requirements.txt
+└── README.md
+```
+
+Archived reports, backups, and source snapshots are grouped under `docs/archive/`; they are not required to run the dashboard.
+
 ## Tests
 
 Run the core modules from the repository root. The video processor regression runs full inference over multiple clips and can take several minutes on a CPU. Use a separate test copy if you need to preserve an active dashboard's outputs or calibration files.
@@ -92,26 +136,6 @@ foreach ($module in $modules) {
 ```
 
 The two automatic calibration diagnostics default to the provided nighttime clips. Supply video paths as arguments to check other inputs explicitly. They return a nonzero exit code for required calibration or preview failures. Daytime operation uses the manual calibration workflow above. The low-traffic regression uses `data/streetlight_calibrations/scenes/low_traffic.json`, which records the source clip and frame boundaries.
-
-## Team contributions
-
-Member 1 – AI-Based Traffic Detection
-
-- Python environment setup.
-- YOLOv8 integration.
-- Vehicle and pedestrian detection.
-- OpenCV video processing.
-- Traffic density analysis.
-- Processed video and traffic data generation.
-
-Member 2 – Streetlight Automation and Fault Detection
-
-- Automatic brightness control.
-- Day/night simulation.
-- Streetlight fault detection.
-- Energy consumption analysis.
-- Streamlit dashboard development.
-- System integration and testing.
 
 ## Future enhancements
 
