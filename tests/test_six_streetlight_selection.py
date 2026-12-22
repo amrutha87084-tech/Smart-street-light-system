@@ -48,7 +48,7 @@ print("Success:", selection_result["success"])
 print("Message:", selection_result["message"])
 
 if not selection_result["success"]:
-    exit()
+    raise SystemExit(1)
 
 
 with open(CALIBRATION_PATH, "r") as file:
@@ -107,3 +107,6 @@ if passed == 6:
     print("ALL SIX STREETLIGHTS PASSED POSITION VALIDATION")
 else:
     print("SELECTION ALGORITHM NEEDS IMPROVEMENT")
+
+if passed != len(LIGHT_IDS):
+    raise SystemExit(1)

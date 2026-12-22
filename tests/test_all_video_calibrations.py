@@ -11,7 +11,7 @@ from detection.streetlight_selection import (
 )
 
 
-INPUT_DIR = Path("input_videos")
+from tests.calibration_fixtures import calibration_videos
 
 OUTPUT_DIR = Path(
     "output/streetlight_tests/all_videos"
@@ -19,7 +19,7 @@ OUTPUT_DIR = Path(
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-video_files = sorted(INPUT_DIR.glob("*.mp4"))
+video_files = calibration_videos()
 
 results = []
 
@@ -228,3 +228,6 @@ print("\nSuccessful provisional selections:", successful)
 print("Total videos tested:", len(results))
 
 print("\nAll video calibration tests completed.")
+
+if successful != len(video_files):
+    raise SystemExit(1)

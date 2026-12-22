@@ -605,3 +605,6 @@ with open(
 print("\nReport saved:", report_path)
 
 print("\nCommunication reliability test completed.")
+
+if final_result != "PASS":
+    raise SystemExit(1)

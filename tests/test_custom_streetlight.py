@@ -12,13 +12,13 @@ cap = cv2.VideoCapture(VIDEO_PATH)
 
 if not cap.isOpened():
     print("Cannot open video")
-    exit()
+    raise SystemExit(1)
 
 ret, frame = cap.read()
 
 if not ret:
     print("Cannot read video frame")
-    exit()
+    raise SystemExit(1)
 
 candidates = detect_candidates(frame, conf=0.25)
 

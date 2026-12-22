@@ -669,3 +669,6 @@ with open(
 print("\nReport saved:", report_path)
 
 print("\nFlickering false fault prevention test completed.")
+
+if not overall_passed:
+    raise SystemExit(1)

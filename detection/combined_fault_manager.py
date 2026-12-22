@@ -103,7 +103,9 @@ class CombinedFaultManager:
 
             "FLICKERING",
 
-            "INSUFFICIENT BRIGHTNESS"
+            "INSUFFICIENT BRIGHTNESS",
+
+            "DAYTIME LIGHT ON"
         ]:
 
             return "WARNING"
@@ -269,7 +271,10 @@ class CombinedFaultManager:
 
                 frame_number=frame_number,
 
-                source="CCTV VIDEO ANALYSIS",
+                source=details.get(
+                    "monitoring_source",
+                    "CCTV VIDEO ANALYSIS"
+                ),
 
                 details=details
             )
@@ -297,7 +302,10 @@ class CombinedFaultManager:
 
                 frame_number=frame_number,
 
-                source="CCTV VIDEO ANALYSIS",
+                source=details.get(
+                    "monitoring_source",
+                    "CCTV VIDEO ANALYSIS"
+                ),
 
                 details=details
             )
@@ -309,7 +317,13 @@ class CombinedFaultManager:
 
         # Confirmed visual recovery
 
-        elif previous_fault and visual_status == "NORMAL":
+        elif previous_fault and (
+            visual_status == "NORMAL"
+            or (
+                previous_status == "DAYTIME LIGHT ON"
+                and visual_status == "OFF - DAY MODE"
+            )
+        ):
 
             event = self.create_event(
 
@@ -319,13 +333,16 @@ class CombinedFaultManager:
 
                 event_type="RECOVERY",
 
-                status="NORMAL",
+                status=visual_status,
 
                 previous_status=previous_status,
 
                 frame_number=frame_number,
 
-                source="CCTV VIDEO ANALYSIS",
+                source=details.get(
+                    "monitoring_source",
+                    "CCTV VIDEO ANALYSIS"
+                ),
 
                 details=details
             )
@@ -356,7 +373,10 @@ class CombinedFaultManager:
 
                 frame_number=frame_number,
 
-                source="CCTV VIDEO ANALYSIS",
+                source=details.get(
+                    "monitoring_source",
+                    "CCTV VIDEO ANALYSIS"
+                ),
 
                 details=details
             )
@@ -481,8 +501,17 @@ class CombinedFaultManager:
         brightness_result,
         flickering_result,
         communication_result,
-        frame_number
+        frame_number,
+        daytime_result=None
     ):
+
+        if daytime_result is not None:
+
+            if "DAYTIME LIGHT ON" not in self.visual_fault_types:
+
+                self.visual_fault_types.append(
+                    "DAYTIME LIGHT ON"
+                )
 
         scene_id = monitoring_result["scene_id"]
 
@@ -525,6 +554,32 @@ class CombinedFaultManager:
             )
 
 
+            daytime_state = None
+
+            if daytime_result is not None:
+
+                daytime_state = daytime_result[
+                    "streetlights"
+                ][light_id]
+
+                if daytime_state["daytime_fault"]:
+
+                    visual_status = "DAYTIME LIGHT ON"
+
+                elif (
+                    daytime_state["confirmed_status"] == "OFF"
+                    and daytime_state["observed_status"] == "OFF"
+                ):
+
+                    visual_status = "OFF - DAY MODE"
+
+                else:
+
+                    visual_status = daytime_state[
+                        "display_status"
+                    ]
+
+
             # Preserve independent communication status
 
             communication_status = (
@@ -538,6 +593,15 @@ class CombinedFaultManager:
 
                 communication_status
             )
+
+
+            if (
+                daytime_state is not None
+                and visual_status == "OFF - DAY MODE"
+                and communication_status == "CONNECTED"
+            ):
+
+                severity = "HEALTHY"
 
 
             # Collect visual measurements
@@ -562,6 +626,41 @@ class CombinedFaultManager:
                 "flickering_frequency_hz":
                     flickering_state["frequency_hz"]
             }
+
+
+            if daytime_state is not None:
+
+                measurements = (
+                    daytime_state.get("measurements") or {}
+                )
+
+                visual_details.update({
+
+                    "measured_brightness":
+                        measurements.get("mean_brightness"),
+
+                    "observed_status":
+                        daytime_state["observed_status"],
+
+                    "confirmed_status":
+                        daytime_state["confirmed_status"],
+
+                    "display_status":
+                        daytime_state["display_status"],
+
+                    "daytime_fault":
+                        daytime_state["daytime_fault"],
+
+                    "target_brightness": 0.0,
+
+                    "simulated_brightness": 0.0,
+
+                    "daytime_measurements":
+                        measurements,
+
+                    "monitoring_source":
+                        "DAYTIME VIDEO ANALYSIS"
+                })
 
 
             # Collect communication measurements
@@ -734,16 +833,10 @@ class CombinedFaultManager:
                 for light in streetlights.values()
             )
 
-            for fault_type in [
-
-                "COMPLETE LIGHT FAILURE",
-
-                "INSUFFICIENT BRIGHTNESS",
-
-                "FLICKERING",
-
-                "COMMUNICATION FAILURE"
-            ]
+            for fault_type in (
+                self.visual_fault_types
+                + ["COMMUNICATION FAILURE"]
+            )
         }
 
 

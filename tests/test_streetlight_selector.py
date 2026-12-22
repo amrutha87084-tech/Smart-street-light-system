@@ -1,36 +1,34 @@
-import os
-import sys
+"""Interactively create a calibration profile for a fixed camera view."""
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
+import argparse
 import json
-import os
+import sys
+from pathlib import Path
+
+if __package__ is None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from detection.streetlight_selector import select_streetlights
 
-VIDEO_PATH = "input_videos/Complete_light_failure.mp4"
 
-selected_lights = select_streetlights(VIDEO_PATH)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video", type=Path, help="Video whose first frame is used for calibration.")
+    args = parser.parse_args()
 
-if selected_lights:
+    output = Path("output/streetlight_tests/manual_calibration") / f"{args.video.stem}.json"
+    if output.exists():
+        parser.exit(1, f"Calibration already exists at {output}. Back it up before creating another.\n")
 
-    os.makedirs("data/streetlight_calibrations", exist_ok=True)
+    selected = select_streetlights(str(args.video))
+    if not selected:
+        parser.exit(1, "Calibration selection was cancelled or incomplete.\n")
 
-    calibration_file = "data/streetlight_calibrations/low_traffic.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf-8") as profile:
+        json.dump(selected, profile, indent=4)
+    print(f"Saved calibration for {args.video}: {output}")
 
-    with open(calibration_file, "w") as file:
-        json.dump(selected_lights, file, indent=4)
 
-    print("\nSTREETLIGHT POSITIONS SAVED SUCCESSFULLY")
-
-    print("File:", calibration_file)
-
-    for light_id, position in selected_lights.items():
-        print(
-            light_id,
-            "X:", round(position["x"], 3),
-            "Y:", round(position["y"], 3)
-        )
-
-else:
-    print("Selection was not completed.")
+if __name__ == "__main__":
+    main()

@@ -67,6 +67,7 @@ expected_scenes = {
 }
 
 
+lookup_ok = True
 for frame_number, expected in expected_scenes.items():
 
     scene = get_scene_for_frame(
@@ -80,6 +81,7 @@ for frame_number, expected in expected_scenes.items():
         else None
     )
 
+    lookup_ok &= actual == expected
     status = "PASS" if actual == expected else "FAIL"
 
     print(
@@ -96,3 +98,6 @@ print("=" * 65)
 print("Saved:", result.get("saved_path"))
 
 print("\nAutomatic scene calibration test completed.")
+
+if not lookup_ok or result["successful_scenes"] != 3 or result["failed_scenes"]:
+    raise SystemExit(1)

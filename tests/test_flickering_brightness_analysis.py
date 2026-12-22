@@ -572,3 +572,6 @@ print("\nMeasurements saved:", csv_path)
 print("Analysis report saved:", report_path)
 
 print("\nFlickering brightness analysis completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

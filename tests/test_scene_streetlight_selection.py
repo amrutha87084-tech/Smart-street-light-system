@@ -203,3 +203,6 @@ print(
 )
 
 print("\nScene streetlight selection test completed.")
+
+if not scenes or successful_scenes != len(scenes):
+    raise SystemExit(1)

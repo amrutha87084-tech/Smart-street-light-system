@@ -21,4 +21,4 @@ try:
     print("Output video:", output)
 
 except Exception as error:
-    print("Error:", error)
+    raise SystemExit(f"Video processing failed: {error}") from error

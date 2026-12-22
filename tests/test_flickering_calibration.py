@@ -245,3 +245,6 @@ print(
 print("Preview folder:", OUTPUT_DIR)
 
 print("\nFlickering calibration test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

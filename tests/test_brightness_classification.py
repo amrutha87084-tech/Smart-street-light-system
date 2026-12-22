@@ -1,43 +1,35 @@
-import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if __package__ is None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from detection.calibration_manager import load_calibration
 from detection.streetlight_monitor import StreetlightMonitor
+from tests.calibration_fixtures import load_low_traffic_lights
 
-calibration = load_calibration(
-    "data/streetlight_calibrations/low_traffic.json"
-)
 
-monitor = StreetlightMonitor(calibration)
-
+monitor = StreetlightMonitor(load_low_traffic_lights())
 baseline = {
     "SL1": 165,
     "SL2": 53,
     "SL3": 63,
     "SR1": 162,
     "SR2": 56,
-    "SR3": 30
+    "SR3": 30,
 }
-
 scenarios = {
     "NORMAL": 0.95,
-    "DIMMING": 0.50,
-    "FAILURE": 0.05
+    "POSSIBLE DIMMING": 0.50,
+    "POSSIBLE LIGHT FAILURE": 0.05,
 }
 
-for scenario, factor in scenarios.items():
-
-    print(f"\n{scenario} TEST")
-    print("-" * 40)
-
+failed = False
+for expected, factor in scenarios.items():
     for light_id, normal in baseline.items():
+        status = monitor.classify_brightness(light_id, normal, normal * factor)
+        print(f"{light_id}: expected {expected}, observed {status}")
+        if status != expected:
+            failed = True
 
-        current = normal * factor
-
-        status = monitor.classify_brightness(
-            light_id, normal, current
-        )
-
-        print(f"{light_id}: {status}")
+if failed:
+    raise SystemExit(1)

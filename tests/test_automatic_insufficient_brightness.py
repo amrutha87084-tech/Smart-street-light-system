@@ -460,3 +460,6 @@ print("\nMeasurements saved:", csv_path)
 print("Events saved:", event_path)
 
 print("\nInsufficient brightness test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

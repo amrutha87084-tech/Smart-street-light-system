@@ -73,7 +73,7 @@ print("Message:", selection_result["message"])
 
 
 if not selection_result["success"]:
-    exit()
+    raise SystemExit(1)
 
 
 selected_lights = selection_result["lights"]
@@ -87,7 +87,7 @@ cap.release()
 
 if not ret:
     print("Unable to read video.")
-    exit()
+    raise SystemExit(1)
 
 
 height, width = frame.shape[:2]

@@ -1,0 +1,5 @@
+html[data-premium-theme="light"] { color-scheme:light; --premium-shell:#eeede7; }
+html[data-premium-theme="dark"] { color-scheme:dark; --premium-shell:#0e1117; }
+.stApp, [data-testid="stMain"] { background:var(--premium-shell,#eeede7); }
+[data-testid="stHeader"] { display:none; }
+[data-testid="stMainBlockContainer"] { max-width:none; padding:0; }

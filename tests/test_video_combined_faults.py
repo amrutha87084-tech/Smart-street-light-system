@@ -1070,3 +1070,6 @@ print("\nMeasurements saved:", csv_path)
 print("Report saved:", report_path)
 
 print("\nVideo-based combined fault test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

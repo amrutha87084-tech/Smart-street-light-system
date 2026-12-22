@@ -231,3 +231,6 @@ print(
 )
 
 print("Preview folder:", OUTPUT_DIR)
+
+if not final_pass:
+    raise SystemExit(1)

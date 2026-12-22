@@ -8,7 +8,7 @@ from detection.scene_calibration import (
 )
 
 
-INPUT_DIR = Path("input_videos")
+from tests.calibration_fixtures import LIGHT_IDS, calibration_videos
 
 OUTPUT_DIR = Path(
     "output/streetlight_tests/final_calibrations"
@@ -19,18 +19,14 @@ OUTPUT_DIR.mkdir(
     exist_ok=True
 )
 
-EXPECTED_IDS = {
-    "SL1", "SL2", "SL3",
-    "SR1", "SR2", "SR3"
-}
-
-video_files = sorted(INPUT_DIR.glob("*.mp4"))
+video_files = calibration_videos()
 
 total_scenes = 0
 successful_scenes = 0
 failed_scenes = 0
 total_lights = 0
 saved_previews = 0
+preview_failures = 0
 
 summary = []
 
@@ -46,8 +42,7 @@ for video_path in video_files:
     print("=" * 75)
 
     result = calibrate_video_scenes(
-        video_path=str(video_path),
-        output_name=video_path.stem
+        video_path=str(video_path)
     )
 
     video_success = 0
@@ -55,6 +50,11 @@ for video_path in video_files:
     total_scenes += result["total_scenes"]
 
     print("Total scenes:", result["total_scenes"])
+
+    if not result["scenes"]:
+        print("FAIL: no usable scenes found.")
+        failed_scenes += 1
+        continue
 
     cap = cv2.VideoCapture(str(video_path))
 
@@ -74,12 +74,12 @@ for video_path in video_files:
         lights = scene["lights"]
 
         valid_ids = (
-            set(lights.keys()) == EXPECTED_IDS
+            lights.keys() == LIGHT_IDS
         )
 
         valid_coordinates = all(
-            0 <= light["x"] <= 1
-            and 0 <= light["y"] <= 1
+            0 <= light["x"] < 1
+            and 0 <= light["y"] < 1
 
             for light in lights.values()
         )
@@ -145,6 +145,7 @@ for video_path in video_files:
         if not ret:
 
             print("Unable to read preview frame.")
+            preview_failures += 1
 
             continue
 
@@ -214,6 +215,7 @@ for video_path in video_files:
         else:
 
             print("Preview save failed.")
+            preview_failures += 1
 
     cap.release()
 
@@ -223,7 +225,6 @@ for video_path in video_files:
         "passed": video_success
     })
 
-    print("\nJSON saved:", result.get("saved_path"))
 
 
 print("\n" + "=" * 75)
@@ -246,5 +247,9 @@ print("Successful scenes:", successful_scenes)
 print("Failed scenes:", failed_scenes)
 print("Total selected light positions:", total_lights)
 print("Saved previews:", saved_previews)
+print("Preview failures:", preview_failures)
 
 print("\nAll video calibration test completed.")
+
+if failed_scenes or preview_failures:
+    raise SystemExit(1)

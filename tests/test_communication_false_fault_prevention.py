@@ -1011,3 +1011,6 @@ print(
     "\nCommunication false fault prevention "
     "test completed."
 )
+
+if not overall_passed:
+    raise SystemExit(1)

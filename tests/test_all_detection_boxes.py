@@ -14,7 +14,7 @@ cap.release()
 
 if not ret:
     print("Unable to read video.")
-    exit()
+    raise SystemExit(1)
 
 candidates = detect_candidates(frame, conf=0.20)
 

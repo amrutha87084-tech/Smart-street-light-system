@@ -12,7 +12,7 @@ cap = cv2.VideoCapture(VIDEO_PATH)
 
 if not cap.isOpened():
     print("Unable to open video.")
-    exit()
+    raise SystemExit(1)
 
 frame_numbers = [0, 24, 48, 72, 96, 120, 144, 168, 192, 216]
 

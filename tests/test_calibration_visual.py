@@ -21,7 +21,7 @@ cap.release()
 
 if not ret:
     print("Unable to read video.")
-    exit()
+    raise SystemExit(1)
 
 output = draw_light_positions(frame, calibration)
 

@@ -118,3 +118,6 @@ print("Failed videos:", len(video_files) - passed_videos)
 print("Total scenes:", total_scenes)
 
 print("\nScene segmentation test completed.")
+
+if not video_files or passed_videos != len(video_files):
+    raise SystemExit(1)

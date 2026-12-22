@@ -18,7 +18,7 @@ cap = cv2.VideoCapture(VIDEO_PATH)
 
 if not cap.isOpened():
     print("Unable to open video.")
-    exit()
+    raise SystemExit(1)
 
 fps = cap.get(cv2.CAP_PROP_FPS)
 if fps <= 0:

@@ -1,431 +1,405 @@
+"""Streamlit entry point for Smart Streetlight."""
 
-import streamlit as st
-import cv2
-import os
-import tempfile
+from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory, mkdtemp
+
+import cv2
 import imageio_ffmpeg
+import streamlit as st
 
+from dashboard_ui import (
+    ASSETS, LIGHTING_STYLES, dashboard_shell, demo_preview, downloads, energy_report, event_links,
+    fault_report, header, lighting_control, monitor_title, show_lamps, show_metrics, show_preview,
+    sidebar_section, snapshot, source_details, startup_screen, update_live_feed, uploaded_preview,
+)
 from detection.video_processor import process_video
-from automation.light_simulation import StreetlightSimulation
-from automation.fault_detection import FaultDetector
-from automation.energy_analysis import EnergyAnalyzer
+
+DEFAULT_CALIBRATION = Path("data/streetlight_calibrations/day_traffic.json")
+DEMOS = {
+    "Night": {
+        "Low Traffic": "low_traffic.mp4",
+        "Empty Road": "empty_road.mp4",
+        "High to Medium Traffic": "high_to_medium_traffic.mp4",
+        "Multiple Camera Scenes": "cctv_road.mp4",
+        "Complete Light Failure": "Complete_light_failure.mp4",
+        "Insufficient Brightness": "Insufficient_brightness.mp4",
+        "Flickering": "Flickering.mp4",
+    },
+    "Day": {
+        "Daytime - Lights OFF": "day_traffic.mp4",
+        "Daytime - Lights ON (Synthetic)": "day_traffic_lights_on_synthetic.mp4",
+    },
+}
+SAVED = "Use Saved Daytime Calibration"
+UPLOAD_PROFILE = "Upload Calibration JSON"
+NO_VISUAL = "Day Mode Without Visual Monitoring"
+BUILT_IN = "Built-in Demonstration"
+UPLOAD = "Upload Video"
+SYNTHETIC_DEMO = "Daytime - Lights ON (Synthetic)"
 
 
-# PAGE CONFIGURATION
+def source_label(source):
+    return "Built-in demo" if source == BUILT_IN else "Upload video"
 
-st.set_page_config(
-    page_title="Smart Streetlight System",
-    page_icon="💡",
-    layout="wide"
-)
+st.set_page_config(page_title="Smart Streetlight", layout="wide")
+st.html(ASSETS / "dashboard.css")
+dashboard_shell(key="streetlight_navigation")
+startup_screen(key="streetlight_startup")
 
-st.title("Smart Streetlight Automation and Fault Detection System")
-st.subheader("AI Traffic Monitoring Dashboard")
-
-st.write(
-    "Upload a road traffic video to detect vehicles and pedestrians "
-    "and simulate intelligent streetlight operation."
-)
+state = st.session_state
+state.setdefault("lighting_mode", "Night")
+state.setdefault("processing", False)
+state.setdefault("completed_run", None)
+state.setdefault("run_error", None)
 
 
-# SIMULATION SETTINGS
-
-st.sidebar.header("Simulation Settings")
-
-lighting = st.sidebar.radio(
-    "Lighting Condition",
-    ["Night", "Day"],
-    index=0,
-    key="lighting_condition"
-)
-
-st.sidebar.subheader("Fault Simulation")
-
-failure = st.sidebar.checkbox(
-    "Simulate complete light failure",
-    value=False,
-    key="fault_failure"
-)
-
-low_brightness = st.sidebar.checkbox(
-    "Simulate insufficient brightness",
-    value=False,
-    key="fault_low_brightness"
-)
-
-flickering = st.sidebar.checkbox(
-    "Simulate flickering",
-    value=False,
-    key="fault_flickering"
-)
-
-communication = st.sidebar.checkbox(
-    "Simulate communication failure",
-    value=False,
-    key="fault_communication"
-)
-
-is_day = lighting == "Day"
+def copy_preference(name, widget):
+    state[name] = state[widget]
 
 
-# VIDEO UPLOAD
+def preference(widget, label, name, default, **kwargs):
+    """Persist user selections while the associated widget is hidden."""
+    key = f"_control_{name}"
+    state.setdefault(name, default)
+    state.setdefault(key, state[name])
+    return widget(label, key=key, on_change=copy_preference, args=(name, key), **kwargs)
 
-uploaded_file = st.file_uploader(
-    "Upload road traffic video",
-    type=["mp4", "avi", "mov"]
-)
+
+def set_lighting():
+    selection = state.lighting_selector.mode
+    if not state.processing and selection in DEMOS:
+        state.lighting_mode = selection
 
 
-if uploaded_file is not None:
+def start_processing():
+    state.processing = True
+    state.run_error = None
 
-    st.success("Video uploaded successfully!")
 
-    if st.button("Start AI Detection", type="primary"):
+def display_controls(panel, mode, busy):
+    with panel:
+        sidebar_section("Operating mode")
+        lighting_control(
+            data={"mode": mode, "busy": busy, "style": LIGHTING_STYLES}, default={"mode": "Night"},
+            on_mode_change=set_lighting, key="lighting_selector",
+        )
+        simulate = mode == "Day" and preference(
+            st.checkbox, "Simulate Daytime Light ON", "daytime_fault_simulation", False, disabled=busy
+        )
+        st.divider()
+        sidebar_section("Video source")
+        if simulate:
+            source_type = st.selectbox(
+                "Video source", [BUILT_IN], format_func=source_label, disabled=True,
+                key="synthetic_source", label_visibility="collapsed",
+            )
+        else:
+            source_type = preference(
+                st.selectbox, "Video source", "video_source", BUILT_IN,
+                options=[BUILT_IN, UPLOAD], format_func=source_label,
+                disabled=busy, label_visibility="collapsed",
+            )
 
+        upload = None
         video_path = None
-
-        try:
-
-            extension = os.path.splitext(uploaded_file.name)[1]
-
-            with tempfile.NamedTemporaryFile(
-                delete=False,
-                suffix=extension
-            ) as temp:
-
-                temp.write(uploaded_file.getvalue())
-                video_path = temp.name
-
-            # VIDEO FPS
-
-            capture = cv2.VideoCapture(video_path)
-
-            fps = capture.get(cv2.CAP_PROP_FPS)
-
-            capture.release()
-
-            if fps <= 0:
-                fps = 25
-
-            frame_duration = 1 / (fps * 3600)
-
-            # INITIALIZE MODULES
-
-            simulation = StreetlightSimulation()
-            detector = FaultDetector()
-            energy = EnergyAnalyzer(rated_power=100)
-
-            brightness_history = []
-
-            # DASHBOARD
-
-            st.subheader("Live Traffic and Streetlight Monitoring")
-
-            col1, col2, col3 = st.columns(3)
-
-            vehicle_display = col1.empty()
-            pedestrian_display = col2.empty()
-            density_display = col3.empty()
-
-            col4, col5, col6, col7 = st.columns(4)
-
-            status_display = col4.empty()
-            brightness_display = col5.empty()
-            target_display = col6.empty()
-            energy_display = col7.empty()
-
-            frame_display = st.empty()
-            fault_display = st.empty()
-
-            if is_day:
-                st.info("Day mode: Streetlights are switched OFF.")
+        if source_type == UPLOAD:
+            picked = st.file_uploader(
+                "Upload road traffic video", type=["mp4", "avi", "mov"], key="_video_upload",
+                disabled=busy, on_change=copy_preference, args=("retained_video", "_video_upload"),
+            )
+            upload = picked or state.get("retained_video")
+            if picked is None and upload is not None:
+                st.caption(f"Retained video: {upload.name}")
+                if st.button("Clear retained video", disabled=busy):
+                    state.pop("retained_video", None)
+                    st.rerun()
+        else:
+            st.divider()
+            sidebar_section("Demonstration")
+            if simulate:
+                selected = st.selectbox(
+                    "Demonstration", [SYNTHETIC_DEMO], disabled=True,
+                    key="synthetic_demo", label_visibility="collapsed",
+                )
             else:
-                st.info("Night mode: Intelligent streetlight operation is enabled.")
-
-            # FRAME UPDATE FUNCTION
-
-            def update_dashboard(info):
-
-                # NORMAL BRIGHTNESS SIMULATION
-
-                result = simulation.simulate(
-                    is_day,
-                    info["vehicle_count"],
-                    info["pedestrian_count"],
-                    info["traffic_density"],
-                    delta_time=1 / fps
+                selected = preference(
+                    st.selectbox, "Demonstration", f"demo_{mode}", next(iter(DEMOS[mode])),
+                    options=list(DEMOS[mode]), disabled=busy, label_visibility="collapsed",
+                    format_func=lambda demo: "Low traffic" if demo == "Low Traffic" else demo,
                 )
+            video_path = Path("input_videos") / DEMOS[mode][selected]
 
-                target = float(result["target_brightness"])
-
-                # IMPORTANT:
-                # In normal operation, actual brightness comes
-                # directly from the simulation.
-
-                actual = float(result["brightness"])
-
-                simulated_faults = []
-
-                # DAY MODE
-
-                if is_day:
-
-                    actual = 0
-
-                # COMPLETE LIGHT FAILURE
-
-                elif failure and target > 0:
-
-                    actual = 0
-
-                    simulated_faults.append(
-                        "Complete Light Failure"
-                    )
-
-                # INSUFFICIENT BRIGHTNESS
-
-                elif low_brightness and target > 0:
-
-                    actual = target * 0.5
-
-                    simulated_faults.append(
-                        "Insufficient Brightness"
-                    )
-
-                # FLICKERING
-
-                elif flickering and target > 0:
-
-                    if info["frame_number"] % 2 == 0:
-                        actual = min(100, target + 20)
-                    else:
-                        actual = max(0, target - 20)
-
-                    simulated_faults.append(
-                        "Streetlight Flickering"
-                    )
-
-                # COMMUNICATION FAILURE
-
-                if communication and not is_day:
-
-                    simulated_faults.append(
-                        "Communication Failure"
-                    )
-
-                actual = max(0.0, min(100.0, actual))
-
-                # BRIGHTNESS HISTORY
-
-                brightness_history.append(actual)
-
-                # FAULT DETECTION
-
-                faults = detector.detect_faults(
-                    "SL-001",
-                    actual,
-                    target,
-                    communication_ok=not (communication and not is_day),
-                    brightness_history=brightness_history[-10:],
-                    simulated_faults=simulated_faults
-                )
-
-                # ENERGY CALCULATION
-
-                energy.calculate_energy(
-                    "SL1",
-                    actual,
-                    frame_duration
-                )
-
-                energy_summary = energy.get_summary()
-
-                # TRAFFIC METRICS
-
-                vehicle_display.metric(
-                    "Vehicles",
-                    info["vehicle_count"]
-                )
-
-                pedestrian_display.metric(
-                    "Pedestrians",
-                    info["pedestrian_count"]
-                )
-
-                density_display.metric(
-                    "Traffic Density",
-                    info["traffic_density"]
-                )
-
-                # STREETLIGHT METRICS
-
-                status_display.metric(
-                    "Streetlight Status",
-                    "ON" if actual > 0 else "OFF"
-                )
-
-                brightness_display.metric(
-                    "Actual Brightness",
-                    f"{actual:.1f}%"
-                )
-
-                target_display.metric(
-                    "Target Brightness",
-                    f"{target:.1f}%"
-                )
-
-                energy_display.metric(
-                    "Energy Consumed",
-                    f"{energy_summary['total']['total_energy_kwh']:.8f} kWh"
-                )
-
-                # FAULT MESSAGE
-
-                if faults:
-
-                    fault_display.warning(
-                        "Detected Faults: " + ", ".join(faults)
-                    )
-
-                else:
-
-                    fault_display.success(
-                        "No faults detected."
-                    )
-
-                # LIVE PROCESSED FRAME
-
-                if info["frame_number"] % 5 == 0:
-
-                    frame = cv2.cvtColor(
-                        info["processed_frame"],
-                        cv2.COLOR_BGR2RGB
-                    )
-
-                    frame_display.image(
-                        frame,
-                        caption=f"Processed Frame {info['frame_number']}",
-                        use_container_width=True
-                    )
-
-                # RETURN ACTUAL BRIGHTNESS
-
-                return {
-                    "brightness": actual
-                }
-
-            # PROCESS VIDEO
-
-            st.info("Processing video. Please wait...")
-
-            output_path = process_video(
-                video_path,
-                on_frame=update_dashboard
+        st.divider()
+        sidebar_section("Streetlight calibration")
+        profile_mode, profile, confirmed = None, None, True
+        if mode == "Night":
+            st.selectbox(
+                "Streetlight calibration", ["Automatic"], disabled=True,
+                key="night_calibration", label_visibility="collapsed",
+                help="Night mode automatically calibrates the streetlights in each camera scene.",
             )
-
-            st.success("Video processing completed!")
-
-            # H.264 CONVERSION
-
-            st.info("Preparing video for dashboard playback...")
-
-            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-
-            os.makedirs("output", exist_ok=True)
-
-            browser_output_path = os.path.join(
-                "output",
-                "processed_traffic_browser.mp4"
+        else:
+            profile_mode = preference(
+                st.selectbox, "Streetlight calibration", "day_calibration", SAVED,
+                options=[SAVED, UPLOAD_PROFILE, NO_VISUAL], disabled=busy, label_visibility="collapsed",
+                format_func=lambda choice: {
+                    SAVED: "Saved daytime profile", NO_VISUAL: "Without visual monitoring",
+                }.get(choice, choice),
             )
-
-            subprocess.run(
-                [
-                    ffmpeg_exe,
-                    "-y",
-                    "-i", output_path,
-                    "-c:v", "libx264",
-                    "-pix_fmt", "yuv420p",
-                    "-movflags", "+faststart",
-                    "-an",
-                    browser_output_path
-                ],
-                check=True,
-                capture_output=True,
-                text=True
-            )
-
-            st.success("Video is ready for dashboard playback!")
-
-            # PROCESSED VIDEO
-
-            st.subheader("🎬 Processed Traffic Video")
-
-            if os.path.exists(browser_output_path):
-
-                with open(browser_output_path, "rb") as video_file:
-                    video_bytes = video_file.read()
-
-                st.video(
-                    video_bytes,
-                    format="video/mp4"
+            if profile_mode == UPLOAD_PROFILE:
+                profile = st.file_uploader(
+                    "Upload calibration JSON", type=["json"], key="_calibration_upload", disabled=busy,
+                    on_change=copy_preference, args=("calibration_upload", "_calibration_upload"),
                 )
-
-            # ENERGY ANALYSIS
-
-            st.subheader("⚡ Energy Analysis")
-
-            summary = energy.get_summary()
-            total_summary = summary["total"]
-
-            a, b, c = st.columns(3)
-
-            a.metric(
-                "Total Energy Consumption",
-                f"{total_summary['total_energy_kwh']:.8f} kWh"
-            )
-
-            b.metric(
-                "Estimated Energy Saved",
-                f"{total_summary['total_energy_saved_kwh']:.8f} kWh"
-            )
-
-            c.metric(
-                "Energy Savings",
-                f"{total_summary['savings_percentage']:.2f}%"
-            )
-
-            # FAULT RECORDS
-
-            st.subheader("🚨 Fault Records")
-
-            records = detector.get_fault_records()
-
-            if records:
-
-                st.dataframe(
-                    records,
-                    use_container_width=True
-                )
-
+                if profile is None:
+                    profile = state.get("calibration_upload")
+                    if profile is not None:
+                        st.caption(f"Retained calibration: {profile.name}")
+            elif profile_mode == SAVED:
+                st.caption("Saved profile: day_traffic.json")
             else:
+                st.caption("Visual monitoring is disabled. Heartbeat monitoring stays active.")
 
-                st.success(
-                    "No faults detected during simulation."
+            if profile_mode != NO_VISUAL and (source_type == UPLOAD or profile_mode == UPLOAD_PROFILE):
+                source_id = upload.file_id if upload is not None else str(video_path)
+                profile_id = profile.file_id if profile is not None else profile_mode
+                signature = (source_id, profile_id)
+                if state.get("confirmed_camera") != signature:
+                    state["camera_matches"] = False
+                    state["_control_camera_matches"] = False
+                    state["confirmed_camera"] = signature
+                waiting_for_files = (source_type == UPLOAD and upload is None) or (
+                    profile_mode == UPLOAD_PROFILE and profile is None
+                )
+                confirmed = preference(
+                    st.checkbox, "Calibration matches the selected camera view", "camera_matches", False,
+                    disabled=busy or waiting_for_files,
                 )
 
-        except subprocess.CalledProcessError as error:
+    return upload, video_path, profile_mode, profile, confirmed
 
-            st.error("FFmpeg video conversion failed.")
 
-            if error.stderr:
-                st.code(error.stderr)
+def selected_preview(upload, path):
+    if upload is None and path is None:
+        return None, None
+    try:
+        if upload is not None:
+            preview = uploaded_preview(upload.name, upload.getvalue())
+        elif not path.is_file():
+            return None, "The selected demonstration file is missing."
+        else:
+            preview = demo_preview(str(path), path.stat().st_mtime_ns)
+    except (OSError, ValueError, cv2.error) as error:
+        return None, str(error)
 
-        except Exception as error:
+    width, height = preview.resolution
+    if width % 2 or height % 2:
+        return preview, f"The video is {width} × {height}. MP4 export requires even width and height."
+    return preview, None
 
-            st.error(f"Error: {error}")
 
-        finally:
+def prepare_browser_video(output, temp_dir):
+    browser_path = temp_dir / "browser_video.mp4"
+    try:
+        subprocess.run(
+            [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-i", str(output), "-c:v", "libx264",
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(browser_path)],
+            check=True, capture_output=True,
+        )
+        return browser_path.read_bytes(), None
+    except (OSError, subprocess.SubprocessError, RuntimeError):
+        return output.read_bytes(), "Browser conversion failed. Download the processed video if playback is unavailable."
 
-            if video_path and os.path.exists(video_path):
-                os.remove(video_path)
+
+def run_analysis(
+    upload, path, profile_mode, profile, confirmed, mode, source_name,
+    preview, source_signature, stage, frame_slot, progress, live_feed,
+):
+    last_snapshot = None
+
+    def update_dashboard(info):
+        nonlocal last_snapshot
+        frame = info["frame_number"]
+        total = info.get("total_frames") or 0
+        if frame != 1 and frame % 5 != 0 and frame != total:
+            return
+        last_snapshot = snapshot(info)
+        status = info["pipeline_result"]["monitoring_status"]
+        stage.caption(f"{status} · Frame {frame:,}" + (f" / {total:,}" if total > 0 else ""))
+        if total > 0:
+            progress.progress(min(1.0, frame / total))
+        frame_slot.image(cv2.cvtColor(info["processed_frame"], cv2.COLOR_BGR2RGB), width="stretch")
+        update_live_feed(live_feed, last_snapshot)
+
+    with TemporaryDirectory() as temporary_dir:
+        temp_dir = Path(temporary_dir)
+        if upload is not None:
+            path = temp_dir / ("input" + Path(upload.name).suffix.lower())
+            path.write_bytes(upload.getvalue())
+
+        calibration_path = None
+        if mode == "Day":
+            if not confirmed:
+                raise ValueError("Confirm that the calibration matches the selected camera view.")
+            if profile_mode == SAVED:
+                if not DEFAULT_CALIBRATION.is_file():
+                    raise FileNotFoundError("Saved daytime calibration is missing.")
+                calibration_path = str(DEFAULT_CALIBRATION)
+            elif profile_mode == UPLOAD_PROFILE:
+                if profile is None:
+                    raise ValueError("Upload a calibration JSON file.")
+                calibration_file = temp_dir / "calibration.json"
+                calibration_file.write_bytes(profile.getvalue())
+                calibration_path = str(calibration_file)
+
+        stage.caption("Initializing the video and calibration pipeline")
+        output_root = Path("output/dashboard_runs")
+        output_root.mkdir(parents=True, exist_ok=True)
+        run_folder = mkdtemp(prefix="run-", dir=output_root)
+        result = process_video(
+            str(path), on_frame=update_dashboard, integrated_mode=True,
+            is_day=mode == "Day", communication_failures=[],
+            manual_calibration_path=calibration_path, return_details=True, output_dir=run_folder,
+        )
+        progress.progress(1.0)
+        stage.caption("Preparing processed video playback")
+        video, warning = prepare_browser_video(Path(result["output_path"]), temp_dir)
+        state.completed_run = {
+            "result": result, "snapshot": last_snapshot, "source_name": source_name,
+            "lighting": mode, "video_bytes": video, "conversion_warning": warning,
+            "preview": preview, "source_signature": source_signature,
+            "traffic_csv": Path(result["csv_path"]).read_bytes(),
+            "streetlight_csv": Path(result["streetlight_csv_path"]).read_bytes(),
+        }
+
+
+mode, busy = state.lighting_mode, state.processing
+controls, content = st.columns([1, 3.3], gap=None)
+with controls:
+    controls_panel = st.container(key="monitor_controls")
+upload, video_path, profile_mode, profile, confirmed = display_controls(controls_panel, mode, busy)
+source_name = upload.name if upload is not None else video_path.name if video_path else None
+preview, source_error = selected_preview(upload, video_path)
+source_signature = (
+    mode, upload.file_id if upload is not None else str(video_path),
+    profile_mode, profile.file_id if profile is not None else confirmed,
+)
+completed = state.completed_run
+display_run = completed if not busy and completed and completed["source_signature"] == source_signature else None
+status = "Processing" if busy else "Analysis interrupted" if state.run_error else (
+    "Analysis complete" if display_run else "Ready for analysis" if preview and not source_error else "Awaiting source"
+)
+run_result = completed["result"] if completed else None
+records = run_result["fault_records"] if run_result else []
+can_watch = bool(completed and not busy and not completed["conversion_warning"])
+event_fps = run_result["fps"] if run_result else None
+with controls_panel:
+    if source_error:
+        st.error(source_error)
+    missing_profile = (profile_mode == SAVED and not DEFAULT_CALIBRATION.is_file()) or (
+        profile_mode == UPLOAD_PROFILE and profile is None
+    )
+    if missing_profile:
+        st.caption("Select or upload a valid calibration profile.")
+    elif not confirmed:
+        st.caption("Confirm the calibration matches this camera view to continue.")
+    st.divider()
+    st.button(
+        "Start analysis", type="primary", icon=":material/play_arrow:", width="stretch", on_click=start_processing,
+        disabled=busy or preview is None or bool(source_error) or missing_profile or not confirmed,
+    )
+    with st.expander("Video details"):
+        source_details(source_name, preview, mode, display_run["result"]["processed_frames"] if display_run else None)
+
+with content, st.container(key="monitor_view"):
+    header("Road monitor", status)
+    if busy:
+        st.html('<span hidden class="ss-busy"></span>')
+    values = display_run["snapshot"] if display_run else None
+    show_metrics(values, live=busy)
+    monitor_title(
+        "Live analysis" if busy else "Processed video" if display_run else "Source preview",
+        f"{mode} operation",
+    )
+    frame_slot = st.empty()
+    if display_run:
+        if display_run["conversion_warning"]:
+            st.warning(display_run["conversion_warning"])
+        with frame_slot.container():
+            with st.container(key="run_video"):
+                st.video(display_run["video_bytes"], format="video/mp4")
+    else:
+        with frame_slot.container():
+            show_preview(preview)
+    stage = st.empty()
+    if busy:
+        progress = st.progress(0.0)
+    if state.run_error:
+        st.error(state.run_error)
+    if completed and not display_run and not busy:
+        with st.expander(f"Play previous processed video · {completed['source_name']}"):
+            if completed["conversion_warning"]:
+                st.warning(completed["conversion_warning"])
+            with st.container(key="run_video"):
+                st.video(completed["video_bytes"], format="video/mp4")
+    show_lamps(values["lights"] if values else None, live=busy,
+               events=records if display_run and can_watch else [], fps=event_fps)
+    streetlights, monitor_energy, monitor_faults = st.tabs(["Streetlight status", "Energy", "Fault history"])
+    with streetlights:
+        show_lamps(values["lights"] if values else None, live=busy, key="monitor_lamp_table", table=True)
+    with monitor_energy:
+        if run_result:
+            st.caption(f"{completed['source_name']} · {completed['lighting']}")
+            st.metric("Simulated energy", f"{run_result['energy_summary']['total']['total_energy_kwh']:.8f} kWh")
+        else:
+            st.caption("Analyze a video to see simulated energy use.")
+    with monitor_faults:
+        if can_watch:
+            event_links(records, event_fps)
+        elif records:
+            st.caption("Full fault and recovery history is available in Reports.")
+        else:
+            st.caption("No fault or recovery events to review.")
+    live_feed = st.empty() if busy else None
+
+with content, st.container(key="analytics_view"):
+    header("Analytics")
+    if completed:
+        st.caption(f"{completed['source_name']} · {completed['lighting']}")
+        energy_report(run_result, completed["traffic_csv"], records if can_watch else [], event_fps)
+    else:
+        st.info("Analyze a video to see brightness trends and simulated energy use.")
+
+with content, st.container(key="reports_view"):
+    header("Reports")
+    if completed:
+        summary = run_result["pipeline_summary"]["fault_summary"]
+        st.caption(
+            f"{completed['source_name']} · {completed['lighting']} · {run_result['processed_frames']:,} frames · "
+            f"{summary['total_streetlights']} monitored lamps · {len(records)} recorded events"
+        )
+        faults_tab, lamps_tab, exports_tab = st.tabs(["Fault history", "Streetlight results", "Downloads"])
+        with faults_tab:
+            fault_report(run_result, can_watch, event_fps)
+        with lamps_tab:
+            final = completed["snapshot"]
+            show_lamps(final["lights"] if final else None, key="report_lamps", table=True)
+        with exports_tab:
+            downloads(completed)
+    else:
+        st.info("Analyze a video to see fault records and download the results.")
+
+if busy:
+    try:
+        if preview is None or source_error:
+            raise ValueError(source_error or "Select an available video first.")
+        run_analysis(
+            upload, video_path, profile_mode, profile, confirmed, mode, source_name,
+            preview, source_signature, stage, frame_slot, progress, live_feed,
+        )
+    except Exception as error:
+        state.run_error = f"Analysis failed: {error}"
+    finally:
+        state.processing = False
+    st.rerun()

@@ -29,6 +29,17 @@ from detection.combined_fault_manager import (
 )
 
 
+from detection.daytime_light_detector import DaytimeLightDetector
+
+from detection.calibration_manager import load_calibration
+
+from detection.scene_segmentation import segment_video
+
+import math
+import cv2
+from pathlib import Path
+
+
 # Extend the existing manager without changing
 # its previously tested implementation.
 
@@ -69,11 +80,21 @@ class StreetlightPipeline:
         self,
         video_path,
         is_day=False,
-        communication_failures=None
+        communication_failures=None,
+        manual_calibration_path=None
     ):
 
         self.video_path = video_path
         self.is_day = is_day
+
+        if manual_calibration_path is not None and not is_day:
+            raise ValueError(
+                "Manual daytime calibration requires day mode."
+            )
+
+        self.manual_calibration_path = manual_calibration_path
+        self.daytime_detector = None
+        self.total_daytime_measurements = 0
 
         self.communication_failures = list(
             communication_failures or []
@@ -105,6 +126,97 @@ class StreetlightPipeline:
         self.latest_result = None
 
 
+    # MANUAL DAYTIME CALIBRATION
+
+    def calibrate_manual_daytime(self):
+
+        positions = load_calibration(
+            self.manual_calibration_path
+        )
+
+        if set(positions) != set(self.LIGHT_IDS):
+            raise ValueError(
+                "Manual calibration must contain six correct IDs."
+            )
+
+        validated_positions = {}
+        used_points = set()
+
+        for light_id in self.LIGHT_IDS:
+
+            position = positions[light_id]
+
+            x = float(position["x"])
+            y = float(position["y"])
+
+            if not (
+                math.isfinite(x)
+                and math.isfinite(y)
+                and 0 <= x < 1
+                and 0 <= y < 1
+            ):
+                raise ValueError(
+                    f"Invalid coordinates for {light_id}"
+                )
+
+            if (x, y) in used_points:
+                raise ValueError(
+                    "Duplicate streetlight coordinates."
+                )
+
+            used_points.add((x, y))
+
+            validated_positions[light_id] = {
+                "x": x,
+                "y": y,
+                "selection_status": "MANUALLY CALIBRATED"
+            }
+
+        segmentation = segment_video(
+            self.video_path
+        )
+
+        scenes = segmentation["scenes"]
+
+        if len(scenes) != 1:
+            raise ValueError(
+                "Manual daytime calibration requires "
+                "one fixed camera scene."
+            )
+
+        if segmentation["total_frames"] <= 0:
+            raise ValueError(
+                "Video contains no readable frames."
+            )
+
+        scene = {
+            **scenes[0],
+            "calibration_success": True,
+            "calibration_message":
+                "Manual daytime calibration loaded",
+            "validation_status":
+                "MANUALLY CALIBRATED",
+            "calibration_source": "MANUAL",
+            "sampled_frames": 0,
+            "total_tracks": 0,
+            "accepted_candidates": 0,
+            "rejected_candidates": 0,
+            "lights": validated_positions
+        }
+
+        return {
+            "video_name": Path(self.video_path).name,
+            "fps": segmentation["fps"],
+            "total_frames": segmentation["total_frames"],
+            "duration": segmentation["duration"],
+            "total_scenes": 1,
+            "successful_scenes": 1,
+            "failed_scenes": 0,
+            "calibration_source": "MANUAL",
+            "scenes": [scene]
+        }
+
+
     # AUTOMATIC VIDEO CALIBRATION
 
     def initialize(self):
@@ -125,9 +237,25 @@ class StreetlightPipeline:
 
         print("\nInitializing streetlight pipeline...")
 
-        self.calibration = calibrate_video_scenes(
-            self.video_path
-        )
+        self.daytime_detector = None
+        self.total_daytime_measurements = 0
+
+        if (
+            self.is_day
+            and self.manual_calibration_path is not None
+        ):
+
+            print("Using manual daytime calibration...")
+
+            self.calibration = (
+                self.calibrate_manual_daytime()
+            )
+
+        else:
+
+            self.calibration = calibrate_video_scenes(
+                self.video_path
+            )
 
         self.fps = float(
             self.calibration["fps"]
@@ -140,6 +268,17 @@ class StreetlightPipeline:
         if self.fps <= 0:
 
             self.fps = 25.0
+
+        if (
+            self.is_day
+            and self.manual_calibration_path is not None
+        ):
+
+            self.daytime_detector = DaytimeLightDetector(
+                fps=self.fps
+            )
+
+            print("Daytime light detector initialized.")
 
         # Initialize visual fault detectors
 
@@ -336,7 +475,10 @@ class StreetlightPipeline:
                 f"at frame {frame_number}"
             )
 
-            if scene["calibration_success"]:
+            if (
+                scene["calibration_success"]
+                and self.daytime_detector is None
+            ):
 
                 self.monitor = StreetlightMonitor(
                     calibration=scene["lights"],
@@ -569,8 +711,80 @@ class StreetlightPipeline:
         # VISUAL FAULT MONITORING
 
         visual_override = None
+        daytime_result = None
 
-        if self.is_day:
+        if (
+            self.is_day
+            and self.daytime_detector is not None
+            and scene_result["calibration_success"]
+        ):
+
+            daytime_result = self.daytime_detector.update(
+                original_frame,
+                result["light_positions"],
+                frame_number
+            )
+
+            (
+                monitoring,
+                brightness,
+                flickering
+            ) = self.create_unavailable_visual_results(
+                "DAYTIME MONITORING"
+            )
+
+            daytime_readings = {}
+
+            for light_id, state in (
+                daytime_result["streetlights"].items()
+            ):
+
+                measurements = state.get(
+                    "measurements"
+                ) or {}
+
+                measured_brightness = measurements.get(
+                    "mean_brightness"
+                )
+
+                daytime_readings[light_id] = (
+                    measured_brightness
+                )
+
+                monitoring["brightness_readings"][
+                    light_id
+                ] = measured_brightness
+
+                monitoring["light_status"][
+                    light_id
+                ] = state["display_status"]
+
+                brightness["confirmed_status"][
+                    light_id
+                ] = state["confirmed_status"]
+
+                brightness["display_status"][
+                    light_id
+                ] = state["display_status"]
+
+            self.total_daytime_measurements += sum(
+                value is not None
+                for value in daytime_readings.values()
+            )
+
+            result["daytime_result"] = daytime_result
+
+            result["daytime_brightness_readings"] = (
+                daytime_readings
+            )
+
+            result["monitoring_result"] = monitoring
+
+            result["monitoring_status"] = (
+                "DAY MODE - LIGHT ON MONITORING ACTIVE"
+            )
+
+        elif self.is_day:
 
             visual_override = "OFF - DAY MODE"
 
@@ -691,7 +905,8 @@ class StreetlightPipeline:
 
             communication_result=communication,
 
-            frame_number=frame_number
+            frame_number=frame_number,
+            daytime_result=daytime_result
         )
 
         result["brightness_result"] = brightness
@@ -726,6 +941,49 @@ class StreetlightPipeline:
     # DRAW INDIVIDUAL STREETLIGHT POSITIONS
 
     def draw_positions(self, frame):
+
+        if (
+            self.daytime_detector is not None
+            and self.current_scene is not None
+        ):
+
+            output = frame.copy()
+
+            height, width = output.shape[:2]
+
+            for light_id, position in (
+                self.current_scene["lights"].items()
+            ):
+
+                x = min(
+                    width - 1,
+                    round(position["x"] * width)
+                )
+
+                y = min(
+                    height - 1,
+                    round(position["y"] * height)
+                )
+
+                cv2.circle(
+                    output,
+                    (x, y),
+                    8,
+                    (0, 255, 0),
+                    2
+                )
+
+                cv2.putText(
+                    output,
+                    light_id,
+                    (x + 10, max(15, y - 10)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.5,
+                    (0, 255, 0),
+                    2
+                )
+
+            return output
 
         if self.monitor is None:
 
@@ -807,6 +1065,18 @@ class StreetlightPipeline:
 
             "total_brightness_measurements":
                 self.total_brightness_measurements,
+
+            **(
+                {
+                    "total_daytime_measurements":
+                        self.total_daytime_measurements,
+
+                    "calibration_source":
+                        "MANUAL"
+                }
+                if self.manual_calibration_path is not None
+                else {}
+            ),
 
             "heartbeat_statistics":
                 heartbeat_statistics,

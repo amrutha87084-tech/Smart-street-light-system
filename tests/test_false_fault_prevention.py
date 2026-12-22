@@ -556,3 +556,6 @@ print(
 print("\nReport saved:", report_path)
 
 print("\nFalse fault prevention test completed.")
+
+if passed_videos != len(VIDEO_NAMES):
+    raise SystemExit(1)

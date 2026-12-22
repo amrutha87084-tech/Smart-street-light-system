@@ -100,9 +100,10 @@ def identify_eight_lights_from_frame(frame):
 # Keep the existing function name for compatibility
 def identify_eight_lights(video_path, sample_interval=1.0):
 
-    cap = cv2.VideoCapture(video_path)
+    cap = cv2.VideoCapture(str(video_path))
 
     if not cap.isOpened():
+        cap.release()
         raise ValueError("Unable to open video.")
 
     fps = cap.get(cv2.CAP_PROP_FPS)
@@ -160,6 +161,22 @@ def identify_eight_lights(video_path, sample_interval=1.0):
         }
 
     if len(selected) != 6:
+
+        # Import here because scene calibration uses this module for candidate detection.
+        from detection.scene_calibration import calibrate_video_scenes
+
+        calibration = calibrate_video_scenes(str(video_path))
+        if calibration["total_scenes"] == calibration["successful_scenes"] == 1:
+            lights = calibration["scenes"][0]["lights"]
+            return {
+                "success": True,
+                "message": "Six streetlights identified by scene calibration.",
+                "lights": {
+                    light_id: {key: light[key] for key in ("x", "y", "observations")}
+                    for light_id, light in lights.items()
+                },
+                "candidates": []
+            }
 
         return {
             "success": False,

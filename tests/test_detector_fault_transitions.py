@@ -563,3 +563,6 @@ with open(
 print("\nReport saved:", report_path)
 
 print("\nDetector transition test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

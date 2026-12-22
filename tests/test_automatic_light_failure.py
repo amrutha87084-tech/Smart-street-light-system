@@ -383,3 +383,6 @@ print("Unexpected failures:", unexpected_failures)
 print("\nCSV saved:", csv_path)
 
 print("\nAutomatic light failure test completed.")
+
+if not expected_failure or unexpected_failures:
+    raise SystemExit(1)

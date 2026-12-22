@@ -221,3 +221,6 @@ print(
     "\nScene-specific streetlight tracking "
     "test completed."
 )
+
+if not summary or any(not item["valid"] or item["accepted"] < 6 for item in summary):
+    raise SystemExit(1)

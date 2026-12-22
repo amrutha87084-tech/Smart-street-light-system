@@ -1,209 +1,99 @@
-Smart Streetlight Automation and Fault Detection System
+# Smart Streetlight Automation and Fault Detection System
 
-An AI-powered smart streetlight system that uses YOLOv8, Python, OpenCV, and Streamlit to detect road traffic, automatically adjust virtual streetlight brightness, identify faults, and monitor estimated energy consumption.
+The system uses YOLOv8 and OpenCV to analyze road video, simulate brightness control for six streetlights, track lamp and communication faults, and estimate energy use. The Streamlit dashboard displays live monitoring, processed video, and reports.
 
-Project Overview
+Brightness commands, heartbeat traffic, and energy use are simulated. The demo footage exercises the software under controlled conditions. Field accuracy and physical electricity savings require separate measurements.
 
-Traditional streetlights often operate at full brightness regardless of road activity, which can result in unnecessary energy consumption.
+## Install and run
 
-This project presents a software-based smart streetlight automation system that uses real-time traffic information from video input to control simulated streetlight brightness.
+Use 64-bit Python 3.11. The tested setup is Windows with the CPU-capable PyTorch installation from the requirements file. Run the app and tests from the repository root so the model, video, and calibration paths resolve.
 
-The system detects vehicles and pedestrians, analyzes traffic density, adjusts brightness accordingly, identifies possible streetlight faults, and displays monitoring information through an interactive dashboard.
-
-Note: This project implements software-based simulation. It does not use physical streetlights, IoT devices, or hardware sensors.
-
-Objectives
-
-- Detect vehicles and pedestrians using YOLOv8.
-- Analyze traffic density from video input.
-- Automatically adjust simulated streetlight brightness.
-- Simulate day and night operating conditions.
-- Detect different streetlight fault conditions.
-- Estimate energy consumption and energy savings.
-- Display system information through a Streamlit dashboard.
-
-Technologies Used
-
-| Technology | Purpose                          |
-| ---------- | -------------------------------- |
-| Python     | Core programming language        |
-| YOLOv8     | Object detection                 |
-| OpenCV     | Video and frame processing       |
-| Streamlit  | Interactive monitoring dashboard |
-| Pandas     | Traffic data handling            |
-| CSV        | Storing traffic analysis results |
-
-Key Features
-
-1. AI-Based Traffic Detection
-
-- Processes uploaded MP4 traffic videos.
-- Detects cars, buses, trucks, motorcycles, and pedestrians.
-- Displays bounding boxes around detected objects.
-- Calculates vehicle and pedestrian counts.
-- Determines traffic density.
-
-2. Automatic Brightness Control
-
-- Simulates day and night conditions.
-- Switches virtual streetlights OFF during daytime.
-- Maintains 5% brightness when the road is empty at night.
-- Adjusts brightness according to traffic density.
-- Uses gradual brightness transitions.
-
-3. Fault Detection
-
-The system simulates and detects four fault conditions:
-
-- Complete Light Failure
-- Insufficient Brightness
-- Streetlight Flickering
-- Communication Failure
-
-Fault information is recorded with timestamps.
-
-4. Energy Analysis
-
-- Calculates estimated energy consumption.
-- Compares consumption with normal full-brightness operation.
-- Estimates energy savings.
-- Displays energy-saving percentages.
-
-Energy calculations use an assumed streetlight rated power of 100 W. These are simulated estimates, not physical measurements.
-
-5. Streamlit Dashboard
-
-The interactive dashboard provides:
-
-- Day/night selection.
-- Traffic video upload and processing.
-- Vehicle and pedestrian counts.
-- Traffic density information.
-- Streetlight status and brightness.
-- Fault simulation and detection.
-- Energy consumption and savings.
-- Processed video and fault records.
-
-## Project Structure
-
-```text
-Smart-street-light-system/
-│
-├── automation/
-│   ├── brightness_control.py
-│   ├── energy_analysis.py
-│   ├── fault_detection.py
-│   └── light_simulation.py
-│
-├── detection/
-│   ├── __init__.py
-│   ├── automatic_calibration.py
-│   ├── calibration_manager.py
-│   ├── streetlight_detection.py
-│   ├── streetlight_monitor.py
-│   ├── streetlight_selector.py
-│   ├── test_yolo.py
-│   ├── vehicle_detection.py
-│   └── video_processor.py
-│
-├── models/
-│   ├── streetlight_best.pt
-│   └── yolov8n.pt
-│
-├── data/
-│   ├── dataset/
-│   │   └── streetlight/
-│   │       └── images/
-│   ├── streetlight_calibrations/
-│   │   ├── auto_complete_failure.json
-│   │   ├── auto_low_traffic.json
-│   │   └── complete_light_failure.json
-│   └── streetlight_dataset/
-│       ├── data.yaml
-│       ├── train/
-│       ├── valid/
-│       └── test/
-│
-├── scripts/
-│   ├── prepare_streetlight_dataset.py
-│   └── train_streetlight.py
-│
-├── tests/
-│   ├── test_all_detection_boxes.py
-│   ├── test_automatic_calibration.py
-│   ├── test_brightness_classification.py
-│   ├── test_calibration_loader.py
-│   ├── test_calibration_visual.py
-│   ├── test_custom_streetlight.py
-│   ├── test_detection_multiple_frames.py
-│   ├── test_streetlight_detection.py
-│   ├── test_streetlight_monitor.py
-│   ├── test_streetlight_selector.py
-│   └── test_video.py
-│
-├── runs/
-│   └── detect/
-│       └── YOLO training and prediction outputs
-│
-├── input_videos/
-│   ├── empty_road.mp4
-│   ├── low_traffic.mp4
-│   ├── high_to_medium_traffic.mp4
-│   ├── cctv_road.mp4
-│   └── Complete_light_failure.mp4
-│
-├── output/
-│   ├── previews/
-│   │   └── test preview images (.jpg)
-│   ├── streetlight_tests/
-│   │   └── streetlight detection test images (.jpg)
-│   ├── processed_traffic.mp4
-│   ├── processed_traffic_browser.mp4
-│   └── traffic_results.csv
-│
-├── app.py
-├── README.md
-└── .gitignore
-
-Installation and Setup
-
-Prerequisites
-
-- Python installed on your system.
-- Visual Studio Code or another Python IDE.
-- Internet connection for installing dependencies.
-
-Step 1: Clone the Repository
-
+```powershell
 git clone https://github.com/amrutha87084-tech/Smart-street-light-system.git
-
-Step 2: Open the Project Folder
-
 cd Smart-street-light-system
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
-Step 3: Install Dependencies
+Open the local address printed by Streamlit. The repository supplies `models/yolov8n.pt` and `models/streetlight_best.pt`. The application loads both weights for inference. The Python `imageio-ffmpeg` package supplies the executable used to generate browser-compatible MP4 video.
 
-pip install streamlit opencv-python ultralytics pandas
+The dashboard opens on **Monitor**, where you select the lighting mode, source and calibration, then select **Start analysis**. The road illustration opens a detail card for each lamp. **Analytics** shows energy and traffic trends. **Reports** shows the fault history, heartbeat counts, final lamp readings and downloads. Use **Watch fault** or **Watch recovery** to open the processed video at the recorded event. The appearance button works independently of Day and Night operation.
 
-Step 4: Run the Application
+Each dashboard analysis writes its video and CSVs to a separate folder under `output/dashboard_runs/`. The current run's downloads are available in **Reports**. Command-line runs use the original `output/` paths.
 
-python -m streamlit run app.py
+## Night operation
 
-The Streamlit dashboard will open in your browser.
+Select **Night**, then choose **Built-in demo** or **Upload video**. Select **Start analysis** to process it. Automatic calibration runs for each detected camera scene. If calibration fails for a scene, the dashboard reports limited visual monitoring and continues to track simulated communication.
 
-Testing
+| Total detected vehicles and pedestrians | Target brightness |
+| ---: | ---: |
+| 0 | 5% |
+| 1–2 | 40% |
+| 3–5 | 70% |
+| 6 or more | 100% |
 
-The system was tested using a sample traffic video under the following scenarios:
+Brightness transitions gradually. Night visual monitoring covers complete failure, insufficient brightness, and flickering. Simulated heartbeat monitoring runs independently.
 
-1. Normal streetlight operation.
-2. Complete light failure.
-3. Insufficient brightness.
-4. Streetlight flickering.
-5. Communication failure.
+## Day operation and manual calibration
 
-The simulated fault conditions were successfully detected during testing.
+Select **Day**. The brightness command is 0%. With a matching manual profile, the detector tracks lamps that remain visibly illuminated and records **Daytime Light ON** faults and recoveries. The saved `data/streetlight_calibrations/day_traffic.json` profile belongs to the fixed view shared by both built-in daytime videos.
 
-Team Contributions
+- Choose **Built-in Demonstration** and **Daytime - Lights OFF** to use the reference daylight clip. Choose **Daytime - Lights ON (Synthetic)** or turn on **Simulate Daytime Light ON** to exercise the synthetic fault.
+- For your own fixed-camera daytime video, create a matching profile. In the OpenCV selector, click SL1, SL2, SL3, SR1, SR2, and SR3 in that order, then press Enter. Escape cancels. The profile contains six distinct normalized coordinates in the range [0, 1). Use the same view, crop, and framing when processing the video.
+
+```powershell
+.\.venv\Scripts\python.exe -m tests.test_streetlight_selector "C:\videos\my_daytime_camera.mp4"
+```
+
+The selector writes `output/streetlight_tests/manual_calibration/my_daytime_camera.json`. It refuses to overwrite an existing profile. In Streamlit, select **Upload Calibration JSON**, upload the generated file, and confirm that it matches the selected camera view. Select **Day Mode Without Visual Monitoring** when no matching profile is available. The 0% command and simulated heartbeat monitoring still run.
+
+## Demonstration videos
+
+| Mode | Dashboard selection | File in `input_videos/` |
+| --- | --- | --- |
+| Night | Empty Road | `empty_road.mp4` |
+| Night | Low Traffic | `low_traffic.mp4` |
+| Night | High to Medium Traffic | `high_to_medium_traffic.mp4` |
+| Night | Multiple Camera Scenes | `cctv_road.mp4` |
+| Night | Complete Light Failure | `Complete_light_failure.mp4` |
+| Night | Insufficient Brightness | `Insufficient_brightness.mp4` |
+| Night | Flickering | `Flickering.mp4` |
+| Day | Daytime - Lights OFF | `day_traffic.mp4` |
+| Day | Daytime - Lights ON (Synthetic) | `day_traffic_lights_on_synthetic.mp4` |
+
+The app accepts MP4, AVI, and MOV inputs supported by the local OpenCV decoder. The current MP4 export requires even input width and height to prevent cropping. Back up existing results before a new processing run if you need to keep them. The dashboard offers downloads of the processed video, traffic CSV, and per-lamp CSV. It displays fault and recovery history separately. The energy calculation assumes a rated 100 W per lamp.
+
+## Tests
+
+Run the core modules from the repository root. The video processor regression runs full inference over multiple clips and can take several minutes on a CPU. Use a separate test copy if you need to preserve an active dashboard's outputs or calibration files.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+$modules = @(
+    "test_streetlight_pipeline", "test_pipeline_day_mode",
+    "test_pipeline_calibration_failure", "test_integrated_fault_pipeline",
+    "test_six_light_energy", "test_video_annotations", "test_integrated_video_processor"
+)
+foreach ($module in $modules) {
+    & $python -m "tests.$module"
+    if ($LASTEXITCODE -ne 0) { throw "$module failed with exit code $LASTEXITCODE" }
+}
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m tests.test_calibration_loader
+.\.venv\Scripts\python.exe -m tests.test_brightness_classification
+.\.venv\Scripts\python.exe -m tests.test_streetlight_detection
+.\.venv\Scripts\python.exe -m tests.test_video_dimensions
+.\.venv\Scripts\python.exe -m tests.test_all_scene_calibrations
+.\.venv\Scripts\python.exe -m tests.test_all_video_calibrations
+```
+
+The two automatic calibration diagnostics default to the provided nighttime clips. Supply video paths as arguments to check other inputs explicitly. They return a nonzero exit code for required calibration or preview failures. Daytime operation uses the manual calibration workflow above. The low-traffic regression uses `data/streetlight_calibrations/scenes/low_traffic.json`, which records the source clip and frame boundaries.
+
+## Team contributions
 
 Member 1 – AI-Based Traffic Detection
 
@@ -223,20 +113,10 @@ Member 2 – Streetlight Automation and Fault Detection
 - Streamlit dashboard development.
 - System integration and testing.
 
-Future Enhancements
+## Future enhancements
 
 - Integration with physical streetlight infrastructure.
 - Real-time camera-based traffic monitoring.
 - Advanced predictive fault detection.
 - Improved energy optimization techniques.
 - Cloud-based monitoring and reporting.
-
-Conclusion
-
-The Smart Streetlight Automation and Fault Detection System demonstrates how artificial intelligence and computer vision can be used to develop an intelligent streetlight management solution. By analyzing traffic conditions, adjusting simulated brightness, detecting faults, and estimating energy savings, the system provides a software-based approach to improving streetlight efficiency and monitoring.
-
----
-
-Project: Smart Streetlight Automation and Fault Detection System
-Repository: "GitHub Repository" (https://github.com/amrutha87084-tech/Smart-street-light-system)
-```

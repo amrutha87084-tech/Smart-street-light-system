@@ -43,7 +43,7 @@ selection_result = select_six_streetlights(
 if not selection_result["success"]:
 
     print(selection_result["message"])
-    exit()
+    raise SystemExit(1)
 
 
 selected_lights = selection_result["lights"]
@@ -96,7 +96,7 @@ cap = cv2.VideoCapture(VIDEO_PATH)
 if not cap.isOpened():
 
     print("Unable to open video.")
-    exit()
+    raise SystemExit(1)
 
 
 test_frames = {

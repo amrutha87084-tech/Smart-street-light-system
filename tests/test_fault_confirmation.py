@@ -376,3 +376,12 @@ print(
 print("\nJSON saved:", json_path)
 
 print("\nFault confirmation test completed.")
+
+if not (
+    frame_number == 240
+    and correct_confirmation
+    and not unexpected_faults
+    and other_lights_normal
+    and final_status.get("SL1") == "COMPLETE LIGHT FAILURE"
+):
+    raise SystemExit(1)

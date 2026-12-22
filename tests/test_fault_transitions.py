@@ -674,3 +674,6 @@ with open(
 print("\nReport saved:", report_path)
 
 print("\nFault transition test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

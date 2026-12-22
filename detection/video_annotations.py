@@ -486,6 +486,151 @@ class VideoAnnotator:
     # DRAW INDIVIDUAL STREETLIGHT LABELS
     # ----------------------------------------
 
+
+    # COMPACT COLLISION-FREE ANNOTATIONS
+
+    def protected_lamp_regions(
+        self,
+        frame,
+        light_positions
+    ):
+
+        height, width = frame.shape[:2]
+
+        radius = max(
+            10,
+            int(min(height, width) * 0.035)
+        ) * 3
+
+        regions = []
+
+        for position in light_positions.values():
+
+            center = self.get_pixel_position(
+                frame,
+                position
+            )
+
+            if center is None:
+                continue
+
+            x, y = center
+
+            regions.append((
+                x - radius,
+                y - radius,
+                x + radius,
+                y + radius
+            ))
+
+        return regions, radius
+
+
+    def rectangles_overlap(self, a, b):
+
+        return (
+            a[0] < b[2]
+            and a[2] > b[0]
+            and a[1] < b[3]
+            and a[3] > b[1]
+        )
+
+
+
+    def draw_safe_label(
+        self,
+        frame,
+        text,
+        candidates,
+        blocked,
+        color,
+        font_scale,
+        background=True
+    ):
+
+        height, width = frame.shape[:2]
+
+        font = cv2.FONT_HERSHEY_SIMPLEX
+
+        (tw, th), baseline = cv2.getTextSize(
+            text,
+            font,
+            font_scale,
+            1
+        )
+
+        box_width = tw + 8
+        box_height = th + baseline + 6
+
+        for x, y in candidates:
+
+            x = int(x)
+            y = int(y)
+
+            rect = (
+                x,
+                y,
+                x + box_width,
+                y + box_height
+            )
+
+            if (
+                x < 0
+                or y < 0
+                or rect[2] >= width
+                or rect[3] >= height
+            ):
+                continue
+
+            if any(
+                self.rectangles_overlap(rect, region)
+                for region in blocked
+            ):
+                continue
+
+            if background:
+
+                cv2.rectangle(
+                    frame,
+                    (x, y),
+                    (rect[2], rect[3]),
+                    (15, 15, 15),
+                    -1
+                )
+
+            else:
+
+                # Thin outline, not a background box.
+
+                cv2.putText(
+                    frame,
+                    text,
+                    (x + 4, y + th + 3),
+                    font,
+                    font_scale,
+                    (15, 15, 15),
+                    2,
+                    cv2.LINE_AA
+                )
+
+            cv2.putText(
+                frame,
+                text,
+                (x + 4, y + th + 3),
+                font,
+                font_scale,
+                color,
+                1,
+                cv2.LINE_AA
+            )
+
+            blocked.append(rect)
+
+            return True
+
+        return False
+
+
     def draw_streetlight_labels(
         self,
         frame,
@@ -499,163 +644,234 @@ class VideoAnnotator:
 
         height, width = result.shape[:2]
 
-        streetlights = pipeline_result.get(
-            "streetlights", {}
-        )
-
         font_scale = max(
-
-            0.35,
-
-            min(0.65, width / 1800)
+            0.30,
+            min(0.45, width / 2400)
         )
 
-        for light_id in LIGHT_IDS:
+        font = cv2.FONT_HERSHEY_SIMPLEX
 
-            position = light_positions.get(light_id)
+        full_glow_regions, glow_radius = (
+            self.protected_lamp_regions(
+                result,
+                light_positions
+            )
+        )
+
+        core_radius = max(
+            8,
+            round(glow_radius / 3 * 1.1)
+        )
+
+        centers = {}
+        blocked = []
+
+        for light_id, position in light_positions.items():
 
             center = self.get_pixel_position(
-
                 result,
-
                 position
             )
 
             if center is None:
-
                 continue
+
+            centers[light_id] = center
 
             x, y = center
 
+            blocked.append((
+                x - core_radius,
+                y - core_radius,
+                x + core_radius,
+                y + core_radius
+            ))
+
+        core_count = len(blocked)
+
+        streetlights = pipeline_result.get(
+            "streetlights",
+            {}
+        )
+
+        daytime_states = (
+            pipeline_result.get("daytime_result") or {}
+        ).get("streetlights", {})
+
+        fault_codes = {
+
+            "COMPLETE LIGHT FAILURE": "FAIL",
+
+            "INSUFFICIENT BRIGHTNESS": "DIM",
+
+            "FLICKERING": "FLICKER",
+
+            "COMMUNICATION FAILURE": "COMM",
+
+            "DAYTIME LIGHT ON": "DAY ON"
+        }
+
+        for light_id in LIGHT_IDS:
+
+            if light_id not in centers:
+                continue
+
+            x, y = centers[light_id]
+
             fault_info = streetlights.get(
-
                 light_id,
-
                 {}
             )
 
-            brightness = self.get_brightness(
-
-                light_id,
-
-                light_states
+            color = self.get_status_color(
+                fault_info,
+                is_day
             )
 
-            color = self.get_status_color(
-
-                fault_info,
-
-                is_day
+            brightness = self.get_brightness(
+                light_id,
+                light_states
             )
 
             if is_day:
 
-                brightness_text = "OFF"
+                state = daytime_states.get(
+                    light_id,
+                    {}
+                )
 
-            elif brightness is None:
+                observed = state.get(
+                    "observed_status",
+                    "UNKNOWN"
+                )
 
-                brightness_text = "N/A"
+                confirmed = state.get(
+                    "confirmed_status",
+                    "UNKNOWN"
+                )
+
+                if observed == "UNKNOWN":
+
+                    status = "?"
+
+                elif observed != confirmed:
+
+                    status = observed + "?"
+
+                else:
+
+                    status = observed
+
+                label = (
+                    f"{light_id} {status} CMD 0%"
+                )
+
+            elif brightness is not None:
+
+                label = (
+                    f"{light_id} {brightness:.0f}%"
+                )
 
             else:
 
-                brightness_text = (
+                label = f"{light_id} N/A"
 
-                    f"{brightness:.0f}%"
-                )
-
-            label = (
-
-                f"{light_id} | {brightness_text}"
-            )
-
-            cv2.circle(
-
-                result,
-
-                (x, y),
-
-                max(4, int(width * 0.005)),
-
-                color,
-
-                2,
-
-                cv2.LINE_AA
-            )
-
-            label_x = x + 8
-
-            label_y = y - 28
-
-            box_height = self.draw_text_box(
-
-                result,
-
-                label,
-
-                label_x,
-
-                label_y,
-
-                color,
-
-                font_scale
-            )
-
-            active_faults = fault_info.get(
-
+            faults = fault_info.get(
                 "active_faults",
-
                 []
             )
 
-            next_y = max(
+            codes = [
+                fault_codes.get(fault, fault)
+                for fault in faults
+            ]
 
-                0,
+            full_label = label
 
-                label_y
+            if codes:
 
-            ) + box_height + 3
-
-            for fault in active_faults:
-
-                fault_color = (
-
-                    COLORS["CRITICAL"]
-
-                    if fault in [
-
-                        "COMPLETE LIGHT FAILURE",
-
-                        "COMMUNICATION FAILURE"
-
-                    ]
-
-                    else COLORS["WARNING"]
+                full_label += (
+                    " " + "/".join(codes)
                 )
 
-                fault_height = self.draw_text_box(
+            # Prefer labels immediately above or
+            # beside their respective streetlights.
 
+            for text in [full_label, label]:
+
+                (tw, th), baseline = cv2.getTextSize(
+                    text,
+                    font,
+                    font_scale,
+                    1
+                )
+
+                bw = tw + 8
+
+                bh = th + baseline + 6
+
+                candidates = []
+
+                for extra in [3, 8, 15, 25, 40]:
+
+                    gap = core_radius + extra
+
+                    candidates.extend([
+
+                        # Above the lamp
+
+                        (x - bw // 2, y - gap - bh),
+
+                        # Outside the roadway
+
+                        (
+                            x - gap - bw
+                            if light_id.startswith("SL")
+                            else x + gap,
+
+                            y - bh // 2
+                        ),
+
+                        # Below the lamp
+
+                        (x - bw // 2, y + gap),
+
+                        # Alternative positions
+
+                        (x + gap, y - bh - 4),
+
+                        (x - gap - bw, y - bh - 4),
+
+                        (x + gap, y + 4),
+
+                        (x - gap - bw, y + 4)
+                    ])
+
+                placed = self.draw_safe_label(
                     result,
-
-                    str(fault),
-
-                    label_x,
-
-                    next_y,
-
-                    fault_color,
-
-                    max(0.30, font_scale - 0.08)
+                    text,
+                    candidates,
+                    blocked,
+                    color,
+                    font_scale,
+                    background=False
                 )
 
-                next_y += fault_height + 3
+                if placed:
+                    break
+
+        # Protect the full glow regions from
+        # the separate bottom information panel.
+
+        self.annotation_regions = (
+            full_glow_regions
+            + blocked[core_count:]
+        )
 
         return result
 
-    # ----------------------------------------
-    # DRAW VIDEO INFORMATION PANEL
-    # ----------------------------------------
+
+    # COMPACT BOTTOM INFORMATION PANEL
 
     def draw_information_panel(
         self,
@@ -670,184 +886,118 @@ class VideoAnnotator:
 
         height, width = result.shape[:2]
 
-        fault_summary = pipeline_result.get(
+        blocked = list(
+            getattr(
+                self,
+                "annotation_regions",
+                []
+            )
+        )
 
+        summary = pipeline_result.get(
             "fault_summary",
-
             {}
-        )
-
-        scene_id = pipeline_result.get(
-
-            "scene_id",
-
-            None
-        )
-
-        monitoring_status = pipeline_result.get(
-
-            "monitoring_status",
-
-            "NOT AVAILABLE"
-        )
-
-        vehicles = traffic_info.get(
-
-            "vehicle_count",
-
-            0
-        )
-
-        pedestrians = traffic_info.get(
-
-            "pedestrian_count",
-
-            0
-        )
-
-        density = traffic_info.get(
-
-            "traffic_density",
-
-            "Unknown"
         )
 
         mode = "DAY" if is_day else "NIGHT"
 
-        healthy = fault_summary.get(
+        vehicles = traffic_info.get(
+            "vehicle_count",
+            0
+        )
 
+        pedestrians = traffic_info.get(
+            "pedestrian_count",
+            0
+        )
+
+        density = traffic_info.get(
+            "traffic_density",
+            "Unknown"
+        )
+
+        scene = pipeline_result.get(
+            "scene_id",
+            "N/A"
+        )
+
+        healthy = summary.get(
             "healthy_count",
-
             0
         )
 
-        faulty = fault_summary.get(
-
+        faulty = summary.get(
             "faulty_count",
-
             0
         )
 
-        monitoring = fault_summary.get(
-
+        monitoring = summary.get(
             "monitoring_count",
-
             0
-        )
-
-        font_scale = max(
-
-            0.35,
-
-            min(0.65, width / 1800)
         )
 
         lines = [
 
             (
-
-                f"Vehicles: {vehicles} | "
-                f"Pedestrians: {pedestrians}",
-
+                f"Vehicles: {vehicles} | People: {pedestrians} "
+                f"| Traffic: {density} | {mode}",
                 COLORS["WHITE"]
             ),
 
             (
-
-                f"Traffic: {density} | Mode: {mode}",
-
-                COLORS["WHITE"]
-            ),
-
-            (
-
-                f"Target brightness: "
-                f"{target_brightness:.0f}%",
-
+                f"Target: {target_brightness:.0f}% "
+                f"| Scene: {scene}",
                 COLORS["WARNING"]
             ),
 
             (
-
-                f"Scene: {scene_id if scene_id is not None else 'N/A'}",
-
-                COLORS["WHITE"]
+                f"Healthy: {healthy} | Faulty: {faulty} "
+                f"| Monitoring: {monitoring}",
+                COLORS["CRITICAL"]
+                if faulty > 0
+                else COLORS["WHITE"]
             ),
 
             (
-
-                f"Healthy: {healthy} | "
-                f"Faulty: {faulty} | "
-                f"Monitoring: {monitoring}",
-
-                COLORS["CRITICAL"]
-
-                if faulty > 0
-
-                else COLORS["WHITE"]
+                pipeline_result.get(
+                    "monitoring_status",
+                    "MONITORING"
+                ),
+                COLORS["WHITE"]
             )
         ]
 
-        y = 8
+        font_scale = max(
+            0.30,
+            min(0.45, width / 2200)
+        )
 
         for text, color in lines:
 
-            box_height = self.draw_text_box(
+            candidates = []
 
+            for offset in range(28, 180, 25):
+
+                candidates.extend([
+
+                    (6, height - offset),
+
+                    (width // 3, height - offset),
+
+                    (width // 2, height - offset)
+                ])
+
+            self.draw_safe_label(
                 result,
-
                 text,
-
-                8,
-
-                y,
-
+                candidates,
+                blocked,
                 color,
-
                 font_scale
             )
 
-            y += box_height + 3
-
-        status_color = (
-
-            COLORS["HEALTHY"]
-
-            if monitoring_status == "MONITORING ACTIVE"
-
-            else COLORS["WARNING"]
-        )
-
-        if is_day and pipeline_result.get(
-
-            "calibration_success",
-
-            False
-
-        ):
-
-            status_color = COLORS["DAY"]
-
-        self.draw_text_box(
-
-            result,
-
-            monitoring_status,
-
-            8,
-
-            max(0, height - 32),
-
-            status_color,
-
-            font_scale
-        )
-
         return result
 
-    # ----------------------------------------
-    # MAIN ANNOTATION FUNCTION
-    # ----------------------------------------
 
     def annotate_frame(
         self,

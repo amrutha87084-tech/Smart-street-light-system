@@ -832,3 +832,6 @@ with open(
 print("\nReport saved:", report_path)
 
 print("\nCombined fault manager test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

@@ -659,3 +659,6 @@ print("\nMeasurements saved:", csv_path)
 print("Event report saved:", report_path)
 
 print("\nAutomatic flickering test completed.")
+
+if not all(checks.values()):
+    raise SystemExit(1)

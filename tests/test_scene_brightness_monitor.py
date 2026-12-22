@@ -230,6 +230,7 @@ print(
 print("Saved monitoring previews:", saved_previews)
 
 
+frame_counts_ok = True
 print("\nSCENE FRAME VALIDATION")
 print("-" * 70)
 
@@ -244,6 +245,7 @@ for scene in calibration["scenes"]:
         0
     )
 
+    frame_counts_ok &= actual == expected
     status = (
         "PASS"
         if actual == expected
@@ -259,3 +261,6 @@ for scene in calibration["scenes"]:
 
 
 print("\nScene brightness monitoring test completed.")
+
+if not (frame_counts_ok and len(reset_checks) == len(calibration["scenes"]) and all(reset_checks)):
+    raise SystemExit(1)

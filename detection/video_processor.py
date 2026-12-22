@@ -263,11 +263,11 @@ def process_traffic_frame(original_frame):
 
             cv2.FONT_HERSHEY_SIMPLEX,
 
-            0.6,
+            0.35,
 
             (0, 255, 0),
 
-            2
+            1
         )
 
     density = calculate_traffic_density(
@@ -490,6 +490,26 @@ def calculate_individual_light_states(
                 )
         }
 
+    daytime = pipeline_result.get("daytime_result")
+
+    if is_day and daytime is not None:
+
+        for light_id, light in light_states.items():
+
+            state = daytime["streetlights"][light_id]
+
+            light.update({
+
+                "observed_lamp_status":
+                    state["observed_status"],
+
+                "confirmed_lamp_status":
+                    state["confirmed_status"],
+
+                "daytime_on_fault":
+                    state["daytime_fault"]
+            })
+
     return light_states
 
 
@@ -623,8 +643,18 @@ def process_video(
     is_day=False,
     communication_failures=None,
     on_processed_frame=None,
-    return_details=False
+    return_details=False,
+    manual_calibration_path=None,
+    output_dir="output",
 ):
+
+    manual_daytime = manual_calibration_path is not None
+
+    if manual_daytime and not (integrated_mode and is_day):
+
+        raise ValueError(
+            "Manual daytime calibration requires integrated day mode."
+        )
 
     video_path = str(video_path)
 
@@ -668,6 +698,14 @@ def process_video(
             "Invalid video resolution."
         )
 
+    if width % 2 or height % 2:
+        cap.release()
+        raise ValueError(
+            f"Input video is {width}×{height}. MP4 export requires an even "
+            "width and height to preserve the frame dimensions. "
+            "Use a video with even dimensions."
+        )
+
     total_frames = int(
 
         cap.get(
@@ -682,22 +720,10 @@ def process_video(
         delta_time / 3600
     )
 
-    os.makedirs(
-        "output",
-        exist_ok=True
-    )
-
-    output_path = (
-        "output/processed_traffic.mp4"
-    )
-
-    csv_path = (
-        "output/traffic_results.csv"
-    )
-
-    streetlight_csv_path = (
-        "output/streetlight_results.csv"
-    )
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "processed_traffic.mp4")
+    csv_path = os.path.join(output_dir, "traffic_results.csv")
+    streetlight_csv_path = os.path.join(output_dir, "streetlight_results.csv")
 
     pipeline = None
 
@@ -740,7 +766,10 @@ def process_video(
                 is_day=is_day,
 
                 communication_failures=
-                    communication_failures
+                    communication_failures,
+
+                manual_calibration_path=
+                    manual_calibration_path
             )
 
             initialization = pipeline.initialize()
@@ -848,7 +877,12 @@ def process_video(
                 "Flickering Frequency Hz",
 
                 "Energy Consumed kWh"
-            ])
+            ] + ([
+                "Observed Lamp Status",
+                "Confirmed Lamp Status",
+                "Daytime ON Fault",
+                "Energy Reporting Basis"
+            ] if manual_daytime else []))
 
         # --------------------------------
         # TRAFFIC CSV
@@ -1027,6 +1061,9 @@ def process_video(
                         2
                     )
 
+                    if manual_daytime:
+                        target_brightness = 0.0
+
                     # Calculate energy for each
                     # individual logical streetlight.
 
@@ -1109,7 +1146,22 @@ def process_video(
                             energy_result[
                                 "energy_consumed_kwh"
                             ]
-                        ])
+                        ] + ([
+                            light.get(
+                                "observed_lamp_status",
+                                "UNKNOWN"
+                            ),
+
+                            light.get(
+                                "confirmed_lamp_status",
+                                "UNKNOWN"
+                            ),
+
+                            light.get("daytime_on_fault"),
+
+                            "SIMULATED CONTROLLED OUTPUT"
+
+                        ] if manual_daytime else []))
 
                     # Generate fully annotated frame.
 
@@ -1227,6 +1279,18 @@ def process_video(
                             "monitoring_status"
                         ]
                     ])
+
+                    if manual_daytime:
+
+                        traffic_info["daytime_result"] = (
+                            pipeline_result.get(
+                                "daytime_result"
+                            )
+                        )
+
+                        traffic_info["energy_reporting_basis"] = (
+                            "SIMULATED CONTROLLED OUTPUT"
+                        )
 
                     for event in pipeline_result[
                         "new_events"
@@ -1493,6 +1557,16 @@ def process_video(
                 else {}
             )
         }
+
+        if manual_daytime:
+
+            details["manual_calibration_path"] = str(
+                manual_calibration_path
+            )
+
+            details["energy_reporting_basis"] = (
+                "SIMULATED CONTROLLED OUTPUT"
+            )
 
         return details
 
