@@ -6,7 +6,7 @@ The startup animation and the approved Monitor, Analytics, and Reports design ar
 
 ## Main dashboard integration
 
-- Monitor combines the landscape Day/Night control, native demo and upload controls, calibration, full-frame video, live metrics, and inspectable lamps. Analytics includes brightness and traffic trends, energy totals, and clickable event markers. Reports includes fault and recovery history, heartbeat counts, final lamp states, and the three original downloads.
+- Monitor combines the landscape Day/Night control, native demo and upload controls, calibration, full-frame video, live metrics, and inspectable lamps. Analytics includes brightness and traffic trends, energy totals, and clickable event markers. Reports includes fault and recovery history, final lamp states, and the three original downloads.
 - The browser stores the appearance preference. Appearance and section switches work during analysis without starting a Streamlit rerun. While processing, Monitor stays visible even when another section is open.
 - Dashboard runs write to separate folders under `output/dashboard_runs/`. This preserves prior videos and CSVs. The command-line processor continues to use `output/` by default.
 - On Windows, all seven core regression modules passed **606 of 606 checks**. The two additional video-dimension tests passed. [Regression exit codes](C:/Users/beast/AppData/Local/Temp/streetlight-integration-20261222-055840/final-core-results.json)
@@ -27,9 +27,8 @@ The current application was compared with the [previous frontend backup](C:/User
 | Video source | Video upload, seven Night demos, two Day demos, filename, first-frame preview, duration, dimensions, FPS, frame count, source validation, and Start gate | Monitor source controls, with the same options and validation. |
 | Analysis and playback | Live annotated frames, pipeline status, processed and total frame counts when available, progress, restart action, processed video player, and previous-run playback when the source changes | Monitor video and controls. Keep the video visible during navigation and appearance changes. |
 | Live metrics | Vehicles, pedestrians, traffic density, target brightness, average simulated brightness, healthy streetlights, active faults, simulated energy. The earlier UI also displayed faulty-light count separately from active-fault count. | Monitor metrics. Retain both fault counts because one lamp can have multiple faults. |
-| Lamp details | Six cards show simulated and target brightness, observed and visual states, communication, severity and active faults. The older live and final tables also included the explicit Simulated Status column. | Monitor road illustration and inspectable lamp details, with the full live and final tables available alongside it. Reports will also expose the final result table. |
-| Faults and recovery | All five fault types, summary counts, fault and recovery history, streetlight filter, communication totals, and no-event states | Active summary visible in Monitor. Full history and recoveries in Reports. |
-| Communication | Independent status per lamp, transmitted and missed totals, historical communication states in the streetlight CSV, communication events, and per-lamp heartbeat counts available from the backend | Link state remains visible in Monitor. Reports expose totals and recorded per-lamp or per-frame data where available. |
+| Lamp details | Six cards show simulated and target brightness, observed and visual states, severity and active faults. The older live and final tables also included the explicit Simulated Status column. | Monitor road illustration and inspectable lamp details, with the full live and final tables available alongside it. Reports will also expose the final result table. |
+| Faults and recovery | All four visual fault types, summary counts, fault and recovery history, streetlight filter and no-event states | Active summary visible in Monitor. Full history and recoveries in Reports. |
 | Energy | Simulated consumption, full-power baseline, potential automation savings percentage, automation reduction, fault-related reduction, and the warning about unknown physical consumption during a Daytime Light ON fault | Analytics, with existing units and interpretation. |
 | Trends | Interactive simulated versus target brightness, categorical traffic-density chart, and the underlying readings | Analytics, with the same series, readings, tooltips and time axis. |
 | Results and downloads | Run counts, full MP4, traffic CSV, streetlight CSV, and conversion warning when applicable | Reports, with original export payloads, filenames and schemas. |
@@ -37,7 +36,7 @@ The current application was compared with the [previous frontend backup](C:/User
 
 ### Visible table contracts
 
-- **Live and final streetlight status** — Streetlight, Observed Lamp, Simulated Status, Simulated Brightness (%), Target Brightness (%), Visual Status, Communication, Severity, Active Faults.
+- **Live and final streetlight status** — Streetlight, Observed Lamp, Simulated Status, Simulated Brightness (%), Target Brightness (%), Visual Status, Severity, Active Faults.
 - **Fault and recovery history** — Event ID, Time (s), Frame, Streetlight, Category, Event, Status, Previous Status, Source.
 - **Per-streetlight energy** — Streetlight, Simulated consumption (kWh), Baseline (kWh), Automation savings (kWh), Fault reduction (kWh).
 - **Trend data** — Time Seconds, Traffic Density, Vehicle Count, Pedestrian Count, Target Brightness, Streetlight Brightness.
@@ -46,7 +45,7 @@ The current application was compared with the [previous frontend backup](C:/User
 
 - **Processed video** — processed_traffic.mp4.
 - **Traffic CSV** — Frame Number, Vehicle Count, Pedestrian Count, Traffic Density, Streetlight Brightness, Frame Index, Time Seconds, Scene ID, Target Brightness, Healthy Streetlights, Faulty Streetlights, Monitoring Streetlights, Active Faults, Calibration Successful, Monitoring Status.
-- **Streetlight CSV** — Frame Number, Frame Index, Time Seconds, Scene ID, Streetlight ID, Lighting Condition, Calibration Successful, Simulated Brightness Percent, Normal Brightness Percent, Target Brightness Percent, Simulated Light Status, Measured Image Brightness, Baseline Image Brightness, Image Brightness Reduction Percent, Visual Status, Communication Status, Severity, Active Faults, Flickering Frequency Hz, Energy Consumed kWh. The manual daytime path appends Observed Lamp Status, Confirmed Lamp Status, Daytime ON Fault and Energy Reporting Basis.
+- **Streetlight CSV** — Frame Number, Frame Index, Time Seconds, Scene ID, Streetlight ID, Lighting Condition, Calibration Successful, Simulated Brightness Percent, Normal Brightness Percent, Target Brightness Percent, Simulated Light Status, Measured Image Brightness, Baseline Image Brightness, Image Brightness Reduction Percent, Visual Status, Severity, Active Faults, Flickering Frequency Hz, Energy Consumed kWh. The manual daytime path appends Observed Lamp Status, Confirmed Lamp Status, Daytime ON Fault and Energy Reporting Basis.
 
 ## Phase 2 review
 
@@ -85,9 +84,9 @@ Open the [prototype](http://localhost:8773) or the [startup motion showcase](htt
 
 ### Fault-to-video review workflow
 
-In Night mode, select **Fault and recovery** and inspect **SL2**. Its recorded communication failure and flickering fault have separate **Watch fault** and **Watch recovery** actions. The same events are available from Analytics markers and Reports. An event opens the full-frame processed recording paused on the frame that logged it, highlights the affected lamp, and keeps the saved snapshot readings identified separately. The synthetic Day recording offers fault actions for all six lamps and shows no recovery actions because that recording has no recovery events.
+In Night mode, select **Fault and recovery** and inspect **SL2**. Its recorded flickering fault has **Watch fault** and **Watch recovery** actions. The same events are available from Analytics markers and Reports. An event opens the full-frame processed recording paused on the frame that logged it, highlights the affected lamp, and keeps the saved snapshot readings identified separately. The synthetic Day recording offers fault actions for all six lamps and shows no recovery actions because that recording has no recovery events.
 
-The Night example uses the simultaneous-faults case from the previously verified integrated video processor report. The Day example uses the recorded synthetic Day run and its console timestamps. The browser copies, `night_incident.mp4` and `day_fault.mp4`, retain the source frames, dimensions and frame rate. Edge verified SL2 fault and recovery seeks, the Analytics and Reports links, lamp selection, full-frame playback, and the synthetic Day fault without a recovery. See the [video jump](C:/Users/beast/AppData/Local/Temp/streetlight-premium-review-20261222-051611/event-watch.png), [paired events in Reports](C:/Users/beast/AppData/Local/Temp/streetlight-premium-review-20261222-051611/event-reports.png), and [browser verification](C:/Users/beast/AppData/Local/Temp/streetlight-premium-review-20261222-051611/event-browser.log).
+The Night example uses the flickering case from the previously verified integrated video processor report. The Day example uses the recorded synthetic Day run and its console timestamps. The browser copies, `night_incident.mp4` and `day_fault.mp4`, retain the source frames, dimensions and frame rate. Edge verified SL2 fault and recovery seeks, the Analytics and Reports links, lamp selection, full-frame playback, and the synthetic Day fault without a recovery. See the [video jump](C:/Users/beast/AppData/Local/Temp/streetlight-premium-review-20261222-051611/event-watch.png), [paired events in Reports](C:/Users/beast/AppData/Local/Temp/streetlight-premium-review-20261222-051611/event-reports.png), and [browser verification](C:/Users/beast/AppData/Local/Temp/streetlight-premium-review-20261222-051611/event-browser.log).
 
 ## Architecture and review gate
 

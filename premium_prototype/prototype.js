@@ -337,7 +337,7 @@ export default function ({parentElement,data}) {
     if(!selectedLamp){box.hidden=true;return;}
     const lamp=sample?.lamps.find(item=>item.id===selectedLamp);
     box.innerHTML='<header><h2>'+encode(selectedLamp)+'</h2><button type="button" aria-label="Close lamp details">Close</button></header>'
-      +(lamp?'<p>Target '+percent(lamp.target)+' · Simulated '+percent(lamp.actual)+' ('+encode(title(lamp.simulated))+') · Observed '+encode(title(lamp.observed))+'</p><p>Visual '+encode(title(lamp.visual))+' · Communication '+encode(title(lamp.link))+' · Severity '+encode(title(lamp.severity))+'</p>':'<p>No analyzed readings are available for this source.</p>')
+      +(lamp?'<p>Target '+percent(lamp.target)+' · Simulated '+percent(lamp.actual)+' ('+encode(title(lamp.simulated))+') · Observed '+encode(title(lamp.observed))+'</p><p>Visual '+encode(title(lamp.visual))+' · Severity '+encode(title(lamp.severity))+'</p>':'<p>No analyzed readings are available for this source.</p>')
       +(sample?.events?.some(event=>event.light_id===selectedLamp)
         ? eventHistory(sample,selectedLamp)
         : sample===data.recordings.night && selectedLamp==="SL2"
@@ -366,14 +366,14 @@ export default function ({parentElement,data}) {
 }
 
 function lampTable(sample,full){
-  const columns=full?["ID","Target","Simulated","Simulated status","Observed","Visual","Communication","Severity","Active faults"]:["ID","Target","Brightness","Status"];
+  const columns=full?["ID","Target","Simulated","Simulated status","Observed","Visual","Severity","Active faults"]:["ID","Target","Brightness","Status"];
   if(!sample)return '<p class="note">No processed readings for this source.</p>';
   return '<div class="table-scroll"><table aria-label="Recorded streetlight status"><thead><tr>'
     +columns.map(name=>'<th scope="col">'+name+'</th>').join("")+'</tr></thead><tbody>'
     +sample.lamps.map(lamp=>{
       const status='<span class="status-dot '+encode(lamp.severity.toLowerCase())+'"></span>'+encode(title(lamp.visual));
       const values=[encode(lamp.id),percent(lamp.target),percent(lamp.actual)];
-      if(full) values.push(encode(title(lamp.simulated)),encode(title(lamp.observed)),status,encode(title(lamp.link)),encode(title(lamp.severity)),encode(lamp.fault));
+      if(full) values.push(encode(title(lamp.simulated)),encode(title(lamp.observed)),status,encode(title(lamp.severity)),encode(lamp.fault));
       else values.push(status);
       return '<tr>'+values.map(value=>'<td>'+value+'</td>').join("")+'</tr>';
     }).join("")+'</tbody></table></div>';
@@ -443,6 +443,6 @@ function faultReport(sample,offerDemo){
   const history=eventHistory(sample);
   if(sample.faults===0)return history+'<div class="report-block"><strong>No active faults in recorded frame</strong><p>Review frame '+sample.frame+' · '+encode(sample.title)+'</p>'+
     (offerDemo? '<button class="event-button" type="button" data-incident-demo>Open SL2 fault and recovery demo</button>' : '')+'</div>';
-  return history+'<h2>Active faults in recorded frame</h2><div class="table-scroll"><table><thead><tr><th scope="col">Streetlight</th><th scope="col">Fault</th><th scope="col">Observed</th><th scope="col">Simulated</th><th scope="col">Communication</th></tr></thead><tbody>'
-    +sample.lamps.filter(lamp=>lamp.fault).map(lamp=>'<tr><td>'+encode(lamp.id)+'</td><td>'+encode(title(lamp.fault))+'</td><td>'+encode(title(lamp.observed))+'</td><td>'+percent(lamp.actual)+'</td><td>'+encode(title(lamp.link))+'</td></tr>').join("")+'</tbody></table></div>';
+  return history+'<h2>Active faults in recorded frame</h2><div class="table-scroll"><table><thead><tr><th scope="col">Streetlight</th><th scope="col">Fault</th><th scope="col">Observed</th><th scope="col">Simulated</th></tr></thead><tbody>'
+    +sample.lamps.filter(lamp=>lamp.fault).map(lamp=>'<tr><td>'+encode(lamp.id)+'</td><td>'+encode(title(lamp.fault))+'</td><td>'+encode(title(lamp.observed))+'</td><td>'+percent(lamp.actual)+'</td></tr>').join("")+'</tbody></table></div>';
 }

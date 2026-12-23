@@ -27,7 +27,6 @@ def create_detector_results(
     frame_number,
     brightness_faults=None,
     flickering_lights=None,
-    communication_failures=None,
     baseline_ready=True,
     scene_id=1
 ):
@@ -35,10 +34,6 @@ def create_detector_results(
     brightness_faults = brightness_faults or {}
 
     flickering_lights = flickering_lights or []
-
-    communication_failures = (
-        communication_failures or []
-    )
 
     monitoring_result = {
 
@@ -61,11 +56,6 @@ def create_detector_results(
         "streetlights": {}
     }
 
-    communication_result = {
-        "streetlights": {}
-    }
-
-
     for light_id in LIGHT_IDS:
 
         brightness_status = brightness_faults.get(
@@ -76,11 +66,6 @@ def create_detector_results(
         is_flickering = (
             light_id in flickering_lights
         )
-
-        communication_failed = (
-            light_id in communication_failures
-        )
-
 
         # Controlled brightness measurements
 
@@ -161,53 +146,6 @@ def create_detector_results(
         }
 
 
-        # Controlled communication results
-
-        communication_status = (
-
-            "COMMUNICATION FAILURE"
-
-            if communication_failed
-
-            else "CONNECTED"
-        )
-
-        communication_result[
-            "streetlights"
-        ][light_id] = {
-
-            "status": communication_status,
-
-            "display_status": communication_status,
-
-            "communication_failure":
-                communication_failed,
-
-            "last_heartbeat_frame": (
-
-                max(0, frame_number - 48)
-
-                if communication_failed
-
-                else frame_number
-            ),
-
-            "seconds_since_heartbeat": (
-
-                2.0
-
-                if communication_failed
-
-                else 0.0
-            ),
-
-            "received_heartbeats": (
-
-                5 if communication_failed else 10
-            )
-        }
-
-
     return (
 
         monitoring_result,
@@ -215,8 +153,6 @@ def create_detector_results(
         brightness_result,
 
         flickering_result,
-
-        communication_result
     )
 
 
@@ -239,8 +175,6 @@ def process_frame(
         brightness_result=results[1],
 
         flickering_result=results[2],
-
-        communication_result=results[3],
 
         frame_number=frame_number
     )
@@ -267,8 +201,6 @@ def print_result(title, result):
 
             f"Visual: {light['visual_status']} | "
 
-            f"Communication: "
-            f"{light['communication_status']} | "
 
             f"Severity: {light['severity']} | "
 
@@ -370,7 +302,7 @@ checks["No faults during normal operation"] = (
 )
 
 
-# TEST 3: All four fault types simultaneously
+# TEST 3: All three nighttime fault types simultaneously
 
 result = process_frame(
 
@@ -384,8 +316,6 @@ result = process_frame(
     },
 
     flickering_lights=["SL2"],
-
-    communication_failures=["SL2", "SR1"]
 )
 
 print_result(
@@ -416,54 +346,29 @@ checks["Flickering identified"] = (
     == "FLICKERING"
 )
 
-checks["Communication failure identified"] = (
+checks["Three faulty streetlights"] = (
 
-    result["streetlights"]["SR1"][
-        "communication_status"
-    ]
-
-    == "COMMUNICATION FAILURE"
+    result["summary"]["faulty_count"] == 3
 )
 
-checks["Two faults preserved on SL2"] = (
+checks["Three total active faults"] = (
 
-    set(
-
-        result["streetlights"]["SL2"][
-            "active_faults"
-        ]
-
-    ) == {
-
-        "FLICKERING",
-
-        "COMMUNICATION FAILURE"
-    }
+    result["summary"]["total_active_faults"] == 3
 )
 
-checks["Four faulty streetlights"] = (
+checks["One critical streetlight"] = (
 
-    result["summary"]["faulty_count"] == 4
+    result["summary"]["critical_count"] == 1
 )
 
-checks["Five total active faults"] = (
+checks["Two warning streetlights"] = (
 
-    result["summary"]["total_active_faults"] == 5
+    result["summary"]["warning_count"] == 2
 )
 
-checks["Three critical streetlights"] = (
+checks["Three healthy streetlights"] = (
 
-    result["summary"]["critical_count"] == 3
-)
-
-checks["One warning streetlight"] = (
-
-    result["summary"]["warning_count"] == 1
-)
-
-checks["Two healthy streetlights"] = (
-
-    result["summary"]["healthy_count"] == 2
+    result["summary"]["healthy_count"] == 3
 )
 
 checks["Correct individual fault counts"] = (
@@ -476,13 +381,12 @@ checks["Correct individual fault counts"] = (
 
         "FLICKERING": 1,
 
-        "COMMUNICATION FAILURE": 2
     }
 )
 
-checks["Five fault events generated"] = (
+checks["Three fault events generated"] = (
 
-    len(result["new_events"]) == 5
+    len(result["new_events"]) == 3
 
     and all(
 
@@ -511,8 +415,6 @@ for frame_number in range(73, 97):
         },
 
         flickering_lights=["SL2"],
-
-        communication_failures=["SL2", "SR1"]
     )
 
     duplicate_events.extend(
@@ -531,12 +433,12 @@ checks["No duplicate fault events"] = (
 
     len(duplicate_events) == 0
 
-    and len(manager.events) == 5
+    and len(manager.events) == 3
 )
 
-checks["All five active faults retained"] = (
+checks["All three active faults retained"] = (
 
-    result["summary"]["total_active_faults"] == 5
+    result["summary"]["total_active_faults"] == 3
 )
 
 
@@ -586,72 +488,14 @@ checks["Calibration overrides visual classification"] = (
 )
 
 
-# TEST 6: Independent communication recovery
-
-result = process_frame(
-
-    frame_number=120,
-
-    brightness_faults={
-
-        "SL1": "COMPLETE LIGHT FAILURE",
-
-        "SR2": "INSUFFICIENT BRIGHTNESS"
-    },
-
-    flickering_lights=["SL2"],
-
-    communication_failures=["SR1"]
-)
-
-print_result(
-    "TEST 6: INDEPENDENT COMMUNICATION RECOVERY",
-    result
-)
-
-snapshots["partial_recovery"] = result
-
-checks["SL2 communication recovered"] = (
-
-    result["streetlights"]["SL2"][
-        "communication_status"
-    ] == "CONNECTED"
-)
-
-checks["SL2 flickering remains active"] = (
-
-    result["streetlights"]["SL2"][
-        "visual_status"
-    ] == "FLICKERING"
-)
-
-checks["Four active faults after partial recovery"] = (
-
-    result["summary"]["total_active_faults"] == 4
-)
-
-checks["Only communication recovery recorded"] = (
-
-    len(result["new_events"]) == 1
-
-    and result["new_events"][0]["light_id"] == "SL2"
-
-    and result["new_events"][0]["category"]
-    == "COMMUNICATION"
-
-    and result["new_events"][0]["event_type"]
-    == "RECOVERY"
-)
-
-
-# TEST 7: Complete recovery
+# TEST 6: Complete recovery
 
 result = process_frame(
     frame_number=180
 )
 
 print_result(
-    "TEST 7: COMPLETE RECOVERY",
+    "TEST 6: COMPLETE RECOVERY",
     result
 )
 
@@ -667,9 +511,9 @@ checks["No remaining active faults"] = (
     result["summary"]["total_active_faults"] == 0
 )
 
-checks["Four remaining recovery events generated"] = (
+checks["Three recovery events generated"] = (
 
-    len(result["new_events"]) == 4
+    len(result["new_events"]) == 3
 
     and all(
 
@@ -683,12 +527,6 @@ checks["Active visual fault records cleared"] = (
 
     len(manager.active_visual_faults) == 0
 )
-
-checks["Active communication records cleared"] = (
-
-    len(manager.active_communication_faults) == 0
-)
-
 
 # Validate complete event history
 
@@ -706,14 +544,14 @@ recovery_events = [
     if event["event_type"] == "RECOVERY"
 ]
 
-checks["Exactly five fault events"] = (
+checks["Exactly three fault events"] = (
 
-    len(fault_events) == 5
+    len(fault_events) == 3
 )
 
-checks["Exactly five recovery events"] = (
+checks["Exactly three recovery events"] = (
 
-    len(recovery_events) == 5
+    len(recovery_events) == 3
 )
 
 checks["Unique sequential event IDs"] = (

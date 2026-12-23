@@ -12,29 +12,8 @@
         "successful_scenes": 3,
         "failed_scenes": 0,
         "total_brightness_measurements": 3702,
-        "heartbeat_statistics": {
-            "sent_heartbeats": {
-                "SL1": 42,
-                "SL2": 42,
-                "SL3": 42,
-                "SR1": 42,
-                "SR2": 42,
-                "SR3": 42
-            },
-            "missed_heartbeats": {
-                "SL1": 0,
-                "SL2": 0,
-                "SL3": 0,
-                "SR1": 0,
-                "SR2": 0,
-                "SR3": 0
-            },
-            "total_sent": 252,
-            "total_missed": 0
-        },
         "total_fault_events": 0,
         "visual_fault_events": 0,
-        "communication_fault_events": 0,
         "fault_summary": {
             "total_streetlights": 6,
             "healthy_count": 6,
@@ -46,8 +25,7 @@
             "fault_counts": {
                 "COMPLETE LIGHT FAILURE": 0,
                 "INSUFFICIENT BRIGHTNESS": 0,
-                "FLICKERING": 0,
-                "COMMUNICATION FAILURE": 0
+                "FLICKERING": 0
             }
         },
         "fault_records": []

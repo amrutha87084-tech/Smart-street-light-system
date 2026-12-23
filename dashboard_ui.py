@@ -18,7 +18,7 @@ ASSETS = Path(__file__).resolve().parent / "dashboard_assets"
 LIGHT_IDS = ("SL1", "SL2", "SL3", "SR1", "SR2", "SR3")
 FAULT_TYPES = (
     "COMPLETE LIGHT FAILURE", "INSUFFICIENT BRIGHTNESS", "FLICKERING",
-    "COMMUNICATION FAILURE", "DAYTIME LIGHT ON",
+    "DAYTIME LIGHT ON",
 )
 VIDEO_ICON = """<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>"""
@@ -162,20 +162,25 @@ def source_details(name, preview, mode, frames=None):
 
 def snapshot(info):
     summary = info["fault_summary"]
+    energy = info["energy_summary"]["total"]
     return {
         "vehicles": info["vehicle_count"], "people": info["pedestrian_count"],
         "density": info["traffic_density"], "target": info["target_brightness"],
         "brightness": info["brightness"], "healthy": summary["healthy_count"],
         "faults": summary["total_active_faults"], "faulty": summary["faulty_count"],
-        "energy": info["energy_summary"]["total"]["total_energy_kwh"],
+        "energy": energy["total_energy_kwh"], "energy_baseline": energy["baseline_energy_kwh"],
         "lights": info["light_states"],
     }
 
 
 def metric_items(values=None):
     values = values or {}
+    energy_baseline = values.get("energy_baseline")
     items = [
-        {"key": key, "label": label, "value": values.get(key), "unit": unit, "digits": digits}
+        {
+            "key": key, "label": label, "value": values.get(key), "unit": unit, "digits": digits,
+            **({"level": values["energy"] / energy_baseline} if key == "energy" and energy_baseline else {}),
+        }
         for key, label, unit, digits in (
             ("vehicles", "Vehicles", "", 0), ("people", "Pedestrians", "", 0),
             ("density", "Traffic density", "", 0), ("target", "Target brightness", "%", 1),
@@ -195,7 +200,7 @@ def lamp_items(states=None):
         items.append({
             "id": light_id, "brightness": state.get("brightness"),
             "target": state.get("target_brightness"), "observed": state.get("observed_lamp_status"),
-            "communication": state.get("communication_status"), "visual": state.get("visual_status"),
+            "visual": state.get("visual_status"),
             "simulated": state.get("status"),
             "severity": state.get("severity"), "fault": ", ".join(faults) if faults else ("None" if state else None),
             "flicker": "FLICKERING" in faults,
@@ -220,11 +225,15 @@ def update_live_feed(slot, values):
     slot.html(f'<span hidden class="ss-telemetry-feed" data-values="{payload}"></span>')
 
 
-def report_metrics(rows):
-    items = "".join(
-        f"<dl><dt>{escape(label)}</dt><dd>{escape(str(value))}</dd></dl>" for label, value in rows
-    )
-    st.html(f'<div class="ss-report">{items}</div>')
+def report_metrics(rows, *, energy_level=None):
+    items = []
+    for index, (label, value) in enumerate(rows):
+        meter = ""
+        if index == 0 and energy_level is not None:
+            level = min(1.0, max(0.0, energy_level))
+            meter = f' data-energy-meter style="--ss-energy-level:{level:.6f}"'
+        items.append(f"<dl{meter}><dt>{escape(label)}</dt><dd>{escape(str(value))}</dd></dl>")
+    st.html('<div class="ss-report">' + "".join(items) + '</div>')
 
 
 def review_events(records, fps):
@@ -313,18 +322,6 @@ def fault_report(result, can_watch, fps):
     report_metrics(
         [(name.title(), counts.get(name, 0)) for name in FAULT_TYPES]
     )
-    heartbeat = result["pipeline_summary"]["heartbeat_statistics"]
-    report_metrics([
-        ("Transmitted heartbeats", heartbeat["total_sent"]),
-        ("Missed heartbeats", heartbeat["total_missed"]),
-    ])
-    with st.expander("Per-streetlight heartbeats"):
-        themed_table([
-            {"Streetlight": light, "Transmitted": heartbeat["sent_heartbeats"].get(light, 0),
-             "Missed": heartbeat["missed_heartbeats"].get(light, 0)}
-            for light in LIGHT_IDS
-        ], "Per-streetlight heartbeats")
-    st.markdown("#### Fault and recovery history")
     records = result["fault_records"]
     if not records:
         st.info("No confirmed fault events were recorded for this run.")
@@ -349,6 +346,7 @@ def fault_report(result, can_watch, fps):
 def energy_report(result, traffic_csv, records, fps):
     energy = result["energy_summary"]
     total = energy["total"]
+    baseline = total["baseline_energy_kwh"]
     st.caption("Simulated controlled output · Six 100 W lamps at full-power baseline")
     report_metrics([
         ("Simulated energy", f"{total['total_energy_kwh']:.8f} kWh"),
@@ -356,7 +354,7 @@ def energy_report(result, traffic_csv, records, fps):
         ("Potential automation savings", f"{total['automation_savings_percentage']:.2f}%"),
         ("Automation energy reduction", f"{total['total_automation_saved_kwh']:.8f} kWh"),
         ("Fault-related reduction", f"{total['total_fault_reduction_kwh']:.8f} kWh"),
-    ])
+    ], energy_level=total["total_energy_kwh"] / baseline if baseline > 0 else None)
     counts = result["pipeline_summary"]["fault_summary"]["fault_counts"]
     if result["is_day"] and counts.get("DAYTIME LIGHT ON", 0):
         st.warning("Observed lamps were ON despite a 0% command. Physical electricity consumption and realized savings are unknown.")
@@ -430,7 +428,7 @@ def downloads(completed):
          "video_bytes", "processed_traffic.mp4", "video/mp4"),
         ("Download traffic report", "Frame-by-frame vehicle counts, traffic density, and lighting commands.",
          "traffic_csv", "traffic_results.csv", "text/csv"),
-        ("Download streetlight report", "Per-lamp brightness, communication state, faults, and simulated energy.",
+        ("Download streetlight report", "Per-lamp brightness, visual faults, and simulated energy.",
          "streetlight_csv", "streetlight_results.csv", "text/csv"),
     ):
         with st.container(border=True):

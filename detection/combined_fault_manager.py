@@ -29,16 +29,9 @@ class CombinedFaultManager:
             for light_id in self.light_ids
         }
 
-        self.previous_communication_status = {
-            light_id: "WAITING FOR HEARTBEAT"
-            for light_id in self.light_ids
-        }
-
         self.events = []
 
         self.active_visual_faults = {}
-
-        self.active_communication_faults = {}
 
 
     # Determine final visual status
@@ -83,42 +76,13 @@ class CombinedFaultManager:
 
     # Determine severity level
 
-    def classify_severity(
-        self,
-        visual_status,
-        communication_status
-    ):
-
-        if (
-
-            visual_status == "COMPLETE LIGHT FAILURE"
-
-            or communication_status
-            == "COMMUNICATION FAILURE"
-        ):
-
+    def classify_severity(self, visual_status):
+        if visual_status == "COMPLETE LIGHT FAILURE":
             return "CRITICAL"
-
-        if visual_status in [
-
-            "FLICKERING",
-
-            "INSUFFICIENT BRIGHTNESS",
-
-            "DAYTIME LIGHT ON"
-        ]:
-
+        if visual_status in ("FLICKERING", "INSUFFICIENT BRIGHTNESS", "DAYTIME LIGHT ON"):
             return "WARNING"
-
-        if (
-
-            visual_status == "NORMAL"
-
-            and communication_status == "CONNECTED"
-        ):
-
+        if visual_status == "NORMAL":
             return "HEALTHY"
-
         return "MONITORING"
 
 
@@ -214,9 +178,6 @@ class CombinedFaultManager:
             }
 
             self.active_visual_faults.clear()
-
-            # Communication state remains independent
-            # of CCTV camera scene changes
 
         return new_events
 
@@ -396,103 +357,6 @@ class CombinedFaultManager:
         return new_events
 
 
-    # Update communication fault records
-
-    def update_communication_fault(
-        self,
-        light_id,
-        communication_status,
-        frame_number,
-        details
-    ):
-
-        new_events = []
-
-        previous_status = (
-            self.previous_communication_status[
-                light_id
-            ]
-        )
-
-
-        if communication_status == previous_status:
-
-            return new_events
-
-
-        # Confirm communication failure
-
-        if communication_status == "COMMUNICATION FAILURE":
-
-            event = self.create_event(
-
-                light_id=light_id,
-
-                category="COMMUNICATION",
-
-                event_type="FAULT",
-
-                status=communication_status,
-
-                previous_status=previous_status,
-
-                frame_number=frame_number,
-
-                source="SIMULATED IOT HEARTBEAT",
-
-                details=details
-            )
-
-            new_events.append(event)
-
-            self.active_communication_faults[
-                light_id
-            ] = event
-
-
-        # Confirm communication recovery
-
-        elif (
-
-            previous_status == "COMMUNICATION FAILURE"
-
-            and communication_status == "CONNECTED"
-        ):
-
-            event = self.create_event(
-
-                light_id=light_id,
-
-                category="COMMUNICATION",
-
-                event_type="RECOVERY",
-
-                status="CONNECTED",
-
-                previous_status=previous_status,
-
-                frame_number=frame_number,
-
-                source="SIMULATED IOT HEARTBEAT",
-
-                details=details
-            )
-
-            new_events.append(event)
-
-            self.active_communication_faults.pop(
-                light_id,
-                None
-            )
-
-
-        self.previous_communication_status[
-            light_id
-        ] = communication_status
-
-        return new_events
-
-
     # Combine all fault detection results
 
     def update(
@@ -500,7 +364,6 @@ class CombinedFaultManager:
         monitoring_result,
         brightness_result,
         flickering_result,
-        communication_result,
         frame_number,
         daytime_result=None
     ):
@@ -532,11 +395,6 @@ class CombinedFaultManager:
             flickering_state = flickering_result[
                 "streetlights"
             ][light_id]
-
-            communication_state = communication_result[
-                "streetlights"
-            ][light_id]
-
 
             # Determine combined visual classification
 
@@ -580,29 +438,9 @@ class CombinedFaultManager:
                     ]
 
 
-            # Preserve independent communication status
-
-            communication_status = (
-                communication_state["status"]
-            )
-
-
-            severity = self.classify_severity(
-
-                visual_status,
-
-                communication_status
-            )
-
-
-            if (
-                daytime_state is not None
-                and visual_status == "OFF - DAY MODE"
-                and communication_status == "CONNECTED"
-            ):
-
+            severity = self.classify_severity(visual_status)
+            if daytime_state is not None and visual_status == "OFF - DAY MODE":
                 severity = "HEALTHY"
-
 
             # Collect visual measurements
 
@@ -663,27 +501,6 @@ class CombinedFaultManager:
                 })
 
 
-            # Collect communication measurements
-
-            communication_details = {
-
-                "last_heartbeat_frame":
-                    communication_state[
-                        "last_heartbeat_frame"
-                    ],
-
-                "seconds_since_heartbeat":
-                    communication_state[
-                        "seconds_since_heartbeat"
-                    ],
-
-                "received_heartbeats":
-                    communication_state[
-                        "received_heartbeats"
-                    ]
-            }
-
-
             # Update visual event history
 
             new_events.extend(
@@ -701,23 +518,6 @@ class CombinedFaultManager:
             )
 
 
-            # Update communication event history
-
-            new_events.extend(
-
-                self.update_communication_fault(
-
-                    light_id,
-
-                    communication_status,
-
-                    frame_number,
-
-                    communication_details
-                )
-            )
-
-
             # Determine active faults
 
             active_faults = []
@@ -727,13 +527,6 @@ class CombinedFaultManager:
                 active_faults.append(
                     visual_status
                 )
-
-            if communication_status == "COMMUNICATION FAILURE":
-
-                active_faults.append(
-                    communication_status
-                )
-
 
             # Prepare unified streetlight result
 
@@ -745,14 +538,6 @@ class CombinedFaultManager:
 
                 "visual_status": visual_status,
 
-                "communication_status":
-                    communication_status,
-
-                "communication_display_status":
-                    communication_state[
-                        "display_status"
-                    ],
-
                 "severity": severity,
 
                 "active_faults": active_faults,
@@ -762,9 +547,6 @@ class CombinedFaultManager:
                 "has_fault": bool(active_faults),
 
                 "visual_details": visual_details,
-
-                "communication_details":
-                    communication_details
             }
 
 
@@ -833,10 +615,7 @@ class CombinedFaultManager:
                 for light in streetlights.values()
             )
 
-            for fault_type in (
-                self.visual_fault_types
-                + ["COMMUNICATION FAILURE"]
-            )
+            for fault_type in self.visual_fault_types
         }
 
 
@@ -895,7 +674,4 @@ class CombinedFaultManager:
 
             "active_visual_faults":
                 self.active_visual_faults.copy(),
-
-            "active_communication_faults":
-                self.active_communication_faults.copy()
         }

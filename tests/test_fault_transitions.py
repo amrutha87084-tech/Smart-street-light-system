@@ -26,7 +26,6 @@ manager = CombinedFaultManager(fps=FPS)
 def process_frame(
     frame_number,
     visual_status="NORMAL",
-    communication_failed=False,
     baseline_ready=True,
     scene_id=1
 ):
@@ -47,10 +46,6 @@ def process_frame(
         "streetlights": {}
     }
 
-    communication_result = {
-        "streetlights": {}
-    }
-
     for light_id in LIGHT_IDS:
 
         target = light_id == "SL1"
@@ -60,10 +55,6 @@ def process_frame(
         )
 
         flickering = status == "FLICKERING"
-
-        disconnected = (
-            target and communication_failed
-        )
 
         brightness = {
             "NORMAL": 100.0,
@@ -121,35 +112,6 @@ def process_frame(
             )
         }
 
-        comm_status = (
-            "COMMUNICATION FAILURE"
-            if disconnected
-            else "CONNECTED"
-        )
-
-        communication_result[
-            "streetlights"
-        ][light_id] = {
-
-            "status": comm_status,
-
-            "display_status": comm_status,
-
-            "last_heartbeat_frame": (
-                max(0, frame_number - 48)
-                if disconnected
-                else frame_number
-            ),
-
-            "seconds_since_heartbeat": (
-                2.0 if disconnected else 0.0
-            ),
-
-            "received_heartbeats": (
-                5 if disconnected else 10
-            )
-        }
-
     return manager.update(
 
         monitoring_result=monitoring_result,
@@ -157,8 +119,6 @@ def process_frame(
         brightness_result=brightness_result,
 
         flickering_result=flickering_result,
-
-        communication_result=communication_result,
 
         frame_number=frame_number
     )
@@ -194,11 +154,6 @@ def record_result(name, result):
     print("Scene:", result["scene_id"])
 
     print("Visual status:", light["visual_status"])
-
-    print(
-        "Communication status:",
-        light["communication_status"]
-    )
 
     print("Severity:", light["severity"])
 
@@ -344,39 +299,11 @@ checks["Severity changes to warning"] = (
 )
 
 
-# TEST 6: Communication fails during dimming
+# TEST 6: Visual recovery
 
-result = process_frame(
-    120,
-    visual_status="INSUFFICIENT BRIGHTNESS",
-    communication_failed=True
-)
+result = process_frame(144)
 
-record_result("TEST 6: ADDITIONAL COMMUNICATION FAULT", result)
-
-checks["Communication fault recorded independently"] = (
-    check_event(
-        result,
-        "FAULT",
-        "COMMUNICATION FAILURE",
-        "COMMUNICATION"
-    )
-)
-
-checks["Both faults remain active"] = (
-    result["streetlights"]["SL1"]["fault_count"] == 2
-)
-
-
-# TEST 7: Visual recovery while communication fails
-
-result = process_frame(
-    144,
-    visual_status="NORMAL",
-    communication_failed=True
-)
-
-record_result("TEST 7: INDEPENDENT VISUAL RECOVERY", result)
+record_result("TEST 6: VISUAL RECOVERY", result)
 
 checks["Visual recovery recorded"] = check_event(
     result,
@@ -384,49 +311,22 @@ checks["Visual recovery recorded"] = check_event(
     "NORMAL"
 )
 
-checks["Communication failure remains active"] = (
-    result["streetlights"]["SL1"]["active_faults"]
-    == ["COMMUNICATION FAILURE"]
-)
-
-checks["Severity remains critical"] = (
-    result["streetlights"]["SL1"]["severity"]
-    == "CRITICAL"
-)
-
-
-# TEST 8: Communication recovery
-
-result = process_frame(168)
-
-record_result("TEST 8: COMPLETE RECOVERY", result)
-
-checks["Communication recovery recorded"] = (
-    check_event(
-        result,
-        "RECOVERY",
-        "CONNECTED",
-        "COMMUNICATION"
-    )
-)
-
 checks["All lights healthy after recovery"] = (
     result["summary"]["healthy_count"] == 6
 )
 
 
-# TEST 9: New visual and communication faults
+# TEST 7: New visual fault
 
 result = process_frame(
     192,
-    visual_status="FLICKERING",
-    communication_failed=True
+    visual_status="FLICKERING"
 )
 
-record_result("TEST 9: NEW SIMULTANEOUS FAULTS", result)
+record_result("TEST 7: NEW VISUAL FAULT", result)
 
-checks["Two new fault events recorded"] = (
-    len(result["new_events"]) == 2
+checks["One new fault event recorded"] = (
+    len(result["new_events"]) == 1
     and all(
         event["event_type"] == "FAULT"
         for event in result["new_events"]
@@ -434,16 +334,15 @@ checks["Two new fault events recorded"] = (
 )
 
 
-# TEST 10: Camera scene changes
+# TEST 8: Camera scene changes
 
 result = process_frame(
     216,
-    communication_failed=True,
     baseline_ready=False,
     scene_id=2
 )
 
-record_result("TEST 10: CAMERA SCENE CHANGE", result)
+record_result("TEST 8: CAMERA SCENE CHANGE", result)
 
 checks["Previous visual scene closed correctly"] = (
     check_event(
@@ -467,11 +366,6 @@ checks["New scene starts calibration"] = (
     )
 )
 
-checks["Communication fault survives scene change"] = (
-    result["streetlights"]["SL1"]["communication_status"]
-    == "COMMUNICATION FAILURE"
-)
-
 checks["Previous visual fault records cleared"] = (
     not manager.active_visual_faults
 )
@@ -482,17 +376,16 @@ checks["Scene closure references previous scene"] = (
 )
 
 
-# TEST 11: New scene baseline established
+# TEST 9: New scene baseline established
 
 result = process_frame(
     240,
-    communication_failed=True,
     scene_id=2
 )
 
-record_result("TEST 11: NEW SCENE BASELINE READY", result)
+record_result("TEST 9: NEW SCENE BASELINE READY", result)
 
-checks["No duplicate communication fault"] = (
+checks["No fault after normal calibration"] = (
     len(result["new_events"]) == 0
 )
 
@@ -502,60 +395,18 @@ checks["New scene visual status normal"] = (
 )
 
 
-# TEST 12: Final communication recovery
-
-result = process_frame(
-    264,
-    scene_id=2
-)
-
-record_result("TEST 12: FINAL RECOVERY", result)
-
-checks["Final communication recovery recorded"] = (
-    check_event(
-        result,
-        "RECOVERY",
-        "CONNECTED",
-        "COMMUNICATION"
-    )
-)
-
-checks["No remaining active faults"] = (
-    result["summary"]["total_active_faults"] == 0
-    and not manager.active_visual_faults
-    and not manager.active_communication_faults
-)
-
-checks["All six lights healthy at end"] = (
-    result["summary"]["healthy_count"] == 6
-)
 
 
 # Verify complete event history
 
 expected_event_types = [
-
     "FAULT",
-
     "FAULT_TRANSITION",
-
     "FAULT_TRANSITION",
-
     "FAULT_TRANSITION",
-
-    "FAULT",
-
     "RECOVERY",
-
-    "RECOVERY",
-
     "FAULT",
-
-    "FAULT",
-
     "SCENE_ENDED",
-
-    "RECOVERY"
 ]
 
 actual_event_types = [

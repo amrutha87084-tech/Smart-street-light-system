@@ -159,7 +159,7 @@ def display_controls(panel, mode, busy):
             elif profile_mode == SAVED:
                 st.caption("Saved profile: day_traffic.json")
             else:
-                st.caption("Visual monitoring is disabled. Heartbeat monitoring stays active.")
+                st.caption("Visual fault monitoring is disabled. The brightness command remains 0%.")
 
             if profile_mode != NO_VISUAL and (source_type == UPLOAD or profile_mode == UPLOAD_PROFILE):
                 source_id = upload.file_id if upload is not None else str(video_path)
@@ -259,7 +259,7 @@ def run_analysis(
         run_folder = mkdtemp(prefix="run-", dir=output_root)
         result = process_video(
             str(path), on_frame=update_dashboard, integrated_mode=True,
-            is_day=mode == "Day", communication_failures=[],
+            is_day=mode == "Day",
             manual_calibration_path=calibration_path, return_details=True, output_dir=run_folder,
         )
         progress.progress(1.0)

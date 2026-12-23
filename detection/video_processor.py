@@ -333,13 +333,6 @@ def calculate_individual_light_states(
             "MONITORING"
         )
 
-        communication_status = fault_info.get(
-
-            "communication_status",
-
-            "WAITING FOR HEARTBEAT"
-        )
-
         visual_details = fault_info.get(
 
             "visual_details",
@@ -419,9 +412,6 @@ def calculate_individual_light_states(
                     normal_brightness * 0.5
                 )
 
-        # Communication failure is independent.
-        # It does not automatically switch a light off.
-
         actual_brightness = clamp_brightness(
             actual_brightness
         )
@@ -455,9 +445,6 @@ def calculate_individual_light_states(
             ),
 
             "visual_status": visual_status,
-
-            "communication_status":
-                communication_status,
 
             "severity": fault_info.get(
 
@@ -641,7 +628,6 @@ def process_video(
     on_frame=None,
     integrated_mode=False,
     is_day=False,
-    communication_failures=None,
     on_processed_frame=None,
     return_details=False,
     manual_calibration_path=None,
@@ -765,9 +751,6 @@ def process_video(
 
                 is_day=is_day,
 
-                communication_failures=
-                    communication_failures,
-
                 manual_calibration_path=
                     manual_calibration_path
             )
@@ -867,8 +850,6 @@ def process_video(
                 "Image Brightness Reduction Percent",
 
                 "Visual Status",
-
-                "Communication Status",
 
                 "Severity",
 
@@ -1130,8 +1111,6 @@ def process_video(
                             light["brightness_reduction"],
 
                             light["visual_status"],
-
-                            light["communication_status"],
 
                             light["severity"],
 

@@ -95,7 +95,6 @@ mock_calibration = {
 
 def run_test(
     test_name,
-    communication_failures=None,
     is_day=False
 ):
 
@@ -110,8 +109,6 @@ def run_test(
         video_path="calibration_failure_test.mp4",
 
         is_day=is_day,
-
-        communication_failures=communication_failures
     )
 
     # Replace calibration only during this test.
@@ -404,17 +401,9 @@ def run_test(
 
             f'{light["visual_status"]} | '
 
-            f'{light["communication_status"]} | '
 
             f'{light["severity"]}'
         )
-
-    print(
-
-        "\nHeartbeat statistics:",
-
-        summary["heartbeat_statistics"]
-    )
 
     print("Total events:", len(events))
 
@@ -442,41 +431,9 @@ report1 = run_test(
 
 check(
 
-    "All 120 heartbeats transmitted",
-
-    report1["summary"]["heartbeat_statistics"][
-        "total_sent"
-    ] == 120
-)
-
-check(
-
-    "Zero missed heartbeats",
-
-    report1["summary"]["heartbeat_statistics"][
-        "total_missed"
-    ] == 0
-)
-
-check(
-
     "No unexpected fault events",
 
     len(report1["events"]) == 0
-)
-
-check(
-
-    "All six lights remain connected",
-
-    all(
-
-        light["communication_status"] == "CONNECTED"
-
-        for light in report1[
-            "final_streetlights"
-        ].values()
-    )
 )
 
 check(
@@ -490,152 +447,12 @@ check(
 
 
 # ----------------------------------------
-# TEST 2: CALIBRATION + COMMUNICATION FAILURE
-# ----------------------------------------
-
-report2 = run_test(
-
-    "TEST 2: CALIBRATION FAILURE WITH COMMUNICATION FAILURE",
-
-    communication_failures=[
-
-        {
-
-            "light_id": "SR1",
-
-            "start_time": 2.0,
-
-            "end_time": 7.0
-        }
-    ]
-)
-
-events = report2["events"]
-
-fault_events = [
-
-    event
-
-    for event in events
-
-    if (
-
-        event["light_id"] == "SR1"
-
-        and event["category"] == "COMMUNICATION"
-
-        and event["event_type"] == "FAULT"
-
-        and event["status"] == "COMMUNICATION FAILURE"
-    )
-]
-
-recovery_events = [
-
-    event
-
-    for event in events
-
-    if (
-
-        event["light_id"] == "SR1"
-
-        and event["category"] == "COMMUNICATION"
-
-        and event["event_type"] == "RECOVERY"
-
-        and event["status"] == "CONNECTED"
-    )
-]
-
-check(
-
-    "SR1 communication failure correctly detected",
-
-    len(fault_events) == 1
-)
-
-check(
-
-    "SR1 communication recovery correctly detected",
-
-    len(recovery_events) == 1
-)
-
-check(
-
-    "Communication failure confirmed at frame 72",
-
-    bool(fault_events)
-
-    and fault_events[0]["frame_number"] == 72
-)
-
-check(
-
-    "Communication recovery confirmed at frame 180",
-
-    bool(recovery_events)
-
-    and recovery_events[0]["frame_number"] == 180
-)
-
-check(
-
-    "Exactly 10 missed heartbeats",
-
-    report2["summary"]["heartbeat_statistics"][
-        "total_missed"
-    ] == 10
-)
-
-check(
-
-    "Exactly 110 transmitted heartbeats",
-
-    report2["summary"]["heartbeat_statistics"][
-        "total_sent"
-    ] == 110
-)
-
-check(
-
-    "No duplicate or unexpected events",
-
-    len(events) == 2
-)
-
-check(
-
-    "All six lights connected after recovery",
-
-    all(
-
-        light["communication_status"] == "CONNECTED"
-
-        for light in report2[
-            "final_streetlights"
-        ].values()
-    )
-)
-
-check(
-
-    "No active faults after recovery",
-
-    report2["summary"]["fault_summary"][
-        "total_active_faults"
-    ] == 0
-)
-
-
-# ----------------------------------------
-# TEST 3: DAYTIME CALIBRATION FAILURE
+# TEST 2: DAYTIME CALIBRATION FAILURE
 # ----------------------------------------
 
 report3 = run_test(
 
-    "TEST 3: CALIBRATION FAILURE - DAY MODE",
+    "TEST 2: CALIBRATION FAILURE - DAY MODE",
 
     is_day=True
 )
@@ -659,15 +476,6 @@ check(
             "final_streetlights"
         ].values()
     )
-)
-
-check(
-
-    "Daytime communication monitoring remains active",
-
-    report3["summary"]["heartbeat_statistics"][
-        "total_sent"
-    ] == 120
 )
 
 check(
@@ -728,8 +536,6 @@ print(
 
             report1,
 
-            report2,
-
             report3
         ]
     )
@@ -781,8 +587,6 @@ with open(
             "test_reports": [
 
                 report1,
-
-                report2,
 
                 report3
             ]

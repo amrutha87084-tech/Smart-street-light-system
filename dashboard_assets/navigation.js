@@ -21,7 +21,7 @@ export default function ({parentElement}) {
     <nav aria-label="Dashboard sections">
       ${views.map(view => `<button type="button" data-view="${view.toLowerCase()}">${view}</button>`).join("")}
     </nav>
-    <button type="button" class="theme">${icons}</button>`;
+    <button type="button" class="theme"><span class="theme-icons">${icons}</span></button>`;
   parentElement.append(topbar);
   const themeButton = topbar.querySelector(".theme");
   const buttons = [...topbar.querySelectorAll("[data-view]")];
@@ -55,10 +55,53 @@ export default function ({parentElement}) {
       }
     };
   }
+  let finishThemeReveal;
   themeButton.onclick = () => {
+    if (finishThemeReveal) return;
+
     const theme = root.dataset.streetlightTheme === "dark" ? "light" : "dark";
-    applyTheme(theme);
-    try { localStorage.setItem("streetlight-theme", theme); } catch {}
+    let committed = false;
+    function commitTheme() {
+      if (committed) return;
+      committed = true;
+      applyTheme(theme);
+      try { localStorage.setItem("streetlight-theme", theme); } catch {}
+    }
+
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      commitTheme();
+      return;
+    }
+
+    const button = themeButton.getBoundingClientRect();
+    const x = button.left + button.width / 2;
+    const y = button.top + button.height / 2;
+    const radius = Math.ceil(Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    ));
+    root.style.setProperty("--ss-reveal-origin", `${x}px ${y}px`);
+    root.style.setProperty("--ss-reveal-radius", `${radius}px`);
+    root.setAttribute("data-streetlight-reveal", "");
+    topbar.setAttribute("data-revealing", "");
+
+    const transition = document.startViewTransition(commitTheme);
+    function finish(cancel = false) {
+      if (finishThemeReveal !== finish) return;
+      if (cancel) {
+        transition.skipTransition();
+        commitTheme();
+      }
+      root.removeAttribute("data-streetlight-reveal");
+      root.style.removeProperty("--ss-reveal-origin");
+      root.style.removeProperty("--ss-reveal-radius");
+      topbar.removeAttribute("data-revealing");
+      finishThemeReveal = undefined;
+    }
+    finishThemeReveal = finish;
+    // Browsers can skip captures, for example when the tab becomes hidden.
+    transition.ready.catch(() => {});
+    transition.finished.then(() => finish(), () => finish());
   };
 
   let pendingSeek;
@@ -97,6 +140,7 @@ export default function ({parentElement}) {
   document.addEventListener("click", clickEvent);
   document.addEventListener("streetlight-seek", componentEvent);
   return () => {
+    finishThemeReveal?.(true);
     pendingSeek?.abort();
     document.removeEventListener("click", clickEvent);
     document.removeEventListener("streetlight-seek", componentEvent);

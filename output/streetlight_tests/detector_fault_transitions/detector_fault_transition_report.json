@@ -13,7 +13,6 @@
         "No stale flickering during dimming": true,
         "Complete visual recovery": true,
         "No faults on other five streetlights": true,
-        "No communication failures": true,
         "All six lights healthy at end": true,
         "No active faults at end": true,
         "Correct unified transition sequence": true
@@ -63,7 +62,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -75,7 +73,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -87,7 +84,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -99,7 +95,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -111,7 +106,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         }
@@ -199,7 +193,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -211,7 +204,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -223,7 +215,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -235,7 +226,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -247,7 +237,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -259,7 +248,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -271,7 +259,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -283,7 +270,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -295,7 +281,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -307,7 +292,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -319,7 +303,6 @@
             "flickering_status": "CALIBRATING BASELINE",
             "flickering_confirmed": false,
             "combined_visual_status": "CALIBRATING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -331,7 +314,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -343,7 +325,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -355,7 +336,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -367,7 +347,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -379,7 +358,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -391,7 +369,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -403,7 +380,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -415,7 +391,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -427,7 +402,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -439,7 +413,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -451,7 +424,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "MONITORING",
-            "communication_status": "CONNECTED",
             "severity": "MONITORING",
             "unexpected_faults": []
         },
@@ -463,7 +435,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -475,7 +446,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -487,7 +457,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -499,7 +468,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -511,7 +479,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -523,7 +490,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -535,7 +501,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -547,7 +512,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -559,7 +523,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -571,7 +534,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -583,7 +545,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -595,7 +556,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -607,7 +567,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -619,7 +578,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -631,7 +589,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -643,7 +600,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -655,7 +611,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -667,7 +622,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -679,7 +633,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -691,7 +644,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -703,7 +655,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -715,7 +666,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -727,7 +677,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -739,7 +688,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -751,7 +699,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -763,7 +710,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -775,7 +721,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -787,7 +732,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -799,7 +743,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -811,7 +754,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -823,7 +765,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -835,7 +776,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -847,7 +787,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -859,7 +798,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -871,7 +809,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -883,7 +820,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -895,7 +831,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -907,7 +842,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -919,7 +853,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -931,7 +864,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -943,7 +875,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -955,7 +886,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -967,7 +897,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -979,7 +908,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -991,7 +919,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1003,7 +930,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1015,7 +941,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1027,7 +952,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1039,7 +963,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1051,7 +974,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1063,7 +985,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1075,7 +996,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1087,7 +1007,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1099,7 +1018,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1111,7 +1029,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1123,7 +1040,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1135,7 +1051,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1147,7 +1062,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1159,7 +1073,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1171,7 +1084,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1183,7 +1095,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1195,7 +1106,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1207,7 +1117,6 @@
             "flickering_status": "VERIFYING FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -1219,7 +1128,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1231,7 +1139,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1243,7 +1150,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1255,7 +1161,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1267,7 +1172,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1279,7 +1183,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1291,7 +1194,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1303,7 +1205,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1315,7 +1216,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1327,7 +1227,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1339,7 +1238,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1351,7 +1249,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1363,7 +1260,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1375,7 +1271,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1387,7 +1282,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1399,7 +1293,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1411,7 +1304,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1423,7 +1315,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1435,7 +1326,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1447,7 +1337,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1459,7 +1348,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1471,7 +1359,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1483,7 +1370,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1495,7 +1381,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1507,7 +1392,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1519,7 +1403,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1531,7 +1414,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1543,7 +1425,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1555,7 +1436,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1567,7 +1447,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1579,7 +1458,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1591,7 +1469,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1603,7 +1480,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1615,7 +1491,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1627,7 +1502,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1639,7 +1513,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1651,7 +1524,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1663,7 +1535,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1675,7 +1546,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1687,7 +1557,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1699,7 +1568,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1711,7 +1579,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1723,7 +1590,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1735,7 +1601,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1747,7 +1612,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1759,7 +1623,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "FLICKERING",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -1771,7 +1634,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1783,7 +1645,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1795,7 +1656,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1807,7 +1667,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1819,7 +1678,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1831,7 +1689,6 @@
             "flickering_status": "FLICKERING",
             "flickering_confirmed": true,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1843,7 +1700,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1855,7 +1711,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1867,7 +1722,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1879,7 +1733,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1891,7 +1744,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1903,7 +1755,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1915,7 +1766,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1927,7 +1777,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1939,7 +1788,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1951,7 +1799,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1963,7 +1810,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1975,7 +1821,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1987,7 +1832,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -1999,7 +1843,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2011,7 +1854,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2023,7 +1865,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2035,7 +1876,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2047,7 +1887,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2059,7 +1898,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2071,7 +1909,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2083,7 +1920,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2095,7 +1931,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2107,7 +1942,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2119,7 +1953,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2131,7 +1964,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2143,7 +1975,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2155,7 +1986,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2167,7 +1997,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2179,7 +2008,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2191,7 +2019,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2203,7 +2030,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2215,7 +2041,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2227,7 +2052,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2239,7 +2063,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2251,7 +2074,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2263,7 +2085,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2275,7 +2096,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2287,7 +2107,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2299,7 +2118,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2311,7 +2129,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2323,7 +2140,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2335,7 +2151,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2347,7 +2162,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2359,7 +2173,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2371,7 +2184,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2383,7 +2195,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2395,7 +2206,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2407,7 +2217,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2419,7 +2228,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2431,7 +2239,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2443,7 +2250,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2455,7 +2261,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2467,7 +2272,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2479,7 +2283,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2491,7 +2294,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2503,7 +2305,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2515,7 +2316,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2527,7 +2327,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2539,7 +2338,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2551,7 +2349,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2563,7 +2360,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2575,7 +2371,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2587,7 +2382,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2599,7 +2393,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2611,7 +2404,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2623,7 +2415,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2635,7 +2426,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2647,7 +2437,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2659,7 +2448,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2671,7 +2459,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2683,7 +2470,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2695,7 +2481,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2707,7 +2492,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2719,7 +2503,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2731,7 +2514,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2743,7 +2525,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2755,7 +2536,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2767,7 +2547,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "COMPLETE LIGHT FAILURE",
-            "communication_status": "CONNECTED",
             "severity": "CRITICAL",
             "unexpected_faults": []
         },
@@ -2779,7 +2558,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2791,7 +2569,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2803,7 +2580,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2815,7 +2591,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2827,7 +2602,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2839,7 +2613,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2851,7 +2624,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2863,7 +2635,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2875,7 +2646,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2887,7 +2657,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2899,7 +2668,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2911,7 +2679,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2923,7 +2690,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2935,7 +2701,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2947,7 +2712,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2959,7 +2723,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2971,7 +2734,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2983,7 +2745,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -2995,7 +2756,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3007,7 +2767,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3019,7 +2778,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3031,7 +2789,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3043,7 +2800,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3055,7 +2811,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3067,7 +2822,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3079,7 +2833,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3091,7 +2844,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3103,7 +2855,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3115,7 +2866,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3127,7 +2877,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3139,7 +2888,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3151,7 +2899,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3163,7 +2910,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3175,7 +2921,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3187,7 +2932,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3199,7 +2943,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3211,7 +2954,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3223,7 +2965,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3235,7 +2976,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3247,7 +2987,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3259,7 +2998,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3271,7 +3009,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3283,7 +3020,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3295,7 +3031,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3307,7 +3042,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3319,7 +3053,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3331,7 +3064,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3343,7 +3075,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3355,7 +3086,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3367,7 +3097,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3379,7 +3108,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3391,7 +3119,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3403,7 +3130,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3415,7 +3141,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3427,7 +3152,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3439,7 +3163,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3451,7 +3174,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3463,7 +3185,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3475,7 +3196,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3487,7 +3207,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "INSUFFICIENT BRIGHTNESS",
-            "communication_status": "CONNECTED",
             "severity": "WARNING",
             "unexpected_faults": []
         },
@@ -3499,7 +3218,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3511,7 +3229,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3523,7 +3240,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3535,7 +3251,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3547,7 +3262,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3559,7 +3273,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3571,7 +3284,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3583,7 +3295,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3595,7 +3306,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3607,7 +3317,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3619,7 +3328,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3631,7 +3339,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3643,7 +3350,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3655,7 +3361,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3667,7 +3372,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3679,7 +3383,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3691,7 +3394,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3703,7 +3405,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3715,7 +3416,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3727,7 +3427,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3739,7 +3438,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3751,7 +3449,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3763,7 +3460,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3775,7 +3471,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3787,7 +3482,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3799,7 +3493,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3811,7 +3504,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3823,7 +3515,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3835,7 +3526,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3847,7 +3537,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3859,7 +3548,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3871,7 +3559,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3883,7 +3570,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3895,7 +3581,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3907,7 +3592,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3919,7 +3603,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3931,7 +3614,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3943,7 +3625,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3955,7 +3636,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3967,7 +3647,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3979,7 +3658,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -3991,7 +3669,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4003,7 +3680,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4015,7 +3691,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4027,7 +3702,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4039,7 +3713,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4051,7 +3724,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4063,7 +3735,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4075,7 +3746,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4087,7 +3757,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4099,7 +3768,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4111,7 +3779,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4123,7 +3790,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4135,7 +3801,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4147,7 +3812,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4159,7 +3823,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4171,7 +3834,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4183,7 +3845,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4195,7 +3856,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4207,7 +3867,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         },
@@ -4219,7 +3878,6 @@
             "flickering_status": "NO FLICKERING",
             "flickering_confirmed": false,
             "combined_visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
             "severity": "HEALTHY",
             "unexpected_faults": []
         }

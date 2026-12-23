@@ -1,8 +1,8 @@
 # Smart Streetlight Automation and Fault Detection System
 
-The system uses YOLOv8 and OpenCV to analyze road video, simulate brightness control for six streetlights, track lamp and communication faults, and estimate energy use. The Streamlit dashboard displays live monitoring, processed video, and reports.
+The system uses YOLOv8 and OpenCV to analyze road video, simulate brightness control for six streetlights, track visual lamp faults, and estimate energy use. The Streamlit dashboard displays live monitoring, processed video, and reports.
 
-Brightness commands, heartbeat traffic, and energy use are simulated. The demo footage exercises the software under controlled conditions. Field accuracy and physical electricity savings require separate measurements.
+Brightness commands and energy use are simulated. The demo footage exercises the software under controlled conditions. Field accuracy and physical electricity savings require separate measurements.
 
 ## Key features
 
@@ -10,7 +10,6 @@ Brightness commands, heartbeat traffic, and energy use are simulated. The demo f
 - Six-lamp adaptive brightness simulation with gradual transitions.
 - Automatic nighttime scene calibration and streetlight tracking.
 - Visual detection of complete light failure, insufficient brightness and flickering.
-- Simulated heartbeat-based communication fault monitoring.
 - Daytime light-on fault monitoring with matching calibration.
 - Interactive monitoring, analytics, fault and recovery reports, and downloadable results.
 
@@ -33,13 +32,13 @@ py -3.11 -m venv .venv
 
 Open the local address printed by Streamlit. The repository supplies `models/yolov8n.pt` and `models/streetlight_best.pt`. The application loads both weights for inference. The Python `imageio-ffmpeg` package supplies the executable used to generate browser-compatible MP4 video.
 
-The dashboard opens on **Monitor**, where you select the lighting mode, source and calibration, then select **Start analysis**. The road illustration opens a detail card for each lamp. **Analytics** shows energy and traffic trends. **Reports** shows the fault history, heartbeat counts, final lamp readings and downloads. Use **Watch fault** or **Watch recovery** to open the processed video at the recorded event. The appearance button works independently of Day and Night operation.
+The dashboard opens on **Monitor**, where you select the lighting mode, source and calibration, then select **Start analysis**. The road illustration opens a detail card for each lamp. **Analytics** shows energy and traffic trends. **Reports** shows the fault history, final lamp readings and downloads. Use **Watch fault** or **Watch recovery** to open the processed video at the recorded event. The appearance button works independently of Day and Night operation.
 
 Each dashboard analysis writes its video and CSVs to a separate folder under `output/dashboard_runs/`. The current run's downloads are available in **Reports**. Command-line runs use the original `output/` paths.
 
 ## Night operation
 
-Select **Night**, then choose **Built-in demo** or **Upload video**. Select **Start analysis** to process it. Automatic calibration runs for each detected camera scene. If calibration fails for a scene, the dashboard reports limited visual monitoring and continues to track simulated communication.
+Select **Night**, then choose **Built-in demo** or **Upload video**. Select **Start analysis** to process it. Automatic calibration runs for each detected camera scene. If calibration fails for a scene, the dashboard reports limited visual monitoring.
 
 | Total detected vehicles and pedestrians | Target brightness |
 | ---: | ---: |
@@ -48,7 +47,7 @@ Select **Night**, then choose **Built-in demo** or **Upload video**. Select **St
 | 3–5 | 70% |
 | 6 or more | 100% |
 
-Brightness transitions gradually. Night visual monitoring covers complete failure, insufficient brightness, and flickering. Simulated heartbeat monitoring runs independently.
+Brightness transitions gradually. Night visual monitoring covers complete failure, insufficient brightness, and flickering.
 
 ## Day operation and manual calibration
 
@@ -61,7 +60,7 @@ Select **Day**. The brightness command is 0%. With a matching manual profile, th
 .\.venv\Scripts\python.exe -m tests.test_streetlight_selector "C:\videos\my_daytime_camera.mp4"
 ```
 
-The selector writes `output/streetlight_tests/manual_calibration/my_daytime_camera.json`. It refuses to overwrite an existing profile. In Streamlit, select **Upload Calibration JSON**, upload the generated file, and confirm that it matches the selected camera view. Select **Day Mode Without Visual Monitoring** when no matching profile is available. The 0% command and simulated heartbeat monitoring still run.
+The selector writes `output/streetlight_tests/manual_calibration/my_daytime_camera.json`. It refuses to overwrite an existing profile. In Streamlit, select **Upload Calibration JSON**, upload the generated file, and confirm that it matches the selected camera view. Select **Day Mode Without Visual Monitoring** when no matching profile is available. The brightness command remains at 0%.
 
 ## Demonstration videos
 

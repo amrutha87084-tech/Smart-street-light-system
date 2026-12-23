@@ -217,8 +217,6 @@ def create_pipeline_result(
 
             "visual_status": visual_status,
 
-            "communication_status": "CONNECTED",
-
             "severity": severity,
 
             "active_faults": [],
@@ -357,13 +355,7 @@ def set_fault(
         "streetlights"
     ][light_id]
 
-    if fault == "COMMUNICATION FAILURE":
-
-        light["communication_status"] = fault
-
-    else:
-
-        light["visual_status"] = fault
+    light["visual_status"] = fault
 
     if fault not in light["active_faults"]:
 
@@ -379,19 +371,7 @@ def set_fault(
 
         "CRITICAL"
 
-        if any(
-
-            item in [
-
-                "COMPLETE LIGHT FAILURE",
-
-                "COMMUNICATION FAILURE"
-
-            ]
-
-            for item in light["active_faults"]
-        )
-
+        if "COMPLETE LIGHT FAILURE" in light["active_faults"]
         else "WARNING"
     )
 
@@ -767,64 +747,6 @@ save_preview(
 
 
 # ----------------------------------------
-# TEST 5: COMMUNICATION FAILURE
-# ----------------------------------------
-
-heading("TEST 5: COMMUNICATION FAILURE")
-
-annotator = VideoAnnotator()
-
-pipeline = create_pipeline_result()
-
-states = create_light_states(40)
-
-set_fault(
-
-    pipeline,
-
-    "SR1",
-
-    "COMMUNICATION FAILURE"
-)
-
-result = render(
-    annotator,
-    pipeline,
-    states
-)
-
-check(
-
-    "Communication failure uses critical colour",
-
-    annotator.get_status_color(
-
-        pipeline["streetlights"]["SR1"]
-
-    ) == (50, 50, 255)
-)
-
-check(
-
-    "Communication failure does not force light OFF",
-
-    annotator.previous_glow["SR1"] == 40
-)
-
-check(
-
-    "Valid communication failure annotation",
-
-    valid_output(result)
-)
-
-save_preview(
-    "06_communication_failure.jpg",
-    result
-)
-
-
-# ----------------------------------------
 # TEST 6: SIMULTANEOUS FAULTS
 # ----------------------------------------
 
@@ -849,18 +771,9 @@ set_fault(
 
     pipeline,
 
-    "SL2",
-
-    "COMMUNICATION FAILURE"
-)
-
-set_fault(
-
-    pipeline,
-
     "SR1",
 
-    "COMMUNICATION FAILURE"
+    "COMPLETE LIGHT FAILURE"
 )
 
 states["SL2"]["brightness"] = 10
@@ -872,41 +785,23 @@ result = render(
 )
 
 check(
-
-    "SL2 retains both active fault names",
-
-    set(
-
-        pipeline["streetlights"]["SL2"][
-            "active_faults"
-        ]
-
-    ) == {
-
-        "FLICKERING",
-
-        "COMMUNICATION FAILURE"
-    }
+    "Flickering and complete failure stay on their respective streetlights",
+    pipeline["streetlights"]["SL2"]["active_faults"] == ["FLICKERING"]
+    and pipeline["streetlights"]["SR1"]["active_faults"] == ["COMPLETE LIGHT FAILURE"]
+)
+check(
+    "Warning and critical colours are preserved together",
+    annotator.get_status_color(pipeline["streetlights"]["SL2"]) == (0, 210, 255)
+    and annotator.get_status_color(pipeline["streetlights"]["SR1"]) == (50, 50, 255)
 )
 
 check(
 
-    "Critical colour takes priority",
-
-    annotator.get_status_color(
-
-        pipeline["streetlights"]["SL2"]
-
-    ) == (50, 50, 255)
-)
-
-check(
-
-    "Three faults across two streetlights",
+    "Two faults across two streetlights",
 
     pipeline["fault_summary"][
         "total_active_faults"
-    ] == 3
+    ] == 2
 
     and pipeline["fault_summary"][
         "faulty_count"

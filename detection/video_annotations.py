@@ -706,7 +706,6 @@ class VideoAnnotator:
 
             "FLICKERING": "FLICKER",
 
-            "COMMUNICATION FAILURE": "COMM",
 
             "DAYTIME LIGHT ON": "DAY ON"
         }

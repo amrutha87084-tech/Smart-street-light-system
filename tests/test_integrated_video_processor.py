@@ -330,8 +330,6 @@ def run_integrated_test(
     video_name,
 
     is_day=False,
-
-    communication_failures=None
 ):
 
     heading(test_name)
@@ -372,8 +370,6 @@ def run_integrated_test(
 
     first_brightness = None
 
-    dual_fault_frames = 0
-
     source_cap = cv2.VideoCapture(
         str(video_path)
     )
@@ -389,8 +385,6 @@ def run_integrated_test(
         nonlocal target_brightness_valid
         nonlocal callback_snapshot
         nonlocal first_brightness
-        nonlocal dual_fault_frames
-
         required_keys = [
 
             "frame_number",
@@ -504,21 +498,6 @@ def run_integrated_test(
 
             callback_brightness_matches = False
 
-        sl2_faults = states.get(
-
-            "SL2", {}
-
-        ).get("active_faults", [])
-
-        if (
-
-            "FLICKERING" in sl2_faults
-
-            and "COMMUNICATION FAILURE" in sl2_faults
-        ):
-
-            dual_fault_frames += 1
-
         if frame_index == 0:
 
             preview_images[
@@ -594,9 +573,6 @@ def run_integrated_test(
             integrated_mode=True,
 
             is_day=is_day,
-
-            communication_failures=
-                communication_failures,
 
             on_processed_frame=preview_callback,
 
@@ -981,8 +957,6 @@ def run_integrated_test(
             detected_faults
         ),
 
-        "dual_fault_frames": dual_fault_frames,
-
         "daytime_protection": daytime_protection,
 
         "energy_summary": energy,
@@ -1353,184 +1327,7 @@ check(
 
 
 # ----------------------------------------
-# TEST 6: COMMUNICATION FAILURE
-# ----------------------------------------
-
-communication = run_integrated_test(
-
-    "06_communication_failure",
-
-    "low_traffic.mp4",
-
-    communication_failures=[{
-
-        "light_id": "SR1",
-
-        "start_time": 2.0,
-
-        "end_time": 7.0
-    }]
-)
-
-verify_faults(
-
-    communication,
-
-    [("SR1", "COMMUNICATION FAILURE")]
-)
-
-verify_event(
-
-    communication,
-
-    "SR1",
-
-    "FAULT",
-
-    "COMMUNICATION FAILURE"
-)
-
-verify_event(
-
-    communication,
-
-    "SR1",
-
-    "RECOVERY",
-
-    "CONNECTED"
-)
-
-check(
-
-    "Exactly ten missed heartbeats",
-
-    communication["pipeline_summary"][
-        "heartbeat_statistics"
-    ]["total_missed"] == 10
-)
-
-communication_rows = read_csv(
-
-    communication["saved_files"][
-        "streetlight_csv_path"
-    ]
-)
-
-active_communication_rows = [
-
-    row
-
-    for row in communication_rows
-
-    if (
-
-        row["Streetlight ID"] == "SR1"
-
-        and row["Communication Status"]
-
-        == "COMMUNICATION FAILURE"
-    )
-]
-
-check(
-
-    "Communication failure does not alter brightness",
-
-    bool(active_communication_rows)
-
-    and all(
-
-        float(row["Simulated Brightness Percent"])
-
-        == float(row["Normal Brightness Percent"])
-
-        for row in active_communication_rows
-    )
-)
-
-
-# ----------------------------------------
-# TEST 7: SIMULTANEOUS FAULTS
-# ----------------------------------------
-
-combined = run_integrated_test(
-
-    "07_simultaneous_faults",
-
-    "Flickering.mp4",
-
-    communication_failures=[
-
-        {
-
-            "light_id": "SL2",
-
-            "start_time": 2.0,
-
-            "end_time": 5.0
-        },
-
-        {
-
-            "light_id": "SR1",
-
-            "start_time": 3.0,
-
-            "end_time": 7.0
-        }
-    ]
-)
-
-verify_faults(
-
-    combined,
-
-    [
-
-        ("SL2", "FLICKERING"),
-
-        ("SL2", "COMMUNICATION FAILURE"),
-
-        ("SR1", "COMMUNICATION FAILURE")
-    ]
-)
-
-check(
-
-    "Simultaneous faults preserved on SL2",
-
-    combined["dual_fault_frames"] > 0
-)
-
-check(
-
-    "Exactly six combined fault and recovery events",
-
-    len(combined["fault_records"]) == 6
-)
-
-check(
-
-    "Exactly fourteen missed heartbeats",
-
-    combined["pipeline_summary"][
-        "heartbeat_statistics"
-    ]["total_missed"] == 14
-)
-
-check(
-
-    "All six lights healthy after recovery",
-
-    combined["pipeline_summary"]["fault_summary"][
-        "healthy_count"
-    ] == 6
-)
-
-
-# ----------------------------------------
-# TEST 8: MULTIPLE CAMERA SCENES
+# TEST 6: MULTIPLE CAMERA SCENES
 # ----------------------------------------
 
 multiple_scenes = run_integrated_test(
@@ -1567,7 +1364,7 @@ check(
 
 
 # ----------------------------------------
-# TEST 9: DAYTIME PROTECTION
+# TEST 7: DAYTIME PROTECTION
 # ----------------------------------------
 
 daytime = run_integrated_test(
@@ -1614,16 +1411,6 @@ check(
         "total_brightness_measurements"
     ] == 0
 )
-
-check(
-
-    "Daytime communication monitoring active",
-
-    daytime["pipeline_summary"][
-        "heartbeat_statistics"
-    ]["total_sent"] == 120
-)
-
 
 # ----------------------------------------
 # FINAL INTEGRATION REPORT

@@ -49,7 +49,6 @@ def check(name, condition):
 def run_video(
     test_name,
     video_name,
-    communication_failures=None,
     is_day=False
 ):
 
@@ -72,8 +71,6 @@ def run_video(
         video_path=str(video_path),
 
         is_day=is_day,
-
-        communication_failures=communication_failures
     )
 
     initialization = pipeline.initialize()
@@ -95,13 +92,6 @@ def run_video(
     original_frames_unchanged = True
 
     daytime_protection = True
-
-    dual_fault_frames = {
-
-        light_id: 0
-
-        for light_id in LIGHT_IDS
-    }
 
     detected_faults = set()
 
@@ -156,17 +146,6 @@ def run_video(
                         (light_id, fault)
                     )
 
-                if (
-
-                    light["visual_status"] == "FLICKERING"
-
-                    and light["communication_status"]
-                    == "COMMUNICATION FAILURE"
-
-                ):
-
-                    dual_fault_frames[light_id] += 1
-
             for event in result["new_events"]:
 
                 print(
@@ -204,20 +183,12 @@ def run_video(
         "Brightness measurements:",
         summary["total_brightness_measurements"]
     )
-
-    print(
-        "Heartbeat statistics:",
-        summary["heartbeat_statistics"]
-    )
-
     print("Total events:", len(events))
 
     print(
         "Detected faults:",
         sorted(detected_faults)
     )
-
-    print("Dual fault frames:", dual_fault_frames)
 
     if latest_result is not None:
 
@@ -233,7 +204,6 @@ def run_video(
 
                 f'{light["visual_status"]} | '
 
-                f'{light["communication_status"]} | '
 
                 f'{light["severity"]}'
             )
@@ -307,8 +277,6 @@ def run_video(
 
         "detected_faults": sorted(detected_faults),
 
-        "dual_fault_frames": dual_fault_frames,
-
         "daytime_protection": daytime_protection,
 
         "final_streetlights": (
@@ -381,14 +349,7 @@ def verify_fault(
         len(fault_events) == 1
     )
 
-    recovery_status = (
-
-        "CONNECTED"
-
-        if category == "COMMUNICATION"
-
-        else "NORMAL"
-    )
+    recovery_status = "NORMAL"
 
     recovery_events = find_events(
 
@@ -438,15 +399,6 @@ def verify_fault(
         "final_streetlights"
     ].get(light_id, {})
 
-    status_key = (
-
-        "communication_status"
-
-        if category == "COMMUNICATION"
-
-        else "visual_status"
-    )
-
     expected_status = (
 
         recovery_status
@@ -460,7 +412,7 @@ def verify_fault(
 
         "Correct final streetlight status",
 
-        final_light.get(status_key) == expected_status
+        final_light.get("visual_status") == expected_status
     )
 
 
@@ -646,188 +598,7 @@ check(
 
 
 # ==================================================
-# TEST 4: COMMUNICATION FAILURE
-# ==================================================
-
-report = run_video(
-
-    "TEST 4: COMMUNICATION FAILURE",
-
-    "low_traffic.mp4",
-
-    communication_failures=[
-
-        {
-
-            "light_id": "SR1",
-
-            "start_time": 2.0,
-
-            "end_time": 7.0
-        }
-    ]
-)
-
-verify_fault(
-
-    report,
-
-    "SR1",
-
-    "COMMUNICATION FAILURE",
-
-    "COMMUNICATION",
-
-    recovery_expected=True
-)
-
-verify_expected_faults(
-
-    report,
-
-    {
-
-        ("SR1", "COMMUNICATION FAILURE")
-    }
-)
-
-check(
-
-    "Exactly 10 missed heartbeats",
-
-    report["summary"]["heartbeat_statistics"][
-        "total_missed"
-    ] == 10
-)
-
-check(
-
-    "Exactly one fault and one recovery",
-
-    len(report["events"]) == 2
-)
-
-
-# ==================================================
-# TEST 5: SIMULTANEOUS FAULTS
-# ==================================================
-
-report = run_video(
-
-    "TEST 5: SIMULTANEOUS VISUAL AND COMMUNICATION FAULTS",
-
-    "Flickering.mp4",
-
-    communication_failures=[
-
-        {
-
-            "light_id": "SL2",
-
-            "start_time": 2.0,
-
-            "end_time": 5.0
-        },
-
-        {
-
-            "light_id": "SR1",
-
-            "start_time": 3.0,
-
-            "end_time": 7.0
-        }
-    ]
-)
-
-verify_fault(
-
-    report,
-
-    "SL2",
-
-    "FLICKERING",
-
-    "VISUAL",
-
-    recovery_expected=True
-)
-
-verify_fault(
-
-    report,
-
-    "SL2",
-
-    "COMMUNICATION FAILURE",
-
-    "COMMUNICATION",
-
-    recovery_expected=True
-)
-
-verify_fault(
-
-    report,
-
-    "SR1",
-
-    "COMMUNICATION FAILURE",
-
-    "COMMUNICATION",
-
-    recovery_expected=True
-)
-
-verify_expected_faults(
-
-    report,
-
-    {
-
-        ("SL2", "FLICKERING"),
-
-        ("SL2", "COMMUNICATION FAILURE"),
-
-        ("SR1", "COMMUNICATION FAILURE")
-    }
-)
-
-check(
-
-    "SL2 simultaneous visual and communication faults",
-
-    report["dual_fault_frames"]["SL2"] > 0
-)
-
-check(
-
-    "Exactly six combined events",
-
-    len(report["events"]) == 6
-)
-
-check(
-
-    "Exactly 14 missed heartbeats",
-
-    report["summary"]["heartbeat_statistics"][
-        "total_missed"
-    ] == 14
-)
-
-check(
-
-    "All six streetlights healthy after recovery",
-
-    report["summary"]["fault_summary"].get(
-        "healthy_count"
-    ) == 6
-)
-
-
-# ==================================================
-# TEST 6: NORMAL VIDEO FALSE FAULT PREVENTION
+# TEST 4: NORMAL VIDEO FALSE FAULT PREVENTION
 # ==================================================
 
 for video_name in [
@@ -843,7 +614,7 @@ for video_name in [
 
     report = run_video(
 
-        f"TEST 6: NORMAL VIDEO - {video_name}",
+        f"TEST 4: NORMAL VIDEO - {video_name}",
 
         video_name
     )
@@ -859,15 +630,6 @@ for video_name in [
 
     check(
 
-        "No missed heartbeats",
-
-        report["summary"]["heartbeat_statistics"][
-            "total_missed"
-        ] == 0
-    )
-
-    check(
-
         "All six streetlights healthy at end",
 
         report["summary"]["fault_summary"].get(
@@ -877,51 +639,16 @@ for video_name in [
 
 
 # ==================================================
-# TEST 7: DAYTIME COMMUNICATION MONITORING
+# TEST 5: DAYTIME VISUAL PROTECTION
 # ==================================================
 
 report = run_video(
 
-    "TEST 7: DAYTIME COMMUNICATION MONITORING",
+    "TEST 5: DAYTIME VISUAL PROTECTION",
 
     "Complete_light_failure.mp4",
 
     is_day=True,
-
-    communication_failures=[
-
-        {
-
-            "light_id": "SR1",
-
-            "start_time": 2.0,
-
-            "end_time": 7.0
-        }
-    ]
-)
-
-verify_fault(
-
-    report,
-
-    "SR1",
-
-    "COMMUNICATION FAILURE",
-
-    "COMMUNICATION",
-
-    recovery_expected=True
-)
-
-verify_expected_faults(
-
-    report,
-
-    {
-
-        ("SR1", "COMMUNICATION FAILURE")
-    }
 )
 
 check(
@@ -947,21 +674,7 @@ check(
     report["summary"]["visual_fault_events"] == 0
 )
 
-check(
-
-    "Exactly 10 daytime missed heartbeats",
-
-    report["summary"]["heartbeat_statistics"][
-        "total_missed"
-    ] == 10
-)
-
-check(
-
-    "Exactly two communication events",
-
-    len(report["events"]) == 2
-)
+check("No daytime fault events", not report["events"])
 
 check(
 

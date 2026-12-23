@@ -2,66 +2,16 @@
     "video": "input_videos\\Flickering.mp4",
     "fps": 24.0,
     "total_frames": 240,
-    "communication_source": "SIMULATED IOT HEARTBEAT",
-    "heartbeat_statistics": {
-        "sent_heartbeats": {
-            "SL1": 20,
-            "SL2": 14,
-            "SL3": 20,
-            "SR1": 12,
-            "SR2": 20,
-            "SR3": 20
-        },
-        "missed_heartbeats": {
-            "SL1": 0,
-            "SL2": 6,
-            "SL3": 0,
-            "SR1": 8,
-            "SR2": 0,
-            "SR3": 0
-        },
-        "total_sent": 106,
-        "total_missed": 14
-    },
-    "max_active_faults": 3,
-    "max_faulty_lights": 2,
-    "dual_fault_frames": 47,
+    "max_active_faults": 1,
+    "max_faulty_lights": 1,
     "unexpected_fault_frames": 0,
     "expected_events": [
-        [
-            "SL2",
-            "COMMUNICATION",
-            "FAULT",
-            "COMMUNICATION FAILURE",
-            72
-        ],
         [
             "SL2",
             "VISUAL",
             "FAULT",
             "FLICKERING",
             85
-        ],
-        [
-            "SR1",
-            "COMMUNICATION",
-            "FAULT",
-            "COMMUNICATION FAILURE",
-            96
-        ],
-        [
-            "SL2",
-            "COMMUNICATION",
-            "RECOVERY",
-            "CONNECTED",
-            132
-        ],
-        [
-            "SR1",
-            "COMMUNICATION",
-            "RECOVERY",
-            "CONNECTED",
-            180
         ],
         [
             "SL2",
@@ -74,38 +24,10 @@
     "actual_events": [
         [
             "SL2",
-            "COMMUNICATION",
-            "FAULT",
-            "COMMUNICATION FAILURE",
-            72
-        ],
-        [
-            "SL2",
             "VISUAL",
             "FAULT",
             "FLICKERING",
             85
-        ],
-        [
-            "SR1",
-            "COMMUNICATION",
-            "FAULT",
-            "COMMUNICATION FAILURE",
-            96
-        ],
-        [
-            "SL2",
-            "COMMUNICATION",
-            "RECOVERY",
-            "CONNECTED",
-            132
-        ],
-        [
-            "SR1",
-            "COMMUNICATION",
-            "RECOVERY",
-            "CONNECTED",
-            180
         ],
         [
             "SL2",
@@ -116,23 +38,6 @@
         ]
     ],
     "unified_events": [
-        {
-            "event_id": 1,
-            "scene_id": 1,
-            "light_id": "SL2",
-            "category": "COMMUNICATION",
-            "event_type": "FAULT",
-            "status": "COMMUNICATION FAILURE",
-            "previous_status": "CONNECTED",
-            "frame_number": 72,
-            "time_seconds": 3.0,
-            "source": "SIMULATED IOT HEARTBEAT",
-            "details": {
-                "last_heartbeat_frame": 36,
-                "seconds_since_heartbeat": 1.5,
-                "received_heartbeats": 4
-            }
-        },
         {
             "event_id": 2,
             "scene_id": 1,
@@ -149,57 +54,6 @@
                 "baseline_brightness": 53.07,
                 "brightness_reduction": 4.47,
                 "flickering_frequency_hz": 2.0
-            }
-        },
-        {
-            "event_id": 3,
-            "scene_id": 1,
-            "light_id": "SR1",
-            "category": "COMMUNICATION",
-            "event_type": "FAULT",
-            "status": "COMMUNICATION FAILURE",
-            "previous_status": "CONNECTED",
-            "frame_number": 96,
-            "time_seconds": 4.0,
-            "source": "SIMULATED IOT HEARTBEAT",
-            "details": {
-                "last_heartbeat_frame": 60,
-                "seconds_since_heartbeat": 1.5,
-                "received_heartbeats": 6
-            }
-        },
-        {
-            "event_id": 4,
-            "scene_id": 1,
-            "light_id": "SL2",
-            "category": "COMMUNICATION",
-            "event_type": "RECOVERY",
-            "status": "CONNECTED",
-            "previous_status": "COMMUNICATION FAILURE",
-            "frame_number": 132,
-            "time_seconds": 5.5,
-            "source": "SIMULATED IOT HEARTBEAT",
-            "details": {
-                "last_heartbeat_frame": 132,
-                "seconds_since_heartbeat": 0.0,
-                "received_heartbeats": 6
-            }
-        },
-        {
-            "event_id": 5,
-            "scene_id": 1,
-            "light_id": "SR1",
-            "category": "COMMUNICATION",
-            "event_type": "RECOVERY",
-            "status": "CONNECTED",
-            "previous_status": "COMMUNICATION FAILURE",
-            "frame_number": 180,
-            "time_seconds": 7.5,
-            "source": "SIMULATED IOT HEARTBEAT",
-            "details": {
-                "last_heartbeat_frame": 180,
-                "seconds_since_heartbeat": 0.0,
-                "received_heartbeats": 8
             }
         },
         {
@@ -248,215 +102,7 @@
             "frequency_hz": 2.0
         }
     ],
-    "communication_events": [
-        {
-            "light_id": "SL2",
-            "event_type": "FAULT",
-            "status": "COMMUNICATION FAILURE",
-            "start_frame": 48,
-            "confirmed_frame": 72,
-            "time_seconds": 3.0,
-            "source": "SIMULATED IOT HEARTBEAT"
-        },
-        {
-            "light_id": "SR1",
-            "event_type": "FAULT",
-            "status": "COMMUNICATION FAILURE",
-            "start_frame": 72,
-            "confirmed_frame": 96,
-            "time_seconds": 4.0,
-            "source": "SIMULATED IOT HEARTBEAT"
-        },
-        {
-            "light_id": "SL2",
-            "event_type": "RECOVERY",
-            "status": "CONNECTED",
-            "start_frame": 120,
-            "confirmed_frame": 132,
-            "time_seconds": 5.5,
-            "source": "SIMULATED IOT HEARTBEAT"
-        },
-        {
-            "light_id": "SR1",
-            "event_type": "RECOVERY",
-            "status": "CONNECTED",
-            "start_frame": 168,
-            "confirmed_frame": 180,
-            "time_seconds": 7.5,
-            "source": "SIMULATED IOT HEARTBEAT"
-        }
-    ],
     "snapshots": {
-        "1": {
-            "event": {
-                "event_id": 1,
-                "scene_id": 1,
-                "light_id": "SL2",
-                "category": "COMMUNICATION",
-                "event_type": "FAULT",
-                "status": "COMMUNICATION FAILURE",
-                "previous_status": "CONNECTED",
-                "frame_number": 72,
-                "time_seconds": 3.0,
-                "source": "SIMULATED IOT HEARTBEAT",
-                "details": {
-                    "last_heartbeat_frame": 36,
-                    "seconds_since_heartbeat": 1.5,
-                    "received_heartbeats": 4
-                }
-            },
-            "summary": {
-                "total_streetlights": 6,
-                "healthy_count": 5,
-                "faulty_count": 1,
-                "monitoring_count": 0,
-                "critical_count": 1,
-                "warning_count": 0,
-                "total_active_faults": 1,
-                "fault_counts": {
-                    "COMPLETE LIGHT FAILURE": 0,
-                    "INSUFFICIENT BRIGHTNESS": 0,
-                    "FLICKERING": 0,
-                    "COMMUNICATION FAILURE": 1
-                }
-            },
-            "streetlights": {
-                "SL1": {
-                    "light_id": "SL1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 161.4,
-                        "baseline_brightness": 166.03,
-                        "brightness_reduction": 2.79,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 72,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 7
-                    }
-                },
-                "SL2": {
-                    "light_id": "SL2",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "COMMUNICATION FAILURE",
-                    "communication_display_status": "COMMUNICATION FAILURE",
-                    "severity": "CRITICAL",
-                    "active_faults": [
-                        "COMMUNICATION FAILURE"
-                    ],
-                    "fault_count": 1,
-                    "has_fault": true,
-                    "visual_details": {
-                        "measured_brightness": 50.4,
-                        "baseline_brightness": 53.07,
-                        "brightness_reduction": 5.03,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 36,
-                        "seconds_since_heartbeat": 1.5,
-                        "received_heartbeats": 4
-                    }
-                },
-                "SL3": {
-                    "light_id": "SL3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 58.59,
-                        "baseline_brightness": 61.59,
-                        "brightness_reduction": 4.87,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 72,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 7
-                    }
-                },
-                "SR1": {
-                    "light_id": "SR1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 156.63,
-                        "baseline_brightness": 160.51,
-                        "brightness_reduction": 2.42,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 60,
-                        "seconds_since_heartbeat": 0.5,
-                        "received_heartbeats": 6
-                    }
-                },
-                "SR2": {
-                    "light_id": "SR2",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 52.53,
-                        "baseline_brightness": 55.65,
-                        "brightness_reduction": 5.61,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 72,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 7
-                    }
-                },
-                "SR3": {
-                    "light_id": "SR3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 27.15,
-                        "baseline_brightness": 29.23,
-                        "brightness_reduction": 7.12,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 72,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 7
-                    }
-                }
-            }
-        },
         "2": {
             "event": {
                 "event_id": 2,
@@ -481,14 +127,13 @@
                 "healthy_count": 5,
                 "faulty_count": 1,
                 "monitoring_count": 0,
-                "critical_count": 1,
-                "warning_count": 0,
-                "total_active_faults": 2,
+                "critical_count": 0,
+                "warning_count": 1,
+                "total_active_faults": 1,
                 "fault_counts": {
                     "COMPLETE LIGHT FAILURE": 0,
                     "INSUFFICIENT BRIGHTNESS": 0,
-                    "FLICKERING": 1,
-                    "COMMUNICATION FAILURE": 1
+                    "FLICKERING": 1
                 }
             },
             "streetlights": {
@@ -496,8 +141,6 @@
                     "light_id": "SL1",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -507,44 +150,29 @@
                         "baseline_brightness": 166.03,
                         "brightness_reduction": 2.14,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 84,
-                        "seconds_since_heartbeat": 0.042,
-                        "received_heartbeats": 8
                     }
                 },
                 "SL2": {
                     "light_id": "SL2",
                     "scene_id": 1,
                     "visual_status": "FLICKERING",
-                    "communication_status": "COMMUNICATION FAILURE",
-                    "communication_display_status": "COMMUNICATION FAILURE",
-                    "severity": "CRITICAL",
+                    "severity": "WARNING",
                     "active_faults": [
-                        "FLICKERING",
-                        "COMMUNICATION FAILURE"
+                        "FLICKERING"
                     ],
-                    "fault_count": 2,
+                    "fault_count": 1,
                     "has_fault": true,
                     "visual_details": {
                         "measured_brightness": 50.7,
                         "baseline_brightness": 53.07,
                         "brightness_reduction": 4.47,
                         "flickering_frequency_hz": 2.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 36,
-                        "seconds_since_heartbeat": 2.042,
-                        "received_heartbeats": 4
                     }
                 },
                 "SL3": {
                     "light_id": "SL3",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -554,19 +182,12 @@
                         "baseline_brightness": 61.59,
                         "brightness_reduction": 4.94,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 84,
-                        "seconds_since_heartbeat": 0.042,
-                        "received_heartbeats": 8
                     }
                 },
                 "SR1": {
                     "light_id": "SR1",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -576,19 +197,12 @@
                         "baseline_brightness": 160.51,
                         "brightness_reduction": 2.18,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 60,
-                        "seconds_since_heartbeat": 1.042,
-                        "received_heartbeats": 6
                     }
                 },
                 "SR2": {
                     "light_id": "SR2",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -598,19 +212,12 @@
                         "baseline_brightness": 55.65,
                         "brightness_reduction": 5.21,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 84,
-                        "seconds_since_heartbeat": 0.042,
-                        "received_heartbeats": 8
                     }
                 },
                 "SR3": {
                     "light_id": "SR3",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -620,526 +227,6 @@
                         "baseline_brightness": 29.23,
                         "brightness_reduction": 7.46,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 84,
-                        "seconds_since_heartbeat": 0.042,
-                        "received_heartbeats": 8
-                    }
-                }
-            }
-        },
-        "3": {
-            "event": {
-                "event_id": 3,
-                "scene_id": 1,
-                "light_id": "SR1",
-                "category": "COMMUNICATION",
-                "event_type": "FAULT",
-                "status": "COMMUNICATION FAILURE",
-                "previous_status": "CONNECTED",
-                "frame_number": 96,
-                "time_seconds": 4.0,
-                "source": "SIMULATED IOT HEARTBEAT",
-                "details": {
-                    "last_heartbeat_frame": 60,
-                    "seconds_since_heartbeat": 1.5,
-                    "received_heartbeats": 6
-                }
-            },
-            "summary": {
-                "total_streetlights": 6,
-                "healthy_count": 4,
-                "faulty_count": 2,
-                "monitoring_count": 0,
-                "critical_count": 2,
-                "warning_count": 0,
-                "total_active_faults": 3,
-                "fault_counts": {
-                    "COMPLETE LIGHT FAILURE": 0,
-                    "INSUFFICIENT BRIGHTNESS": 0,
-                    "FLICKERING": 1,
-                    "COMMUNICATION FAILURE": 2
-                }
-            },
-            "streetlights": {
-                "SL1": {
-                    "light_id": "SL1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 165.04,
-                        "baseline_brightness": 166.03,
-                        "brightness_reduction": 0.6,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 96,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 9
-                    }
-                },
-                "SL2": {
-                    "light_id": "SL2",
-                    "scene_id": 1,
-                    "visual_status": "FLICKERING",
-                    "communication_status": "COMMUNICATION FAILURE",
-                    "communication_display_status": "COMMUNICATION FAILURE",
-                    "severity": "CRITICAL",
-                    "active_faults": [
-                        "FLICKERING",
-                        "COMMUNICATION FAILURE"
-                    ],
-                    "fault_count": 2,
-                    "has_fault": true,
-                    "visual_details": {
-                        "measured_brightness": 51.28,
-                        "baseline_brightness": 53.07,
-                        "brightness_reduction": 3.37,
-                        "flickering_frequency_hz": 2.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 36,
-                        "seconds_since_heartbeat": 2.5,
-                        "received_heartbeats": 4
-                    }
-                },
-                "SL3": {
-                    "light_id": "SL3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 58.96,
-                        "baseline_brightness": 61.59,
-                        "brightness_reduction": 4.27,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 96,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 9
-                    }
-                },
-                "SR1": {
-                    "light_id": "SR1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "COMMUNICATION FAILURE",
-                    "communication_display_status": "COMMUNICATION FAILURE",
-                    "severity": "CRITICAL",
-                    "active_faults": [
-                        "COMMUNICATION FAILURE"
-                    ],
-                    "fault_count": 1,
-                    "has_fault": true,
-                    "visual_details": {
-                        "measured_brightness": 158.86,
-                        "baseline_brightness": 160.51,
-                        "brightness_reduction": 1.03,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 60,
-                        "seconds_since_heartbeat": 1.5,
-                        "received_heartbeats": 6
-                    }
-                },
-                "SR2": {
-                    "light_id": "SR2",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 53.16,
-                        "baseline_brightness": 55.65,
-                        "brightness_reduction": 4.47,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 96,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 9
-                    }
-                },
-                "SR3": {
-                    "light_id": "SR3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 27.52,
-                        "baseline_brightness": 29.23,
-                        "brightness_reduction": 5.85,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 96,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 9
-                    }
-                }
-            }
-        },
-        "4": {
-            "event": {
-                "event_id": 4,
-                "scene_id": 1,
-                "light_id": "SL2",
-                "category": "COMMUNICATION",
-                "event_type": "RECOVERY",
-                "status": "CONNECTED",
-                "previous_status": "COMMUNICATION FAILURE",
-                "frame_number": 132,
-                "time_seconds": 5.5,
-                "source": "SIMULATED IOT HEARTBEAT",
-                "details": {
-                    "last_heartbeat_frame": 132,
-                    "seconds_since_heartbeat": 0.0,
-                    "received_heartbeats": 6
-                }
-            },
-            "summary": {
-                "total_streetlights": 6,
-                "healthy_count": 4,
-                "faulty_count": 2,
-                "monitoring_count": 0,
-                "critical_count": 1,
-                "warning_count": 1,
-                "total_active_faults": 2,
-                "fault_counts": {
-                    "COMPLETE LIGHT FAILURE": 0,
-                    "INSUFFICIENT BRIGHTNESS": 0,
-                    "FLICKERING": 1,
-                    "COMMUNICATION FAILURE": 1
-                }
-            },
-            "streetlights": {
-                "SL1": {
-                    "light_id": "SL1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 168.45,
-                        "baseline_brightness": 166.03,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 132,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 12
-                    }
-                },
-                "SL2": {
-                    "light_id": "SL2",
-                    "scene_id": 1,
-                    "visual_status": "FLICKERING",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "WARNING",
-                    "active_faults": [
-                        "FLICKERING"
-                    ],
-                    "fault_count": 1,
-                    "has_fault": true,
-                    "visual_details": {
-                        "measured_brightness": 54.1,
-                        "baseline_brightness": 53.07,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 2.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 132,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 6
-                    }
-                },
-                "SL3": {
-                    "light_id": "SL3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 61.98,
-                        "baseline_brightness": 61.59,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 132,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 12
-                    }
-                },
-                "SR1": {
-                    "light_id": "SR1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "COMMUNICATION FAILURE",
-                    "communication_display_status": "COMMUNICATION FAILURE",
-                    "severity": "CRITICAL",
-                    "active_faults": [
-                        "COMMUNICATION FAILURE"
-                    ],
-                    "fault_count": 1,
-                    "has_fault": true,
-                    "visual_details": {
-                        "measured_brightness": 163.23,
-                        "baseline_brightness": 160.51,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 60,
-                        "seconds_since_heartbeat": 3.0,
-                        "received_heartbeats": 6
-                    }
-                },
-                "SR2": {
-                    "light_id": "SR2",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 56.33,
-                        "baseline_brightness": 55.65,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 132,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 12
-                    }
-                },
-                "SR3": {
-                    "light_id": "SR3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 29.81,
-                        "baseline_brightness": 29.23,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 132,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 12
-                    }
-                }
-            }
-        },
-        "5": {
-            "event": {
-                "event_id": 5,
-                "scene_id": 1,
-                "light_id": "SR1",
-                "category": "COMMUNICATION",
-                "event_type": "RECOVERY",
-                "status": "CONNECTED",
-                "previous_status": "COMMUNICATION FAILURE",
-                "frame_number": 180,
-                "time_seconds": 7.5,
-                "source": "SIMULATED IOT HEARTBEAT",
-                "details": {
-                    "last_heartbeat_frame": 180,
-                    "seconds_since_heartbeat": 0.0,
-                    "received_heartbeats": 8
-                }
-            },
-            "summary": {
-                "total_streetlights": 6,
-                "healthy_count": 5,
-                "faulty_count": 1,
-                "monitoring_count": 0,
-                "critical_count": 0,
-                "warning_count": 1,
-                "total_active_faults": 1,
-                "fault_counts": {
-                    "COMPLETE LIGHT FAILURE": 0,
-                    "INSUFFICIENT BRIGHTNESS": 0,
-                    "FLICKERING": 1,
-                    "COMMUNICATION FAILURE": 0
-                }
-            },
-            "streetlights": {
-                "SL1": {
-                    "light_id": "SL1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 168.7,
-                        "baseline_brightness": 166.03,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 16
-                    }
-                },
-                "SL2": {
-                    "light_id": "SL2",
-                    "scene_id": 1,
-                    "visual_status": "FLICKERING",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "WARNING",
-                    "active_faults": [
-                        "FLICKERING"
-                    ],
-                    "fault_count": 1,
-                    "has_fault": true,
-                    "visual_details": {
-                        "measured_brightness": 53.83,
-                        "baseline_brightness": 53.07,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 2.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 10
-                    }
-                },
-                "SL3": {
-                    "light_id": "SL3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 62.54,
-                        "baseline_brightness": 61.59,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 16
-                    }
-                },
-                "SR1": {
-                    "light_id": "SR1",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 163.88,
-                        "baseline_brightness": 160.51,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 8
-                    }
-                },
-                "SR2": {
-                    "light_id": "SR2",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 56.49,
-                        "baseline_brightness": 55.65,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 16
-                    }
-                },
-                "SR3": {
-                    "light_id": "SR3",
-                    "scene_id": 1,
-                    "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
-                    "severity": "HEALTHY",
-                    "active_faults": [],
-                    "fault_count": 0,
-                    "has_fault": false,
-                    "visual_details": {
-                        "measured_brightness": 29.46,
-                        "baseline_brightness": 29.23,
-                        "brightness_reduction": 0.0,
-                        "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.0,
-                        "received_heartbeats": 16
                     }
                 }
             }
@@ -1174,8 +261,7 @@
                 "fault_counts": {
                     "COMPLETE LIGHT FAILURE": 0,
                     "INSUFFICIENT BRIGHTNESS": 0,
-                    "FLICKERING": 0,
-                    "COMMUNICATION FAILURE": 0
+                    "FLICKERING": 0
                 }
             },
             "streetlights": {
@@ -1183,8 +269,6 @@
                     "light_id": "SL1",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -1194,19 +278,12 @@
                         "baseline_brightness": 166.03,
                         "brightness_reduction": 0.0,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.458,
-                        "received_heartbeats": 16
                     }
                 },
                 "SL2": {
                     "light_id": "SL2",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -1216,19 +293,12 @@
                         "baseline_brightness": 53.07,
                         "brightness_reduction": 0.0,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.458,
-                        "received_heartbeats": 10
                     }
                 },
                 "SL3": {
                     "light_id": "SL3",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -1238,19 +308,12 @@
                         "baseline_brightness": 61.59,
                         "brightness_reduction": 0.0,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.458,
-                        "received_heartbeats": 16
                     }
                 },
                 "SR1": {
                     "light_id": "SR1",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -1260,19 +323,12 @@
                         "baseline_brightness": 160.51,
                         "brightness_reduction": 0.0,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.458,
-                        "received_heartbeats": 8
                     }
                 },
                 "SR2": {
                     "light_id": "SR2",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -1282,19 +338,12 @@
                         "baseline_brightness": 55.65,
                         "brightness_reduction": 0.0,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.458,
-                        "received_heartbeats": 16
                     }
                 },
                 "SR3": {
                     "light_id": "SR3",
                     "scene_id": 1,
                     "visual_status": "NORMAL",
-                    "communication_status": "CONNECTED",
-                    "communication_display_status": "CONNECTED",
                     "severity": "HEALTHY",
                     "active_faults": [],
                     "fault_count": 0,
@@ -1304,11 +353,6 @@
                         "baseline_brightness": 29.23,
                         "brightness_reduction": 0.0,
                         "flickering_frequency_hz": 0.0
-                    },
-                    "communication_details": {
-                        "last_heartbeat_frame": 180,
-                        "seconds_since_heartbeat": 0.458,
-                        "received_heartbeats": 16
                     }
                 }
             }
@@ -1319,8 +363,6 @@
             "light_id": "SL1",
             "scene_id": 1,
             "visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
-            "communication_display_status": "CONNECTED",
             "severity": "HEALTHY",
             "active_faults": [],
             "fault_count": 0,
@@ -1330,19 +372,12 @@
                 "baseline_brightness": 166.03,
                 "brightness_reduction": 0.0,
                 "flickering_frequency_hz": 0.0
-            },
-            "communication_details": {
-                "last_heartbeat_frame": 228,
-                "seconds_since_heartbeat": 0.458,
-                "received_heartbeats": 20
             }
         },
         "SL2": {
             "light_id": "SL2",
             "scene_id": 1,
             "visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
-            "communication_display_status": "CONNECTED",
             "severity": "HEALTHY",
             "active_faults": [],
             "fault_count": 0,
@@ -1352,19 +387,12 @@
                 "baseline_brightness": 53.07,
                 "brightness_reduction": 0.0,
                 "flickering_frequency_hz": 0.0
-            },
-            "communication_details": {
-                "last_heartbeat_frame": 228,
-                "seconds_since_heartbeat": 0.458,
-                "received_heartbeats": 14
             }
         },
         "SL3": {
             "light_id": "SL3",
             "scene_id": 1,
             "visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
-            "communication_display_status": "CONNECTED",
             "severity": "HEALTHY",
             "active_faults": [],
             "fault_count": 0,
@@ -1374,19 +402,12 @@
                 "baseline_brightness": 61.59,
                 "brightness_reduction": 0.0,
                 "flickering_frequency_hz": 0.0
-            },
-            "communication_details": {
-                "last_heartbeat_frame": 228,
-                "seconds_since_heartbeat": 0.458,
-                "received_heartbeats": 20
             }
         },
         "SR1": {
             "light_id": "SR1",
             "scene_id": 1,
             "visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
-            "communication_display_status": "CONNECTED",
             "severity": "HEALTHY",
             "active_faults": [],
             "fault_count": 0,
@@ -1396,19 +417,12 @@
                 "baseline_brightness": 160.51,
                 "brightness_reduction": 0.0,
                 "flickering_frequency_hz": 0.0
-            },
-            "communication_details": {
-                "last_heartbeat_frame": 228,
-                "seconds_since_heartbeat": 0.458,
-                "received_heartbeats": 12
             }
         },
         "SR2": {
             "light_id": "SR2",
             "scene_id": 1,
             "visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
-            "communication_display_status": "CONNECTED",
             "severity": "HEALTHY",
             "active_faults": [],
             "fault_count": 0,
@@ -1418,19 +432,12 @@
                 "baseline_brightness": 55.65,
                 "brightness_reduction": 0.0,
                 "flickering_frequency_hz": 0.0
-            },
-            "communication_details": {
-                "last_heartbeat_frame": 228,
-                "seconds_since_heartbeat": 0.458,
-                "received_heartbeats": 20
             }
         },
         "SR3": {
             "light_id": "SR3",
             "scene_id": 1,
             "visual_status": "NORMAL",
-            "communication_status": "CONNECTED",
-            "communication_display_status": "CONNECTED",
             "severity": "HEALTHY",
             "active_faults": [],
             "fault_count": 0,
@@ -1440,11 +447,6 @@
                 "baseline_brightness": 29.23,
                 "brightness_reduction": 0.0,
                 "flickering_frequency_hz": 0.0
-            },
-            "communication_details": {
-                "last_heartbeat_frame": 228,
-                "seconds_since_heartbeat": 0.458,
-                "received_heartbeats": 20
             }
         }
     },
@@ -1454,25 +456,15 @@
         "Expected unified event sequence": true,
         "Exactly three fault events": true,
         "Exactly three recovery events": true,
-        "SL2 simultaneous faults preserved": true,
-        "Maximum three active faults": true,
-        "Maximum two faulty streetlights": true,
-        "Independent communication recovery": true,
         "No unexpected streetlight faults": true,
         "No incorrect sustained brightness events": true,
         "Correct flickering event count": true,
-        "Correct communication event count": true,
-        "Correct received heartbeat count": true,
-        "Correct missing heartbeat count": true,
-        "Correct SL2 missing heartbeat count": true,
-        "Correct SR1 missing heartbeat count": true,
         "All six streetlights healthy at end": true,
         "No active faults at end": true,
         "All active event records cleared": true,
-        "All six event previews saved": true,
         "Unique sequential event IDs": true
     },
-    "total_checks": 22,
-    "passed_checks": 22,
+    "total_checks": 12,
+    "passed_checks": 12,
     "final_result": "PASS"
 }

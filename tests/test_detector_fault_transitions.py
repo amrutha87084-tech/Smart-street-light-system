@@ -4,10 +4,7 @@ from pathlib import Path
 
 from detection.fault_confirmation import FaultConfirmation
 from detection.flickering_detection import FlickeringDetector
-from detection.communication_monitor import CommunicationMonitor
 from detection.combined_fault_manager import CombinedFaultManager
-from automation.heartbeat_simulation import HeartbeatSimulator
-
 
 FPS = 24
 DURATION = 14
@@ -29,10 +26,6 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 brightness_detector = FaultConfirmation(fps=FPS)
 
 flickering_detector = FlickeringDetector(fps=FPS)
-
-communication_monitor = CommunicationMonitor(fps=FPS)
-
-heartbeat_simulator = HeartbeatSimulator(fps=FPS)
 
 manager = CombinedFaultManager(fps=FPS)
 
@@ -191,19 +184,6 @@ for frame_number in range(FPS * DURATION):
         frame_number
     )
 
-    heartbeat_result = heartbeat_simulator.generate(
-        frame_number
-    )
-
-    communication_result = communication_monitor.update(
-
-        frame_number=frame_number,
-
-        received_heartbeats=heartbeat_result[
-            "received_heartbeats"
-        ]
-    )
-
     combined_result = manager.update(
 
         monitoring_result=monitoring_result,
@@ -211,8 +191,6 @@ for frame_number in range(FPS * DURATION):
         brightness_result=brightness_result,
 
         flickering_result=flickering_result,
-
-        communication_result=communication_result,
 
         frame_number=frame_number
     )
@@ -251,11 +229,6 @@ for frame_number in range(FPS * DURATION):
             "visual_status"
         ],
 
-        "communication_status": light[
-            "communication_status"
-        ],
-
-        "severity": light["severity"],
 
         "unexpected_faults": [
 
@@ -398,16 +371,6 @@ checks["No faults on other five streetlights"] = (
     )
 )
 
-checks["No communication failures"] = (
-
-    all(
-
-        record["communication_status"]
-        == "CONNECTED"
-
-        for record in frame_records
-    )
-)
 
 checks["All six lights healthy at end"] = (
 

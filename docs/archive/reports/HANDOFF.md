@@ -17,7 +17,7 @@ If the local server is already running, open or refresh its existing URL.
 ## How the dashboard works
 
 - **Monitor** contains the Day/Night cards, the source and demonstration dropdowns, calibration, and **Start analysis**. Night uses automatic scene calibration. Day supports a saved profile, JSON upload with camera-view confirmation, and an option to run without visual monitoring. The synthetic Day lights-ON toggle selects its matching demo. The player preserves the entire source frame, and selecting a streetlight opens its detail card below the road.
-- **Analytics** shows brightness, traffic, and simulated energy, with clickable event markers. **Reports** shows fault and recovery history, heartbeat counts, final lamp readings, and MP4 and CSV downloads. **Watch fault** and **Watch recovery** open the processed clip at the recorded event.
+- **Analytics** shows brightness, traffic, and simulated energy, with clickable event markers. **Reports** shows fault and recovery history, final lamp readings, and MP4 and CSV downloads. **Watch fault** and **Watch recovery** open the processed clip at the recorded event.
 - The appearance toggle is independent of Day/Night operation. The header lamp glows in dark appearance. The dashboard uses a shared font stack and reference-style tabs with bold white text on the selected blue tab. The expandable raw trend grid uses Streamlit's configured theme.
 - On a full load or refresh, three startup lamps light over two seconds, hold for two more seconds, then fade into the dashboard. Reduced-motion mode displays the three lit lamps for two seconds.
 

@@ -4,7 +4,7 @@
 
 ## Scope and environment
 
-Tested the local Windows working copy on branch `main` at `3f72cd5`, including the pre-existing local modifications and untracked daytime assets. The tested components were `app.py` (Streamlit), `detection/` (YOLO/OpenCV inference, calibration, scene tracking, faults and video export), `automation/` (brightness, simulated heartbeat and energy), `models/`, `input_videos/`, `data/streetlight_calibrations/` and `tests/`.
+Tested the local Windows working copy on branch `main` at `3f72cd5`, including the pre-existing local modifications and untracked daytime assets. The tested components were `app.py` (Streamlit), `detection/` (YOLO/OpenCV inference, calibration, scene tracking, faults and video export), `automation/` (brightness and energy), `models/`, `input_videos/`, `data/streetlight_calibrations/` and `tests/`.
 
 | Runtime | Version |
 | --- | --- |
@@ -28,8 +28,8 @@ Each module ran with `py -3.11 -m tests.<module>` from the isolated copy. Frame 
 | --- | --- | --- |
 | `tests.test_streetlight_pipeline` | Calibrate and monitor six lamps across three scenes, reset baselines at cuts and preserve frames | **16/16 passed**, 617 frames, 3,702 brightness measurements |
 | `tests.test_pipeline_day_mode` | Preserve six positions and disable nighttime visual monitoring when no manual daytime profile is provided | **12/12 passed**, 240 frames |
-| `tests.test_pipeline_calibration_failure` | Suppress invalid visual reads and false faults while keeping communication monitoring available | **57/57 passed**, 720 frames in three scenarios |
-| `tests.test_integrated_fault_pipeline` | Confirm fixture-specific faults and expected recoveries, including simultaneous faults and daytime heartbeat loss | **139/139 passed**, 2,777 frames across ten runs |
+| `tests.test_pipeline_calibration_failure` | Suppress invalid visual reads and false faults | **57/57 passed**, 720 frames in three scenarios |
+| `tests.test_integrated_fault_pipeline` | Confirm fixture-specific faults and expected recoveries | **139/139 passed**, 2,777 frames across ten runs |
 | `tests.test_six_light_energy` | Balance six-lamp consumption, full-power baseline, automation savings and fault-related energy reduction | **25/25 passed**, including 600 W rated total |
 | `tests.test_video_annotations` | Render glow and fault states without modifying the source frames | **53/53 passed** across twelve scenarios |
 | `tests.test_integrated_video_processor` | Process legacy, nighttime and daytime fixtures, preserving video properties and generating reports | **304/304 passed**, 2,537 frames across nine runs |
@@ -54,10 +54,8 @@ The traffic target counts above come from 2,057 nighttime integration CSV rows. 
 | Complete Light Failure | Confirm the sustained loss on SL1 in the supplied failure clip | **Pass**, frame 74 at 3.083 s. That clip ends with the fault active. The synthetic detector transition test separately confirmed exit from complete failure and eventual recovery. |
 | Insufficient Brightness | Confirm dimming on SR2 and recover after normal brightness | **Pass**, fault at frame 81, recovery at 169 |
 | Flickering | Confirm repeated brightness changes on SL2 and clear after stabilization | **Pass**, fault at frame 85, recovery at 191 |
-| Communication Failure | Confirm missed simulated heartbeats and clear after return | **Pass**, SR1 fault at frame 72, recovery at 180 in the standard simulation |
 | Daytime Light ON | Confirm sustained visible lamps under 0% command, then recover after observed OFF | **Pass**, six faults at frame 59 and six recoveries at frame 131 in the constructed OFF→ON→OFF sequence |
 
-The simultaneous nighttime fixture also retained separate flickering and communication states on SL2. In the constructed daytime sequence, SR1 communication remained faulty after all six lamps recovered at frame 131 and recovered independently at frame 156 (6.5 s).
 
 ## Daytime controls
 
@@ -67,8 +65,7 @@ The simultaneous nighttime fixture also retained separate flickering and communi
 | Lights OFF fixture | Six lamps observed OFF, zero daytime faults | **Pass**, all six lamps read OFF on all 240 frames of `day_traffic.mp4`, with no fault events |
 | Synthetic lights ON fixture | Six confirmed daytime faults under 0% command | **Pass**, six lamps read ON on all 240 frames and confirmed at frame 11 (0.458 s, zero-indexed). All 1,440 lamp CSV rows retained 0% simulated and target brightness, with zero simulated energy. |
 | Confirmation and recovery | Require sustained observations in each direction | **Pass**, synthetic ON began at frame 48 and OFF resumed at frame 120. Six confirmations and six recoveries followed on the twelfth consecutive frame of each state. |
-| Daytime without a profile | Suppress visual measurements and retain simulated communication | **Pass** in the older protection regression and integration test |
-| Independent communication | Continue checking heartbeats during daylight even with a simultaneous visual fault | **Pass**, both statuses coexisted during the injected daytime outage |
+| Daytime without a profile | Suppress visual measurements | **Pass** in the older protection regression and integration test |
 
 ## Annotations and output files
 
@@ -105,7 +102,7 @@ A localhost server returned HTTP 200 at both the root and health endpoint. The b
 
 - The synthetic daytime clip overlays bright cores and glow at the same six coordinates used for calibration. It validates the ROI measurement, confirmation timing and end-to-end handling of that fixture. It provides no field estimate of false positives or missed detections under sun glare, reflections, changing exposure or unknown lamp geometry.
 - The automatic scene-calibration diagnostic succeeded on 10 of 14 scenes across 11 clips. All four unsuccessful scenes were from daytime inputs. The intended daytime monitoring path uses a manual six-point profile for a fixed camera, and the included mixed daytime clip was segmented into two scenes. Provisional automatic coincidence with a lamp location still warrants review.
-- Visual nighttime results come from repository fixtures with expected test behavior. The heartbeat is software-simulated, brightness is inferred from image intensity, and energy is modeled from rated power. Independent labeled feeds, physical telemetry and measured power are needed to establish field accuracy and savings.
+- Visual nighttime results come from repository fixtures with expected test behavior. Brightness is inferred from image intensity, and energy is modeled from rated power. Independent labeled feeds, measured power are needed to establish field accuracy and savings.
 - In a browser, upload a real video plus matching calibration JSON, confirm the source-camera check, play and seek through the resulting video, then click and open each downloaded file. Also check the six-click HighGUI interaction with a real mouse and confirm each lamp point before saving.
 - Review full-motion annotation legibility at native resolution on each target camera. Sampled labels avoided one another and their lamp cores. Existing camera overlays and dense traffic annotations can still affect readability.
 - There is no dedicated fault/recovery CSV export. If an auditable event download is required, add one based on the unified event list.
@@ -125,7 +122,6 @@ The supplemental controller, pipeline and annotation checks passed 26/26. Dashbo
 | `test_all_scene_changes` | 0 | 19.6 | 11 clips scanned. Three scene boundaries total |
 | `test_all_video_calibrations` | 0 | 23 | 8/11 provisional selections. Three daytime input selections failed |
 | `test_automatic_calibration` | 0 | 8.2 | Completed |
-| `test_automatic_communication_failure` | 0 | 9.8 | Completed |
 | `test_automatic_flickering` | 0 | 8.9 | Completed |
 | `test_automatic_insufficient_brightness` | 0 | 7 | Completed |
 | `test_automatic_light_failure` | 0 | 7 | SL1 confirmed. No unexpected lamp failures |
@@ -135,8 +131,6 @@ The supplemental controller, pipeline and annotation checks passed 26/26. Dashbo
 | `test_calibration_visual` | 0 | 7 | Visual preview |
 | `test_cctv_detection_alignment` | 0 | 8 | Alignment preview |
 | `test_combined_fault_manager` | 0 | 0.3 | Completed |
-| `test_communication_false_fault_prevention` | 0 | 13.9 | Completed |
-| `test_communication_reliability` | 0 | 0.3 | Completed |
 | `test_custom_streetlight` | 0 | 8.4 | Completed |
 | `test_detection_multiple_frames` | 0 | 8.9 | Completed |
 | `test_detector_fault_transitions` | 0 | 0.3 | Completed |

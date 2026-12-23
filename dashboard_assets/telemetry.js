@@ -14,10 +14,19 @@ const metricIcons = {
 const statusFields = [
   ["Observed lamp","observed"], ["Simulated status","simulated"],
   ["Brightness","brightness"], ["Target","target"], ["Visual status","visual"],
-  ["Communication","communication"], ["Severity","severity"], ["Active faults","fault"],
+  ["Severity","severity"], ["Active faults","fault"],
 ];
+const meterKeys = new Set(["target", "brightness", "energy"]);
 const states = new WeakMap();
-const fmt = (num, digits) => num.toLocaleString("en-US", {minimumFractionDigits:digits, maximumFractionDigits:digits});
+const formatters = new Map();
+function fmt(num, digits) {
+  if (!formatters.has(digits)) {
+    formatters.set(digits, new Intl.NumberFormat("en-US", {
+      minimumFractionDigits:digits, maximumFractionDigits:digits,
+    }));
+  }
+  return formatters.get(digits).format(num);
+}
 const show = (value) => value === null || value === undefined || value === "" ? "—" : String(value);
 const pretty = (value) => typeof value === "string" ? value.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : show(value);
 const percent = value => typeof value === "number" ? `${fmt(value, 1)}%` : "—";
@@ -31,6 +40,9 @@ function metric(key) {
     node.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"
       stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${metricIcons[key]}</svg>`);
   }
+  if (meterKeys.has(key)) {
+    node.insertAdjacentHTML("beforeend", '<span class="metric-meter" aria-hidden="true"></span>');
+  }
   return node;
 }
 
@@ -39,6 +51,13 @@ function updateMetric(tile, item, previous) {
   const [value, unit] = body.children;
   label.textContent = item.label;
   unit.textContent = item.value == null ? "" : item.unit || "";
+  const meter = tile.querySelector(".metric-meter");
+  if (meter && (item.level !== previous?.level || item.value !== previous?.value)) {
+    const level = item.key === "energy" ? item.level : item.value == null ? null : item.value / 100;
+    const known = Number.isFinite(level);
+    tile.toggleAttribute("data-meter-known", known);
+    meter.style.setProperty("--meter-level", known ? Math.max(0, Math.min(1, level)) : 0);
+  }
   if (previous?.value === item.value && previous?.digits === item.digits) return;
   const animation = states.get(value);
   if (animation?.frame) cancelAnimationFrame(animation.frame);
@@ -49,8 +68,8 @@ function updateMetric(tile, item, previous) {
   }
   const digits = item.digits ?? 0;
   const target = item.value;
-  const startValue = animation?.display;
-  if (motion.matches || startValue === undefined || startValue === target) {
+  const startValue = animation?.display ?? 0;
+  if (motion.matches || startValue === target) {
     value.textContent = fmt(target, digits);
     states.set(value, {display:target});
     return;
@@ -60,9 +79,10 @@ function updateMetric(tile, item, previous) {
   states.set(value, state);
   function tick(now) {
     if (!value.isConnected) return;
-    const t = Math.min(1, (now - startTime) / 220);
+    const t = motion.matches ? 1 : Math.min(1, (now - startTime) / 260);
     state.display = startValue + (target - startValue) * (1 - (1 - t)**3);
-    value.textContent = fmt(state.display, digits);
+    const formatted = fmt(state.display, digits);
+    if (value.textContent !== formatted) value.textContent = formatted;
     state.frame = t < 1 ? requestAnimationFrame(tick) : 0;
   }
   state.frame = requestAnimationFrame(tick);
@@ -83,10 +103,20 @@ function statusTable(root, items) {
   items.forEach((item, index) => {
     const row = body.rows[index] || body.insertRow();
     const values = [item.id, ...statusFields.map(([, field]) => fieldValue(item, field))];
-    values.forEach((value, cell) => {
-      (row.cells[cell] || row.insertCell()).textContent = value;
+    values.forEach((value, index) => {
+      const cell = row.cells[index] || row.insertCell();
+      if (statusFields[index - 1]?.[1] === "severity") {
+        if (!cell.firstChild) {
+          cell.insertAdjacentHTML("afterbegin", '<span class="severity-dot" aria-hidden="true"></span>');
+          cell.append(document.createTextNode(""));
+        }
+        if (cell.lastChild.data !== value) cell.lastChild.data = value;
+      } else if (cell.textContent !== value) {
+        cell.textContent = value;
+      }
     });
-    row.dataset.severity = item.severity?.toLowerCase() || "";
+    const severity = item.severity?.toLowerCase() || "";
+    if (row.dataset.severity !== severity) row.dataset.severity = severity;
   });
 }
 

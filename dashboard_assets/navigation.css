@@ -14,15 +14,19 @@
 [data-theme="dark"] .lip { fill:#defa85; filter:drop-shadow(0 0 2px #c5ef58a0); }
 [data-theme="dark"] .logo-beam { opacity:.29; }
 nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-left:1px solid var(--ss-border); padding-left:20px; position:relative; isolation:isolate; }
-nav::before { content:""; position:absolute; inset:0 auto 0 20px; width:calc((100% - 20px) / 3); border-radius:8px; z-index:-1; background:#3454e8; transform:translateX(calc(var(--nav-index,0) * 100%)); transition:transform .25s ease; }
+nav::before { content:""; position:absolute; inset:0 auto 0 20px; width:calc((100% - 20px) / 3); border-radius:8px; z-index:-1; background:var(--ss-action); transform:translateX(calc(var(--nav-index,0) * 100%)); transition:transform 300ms var(--ss-motion-ease); }
 button { color:inherit; font:inherit; cursor:pointer; }
 nav button { min-height:36px; padding:0 13px; background:transparent; border:0; border-radius:8px; font-size:14px; font-weight:700; }
 nav button[aria-current] { color:white; }
 nav button:hover:not([aria-current]) { background:var(--ss-panel); }
 button:focus-visible { outline:2px solid var(--ss-blue); outline-offset:2px; }
 .theme { position:relative; margin-left:auto; width:41px; height:36px; display:grid; place-items:center; flex:none; border:1px solid var(--ss-border); border-radius:7px; background:var(--ss-raised); }
-.theme svg { position:absolute; width:21px; height:21px; transition:transform .32s,opacity .23s; }
-[data-theme="light"] .theme .moon,[data-theme="dark"] .theme .sun { opacity:0; transform:translateY(14px) rotate(35deg) scale(.7); }
+.theme-icons { position:relative; display:block; width:21px; height:21px; }
+.theme svg { position:absolute; inset:0; width:100%; height:100%; transition:transform 380ms var(--ss-motion-ease),opacity 280ms ease-in-out; }
+[data-theme="light"] .theme .moon { opacity:0; transform:rotate(52deg) scale(.72); }
+[data-theme="dark"] .theme .sun { opacity:0; transform:rotate(-52deg) scale(.72); }
+[data-revealing] .theme-icons { view-transition-name:streetlight-theme-icon; }
+[data-revealing] :is(.theme svg,.lip,.logo-beam) { transition:none; }
 @media (max-width:660px) {
   .topbar { flex-wrap:wrap; gap:8px; padding:9px 12px; }
   nav { order:3; width:100%; border:0; padding:0; }

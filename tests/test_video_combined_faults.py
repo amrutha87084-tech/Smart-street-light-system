@@ -4,8 +4,6 @@ import csv
 
 from pathlib import Path
 
-from automation.heartbeat_simulation import HeartbeatSimulator
-from detection.communication_monitor import CommunicationMonitor
 from detection.streetlight_monitor import StreetlightMonitor
 from detection.fault_confirmation import FaultConfirmation
 from detection.flickering_detection import FlickeringDetector
@@ -78,41 +76,6 @@ flickering_detector = FlickeringDetector(
 )
 
 
-# Initialize virtual heartbeat simulation
-
-simulator = HeartbeatSimulator(
-    fps=fps,
-    heartbeat_interval=0.5
-)
-
-
-# Inject two communication failures
-
-simulator.add_failure(
-    light_id="SL2",
-    start_time=2.0,
-    end_time=5.0
-)
-
-simulator.add_failure(
-    light_id="SR1",
-    start_time=3.0,
-    end_time=7.0
-)
-
-
-communication_monitor = CommunicationMonitor(
-
-    fps=fps,
-
-    heartbeat_interval=0.5,
-
-    timeout=1.5,
-
-    recovery_heartbeats=2
-)
-
-
 # Initialize combined fault manager
 
 manager = CombinedFaultManager(
@@ -130,8 +93,6 @@ brightness_events = []
 
 flickering_events = []
 
-communication_events = []
-
 snapshots = {}
 
 preview_results = []
@@ -139,10 +100,6 @@ preview_results = []
 max_active_faults = 0
 
 max_faulty_lights = 0
-
-dual_fault_frames = 0
-
-independent_recovery_verified = False
 
 unexpected_fault_frames = 0
 
@@ -174,8 +131,6 @@ writer.writerow([
 
     "Visual_Status",
 
-    "Communication_Status",
-
     "Severity",
 
     "Active_Faults",
@@ -189,8 +144,6 @@ writer.writerow([
     "Brightness_Reduction",
 
     "Flickering_Frequency",
-
-    "Seconds_Since_Heartbeat"
 ])
 
 
@@ -203,13 +156,6 @@ print("Video:", VIDEO_PATH)
 print("FPS:", fps)
 
 print("Visual fault: SL2 flickering")
-
-print("SL2 communication interruption: 2s to 5s")
-
-print("SR1 communication interruption: 3s to 7s")
-
-print("Communication source: SIMULATED IOT HEARTBEAT")
-
 
 try:
 
@@ -274,31 +220,6 @@ try:
         )
 
 
-        # Generate virtual heartbeat signals
-
-        heartbeat_result = simulator.generate(
-            frame_number
-        )
-
-
-        # Detect communication failure
-
-        communication_result = (
-            communication_monitor.update(
-
-                frame_number=frame_number,
-
-                received_heartbeats=heartbeat_result[
-                    "received_heartbeats"
-                ]
-            )
-        )
-
-        communication_events.extend(
-            communication_result["new_events"]
-        )
-
-
         # Combine all detection results
 
         combined_result = manager.update(
@@ -308,8 +229,6 @@ try:
             brightness_result=brightness_result,
 
             flickering_result=flickering_result,
-
-            communication_result=communication_result,
 
             frame_number=frame_number
         )
@@ -338,48 +257,9 @@ try:
         )
 
 
-        # Check SL2 simultaneous faults
-
-        sl2 = combined_result["streetlights"]["SL2"]
-
-        if set(sl2["active_faults"]) == {
-
-            "FLICKERING",
-
-            "COMMUNICATION FAILURE"
-        }:
-
-            dual_fault_frames += 1
-
-
-        # Verify independent recovery
-
-        if (
-
-            sl2["visual_status"] == "FLICKERING"
-
-            and sl2["communication_status"]
-            == "CONNECTED"
-
-            and frame_number >= round(5.5 * fps)
-        ):
-
-            independent_recovery_verified = True
-
-
         # Check unexpected faults
 
-        allowed_faults = {
-
-            "SL2": {
-                "FLICKERING",
-                "COMMUNICATION FAILURE"
-            },
-
-            "SR1": {
-                "COMMUNICATION FAILURE"
-            }
-        }
+        allowed_faults = {"SL2": {"FLICKERING"}}
 
 
         # Save individual streetlight measurements
@@ -391,11 +271,6 @@ try:
             ][light_id]
 
             visual_details = light["visual_details"]
-
-            communication_details = light[
-                "communication_details"
-            ]
-
 
             if not set(
                 light["active_faults"]
@@ -417,8 +292,6 @@ try:
 
                 light["visual_status"],
 
-                light["communication_status"],
-
                 light["severity"],
 
                 " | ".join(light["active_faults"]),
@@ -433,9 +306,6 @@ try:
 
                 visual_details["flickering_frequency_hz"],
 
-                communication_details[
-                    "seconds_since_heartbeat"
-                ]
             ])
 
 
@@ -460,8 +330,6 @@ try:
                     f"{light_id} | "
 
                     f"{light['visual_status']} | "
-
-                    f"{light['communication_status']} | "
 
                     f"{light['severity']}"
                 )
@@ -616,24 +484,6 @@ try:
                 2
             )
 
-            cv2.putText(
-
-                preview,
-
-                "Communication: simulated IoT signals",
-
-                (15, preview.shape[0] - 20),
-
-                cv2.FONT_HERSHEY_SIMPLEX,
-
-                0.45,
-
-                (255, 255, 255),
-
-                1
-            )
-
-
             preview_path = OUTPUT_DIR / (
 
                 f"EVENT_{event['event_id']}_"
@@ -682,42 +532,10 @@ expected_events = [
 
     (
         "SL2",
-        "COMMUNICATION",
-        "FAULT",
-        "COMMUNICATION FAILURE",
-        72
-    ),
-
-    (
-        "SL2",
         "VISUAL",
         "FAULT",
         "FLICKERING",
         85
-    ),
-
-    (
-        "SR1",
-        "COMMUNICATION",
-        "FAULT",
-        "COMMUNICATION FAILURE",
-        96
-    ),
-
-    (
-        "SL2",
-        "COMMUNICATION",
-        "RECOVERY",
-        "CONNECTED",
-        132
-    ),
-
-    (
-        "SR1",
-        "COMMUNICATION",
-        "RECOVERY",
-        "CONNECTED",
-        180
     ),
 
     (
@@ -766,9 +584,6 @@ recovery_events = [
 ]
 
 
-statistics = simulator.get_statistics()
-
-
 # Final validation checks
 
 checks = {
@@ -788,34 +603,24 @@ checks = {
         actual_events == expected_events,
 
 
-    "Exactly three fault events":
+    "Exactly one fault event":
 
-        len(fault_events) == 3,
-
-
-    "Exactly three recovery events":
-
-        len(recovery_events) == 3,
+        len(fault_events) == 1,
 
 
-    "SL2 simultaneous faults preserved":
+    "Exactly one recovery event":
 
-        dual_fault_frames == 47,
-
-
-    "Maximum three active faults":
-
-        max_active_faults == 3,
+        len(recovery_events) == 1,
 
 
-    "Maximum two faulty streetlights":
+    "Maximum one active fault":
 
-        max_faulty_lights == 2,
+        max_active_faults == 1,
 
 
-    "Independent communication recovery":
+    "Maximum one faulty streetlight":
 
-        independent_recovery_verified,
+        max_faulty_lights == 1,
 
 
     "No unexpected streetlight faults":
@@ -833,31 +638,6 @@ checks = {
         len(flickering_events) == 2,
 
 
-    "Correct communication event count":
-
-        len(communication_events) == 4,
-
-
-    "Correct received heartbeat count":
-
-        statistics["total_sent"] == 106,
-
-
-    "Correct missing heartbeat count":
-
-        statistics["total_missed"] == 14,
-
-
-    "Correct SL2 missing heartbeat count":
-
-        statistics["missed_heartbeats"]["SL2"] == 6,
-
-
-    "Correct SR1 missing heartbeat count":
-
-        statistics["missed_heartbeats"]["SR1"] == 8,
-
-
     "All six streetlights healthy at end":
 
         final_result["summary"]["healthy_count"] == 6,
@@ -872,14 +652,12 @@ checks = {
 
     "All active event records cleared":
 
-        not manager.active_visual_faults
-
-        and not manager.active_communication_faults,
+        not manager.active_visual_faults,
 
 
-    "All six event previews saved":
+    "Both event previews saved":
 
-        len(preview_results) == 6
+        len(preview_results) == 2
 
         and all(preview_results),
 
@@ -969,12 +747,6 @@ print("Maximum active faults:", max_active_faults)
 
 print("Maximum faulty lights:", max_faulty_lights)
 
-print("SL2 dual fault frames:", dual_fault_frames)
-
-print("Total received heartbeats:", statistics["total_sent"])
-
-print("Total missing heartbeats:", statistics["total_missed"])
-
 print("Total fault events:", len(fault_events))
 
 print("Total recovery events:", len(recovery_events))
@@ -1004,16 +776,9 @@ report = {
 
     "total_frames": frame_number,
 
-    "communication_source":
-        "SIMULATED IOT HEARTBEAT",
-
-    "heartbeat_statistics": statistics,
-
     "max_active_faults": max_active_faults,
 
     "max_faulty_lights": max_faulty_lights,
-
-    "dual_fault_frames": dual_fault_frames,
 
     "unexpected_fault_frames":
         unexpected_fault_frames,
@@ -1027,8 +792,6 @@ report = {
     "brightness_events": brightness_events,
 
     "flickering_events": flickering_events,
-
-    "communication_events": communication_events,
 
     "snapshots": snapshots,
 

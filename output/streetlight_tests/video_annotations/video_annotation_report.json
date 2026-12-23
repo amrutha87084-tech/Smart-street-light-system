@@ -1,6 +1,6 @@
 {
-    "total_checks": 53,
-    "passed_checks": 53,
+    "total_checks": 44,
+    "passed_checks": 44,
     "failed_checks": 0,
     "final_result": "PASS",
     "checks": [
@@ -86,42 +86,6 @@
         },
         {
             "check": "Preview saved: 05_flickering_high_phase.jpg",
-            "passed": true
-        },
-        {
-            "check": "Communication failure uses critical colour",
-            "passed": true
-        },
-        {
-            "check": "Communication failure does not force light OFF",
-            "passed": true
-        },
-        {
-            "check": "Valid communication failure annotation",
-            "passed": true
-        },
-        {
-            "check": "Preview saved: 06_communication_failure.jpg",
-            "passed": true
-        },
-        {
-            "check": "SL2 retains both active fault names",
-            "passed": true
-        },
-        {
-            "check": "Critical colour takes priority",
-            "passed": true
-        },
-        {
-            "check": "Three faults across two streetlights",
-            "passed": true
-        },
-        {
-            "check": "Valid simultaneous fault annotation",
-            "passed": true
-        },
-        {
-            "check": "Preview saved: 07_simultaneous_faults.jpg",
             "passed": true
         },
         {

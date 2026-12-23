@@ -16,14 +16,6 @@ from detection.flickering_detection import (
     FlickeringDetector
 )
 
-from detection.communication_monitor import (
-    CommunicationMonitor
-)
-
-from automation.heartbeat_simulation import (
-    HeartbeatSimulator
-)
-
 from detection.combined_fault_manager import (
     CombinedFaultManager
 )
@@ -80,7 +72,6 @@ class StreetlightPipeline:
         self,
         video_path,
         is_day=False,
-        communication_failures=None,
         manual_calibration_path=None
     ):
 
@@ -96,18 +87,12 @@ class StreetlightPipeline:
         self.daytime_detector = None
         self.total_daytime_measurements = 0
 
-        self.communication_failures = list(
-            communication_failures or []
-        )
-
         self.calibration = None
         self.monitor = None
 
         self.brightness_detector = None
         self.flickering_detector = None
 
-        self.communication_monitor = None
-        self.heartbeat_simulator = None
         self.combined_manager = None
 
         self.current_scene_id = None
@@ -293,30 +278,6 @@ class StreetlightPipeline:
             fps=self.fps
         )
 
-        # Initialize independent communication monitoring
-
-        self.communication_monitor = CommunicationMonitor(
-            fps=self.fps,
-            heartbeat_interval=0.5,
-            timeout=1.5,
-            recovery_heartbeats=2
-        )
-
-        self.heartbeat_simulator = HeartbeatSimulator(
-            fps=self.fps,
-            heartbeat_interval=0.5
-        )
-
-        # Configure simulated communication failures
-
-        for failure in self.communication_failures:
-
-            self.heartbeat_simulator.add_failure(
-                light_id=failure["light_id"],
-                start_time=failure["start_time"],
-                end_time=failure["end_time"]
-            )
-
         # Initialize combined fault management
 
         self.combined_manager = PipelineFaultManager(
@@ -361,56 +322,6 @@ class StreetlightPipeline:
 
             "calibration": self.calibration
         }
-
-
-    # CONFIGURE COMMUNICATION FAILURE
-
-    def add_communication_failure(
-        self,
-        light_id,
-        start_time,
-        end_time
-    ):
-
-        if light_id not in self.LIGHT_IDS:
-
-            raise ValueError(
-                f"Invalid streetlight ID: {light_id}"
-            )
-
-        if start_time < 0 or end_time <= start_time:
-
-            raise ValueError(
-                "Invalid communication failure interval."
-            )
-
-        if (
-            self.initialized
-            and start_time < self.processed_frames / self.fps
-        ):
-
-            raise ValueError(
-                "Failure must start at an unprocessed time."
-            )
-
-        failure = {
-
-            "light_id": light_id,
-
-            "start_time": start_time,
-
-            "end_time": end_time
-        }
-
-        self.communication_failures.append(failure)
-
-        if self.heartbeat_simulator is not None:
-
-            self.heartbeat_simulator.add_failure(
-                light_id=light_id,
-                start_time=start_time,
-                end_time=end_time
-            )
 
 
     # HANDLE CAMERA SCENE CHANGES
@@ -463,8 +374,7 @@ class StreetlightPipeline:
 
             self.monitor = None
 
-            # Reset visual monitoring only.
-            # Communication monitoring continues.
+            # Reset visual monitoring.
 
             self.brightness_detector.reset()
 
@@ -662,10 +572,6 @@ class StreetlightPipeline:
 
             "flickering_result": None,
 
-            "heartbeat_result": None,
-
-            "communication_result": None,
-
             "combined_result": None,
 
             "streetlights": {},
@@ -687,25 +593,6 @@ class StreetlightPipeline:
             result["light_positions"] = (
                 self.current_scene["lights"]
             )
-
-
-        # COMMUNICATION MONITORING
-        # Runs independently on every frame.
-
-        heartbeat = self.heartbeat_simulator.generate(
-            frame_number
-        )
-
-        communication = self.communication_monitor.update(
-            frame_number=frame_number,
-            received_heartbeats=heartbeat[
-                "received_heartbeats"
-            ]
-        )
-
-        result["heartbeat_result"] = heartbeat
-
-        result["communication_result"] = communication
 
 
         # VISUAL FAULT MONITORING
@@ -889,7 +776,7 @@ class StreetlightPipeline:
                 )
 
 
-        # COMBINE ALL FOUR FAULT TYPES
+        # COMBINE VISUAL FAULT RESULTS
 
         self.combined_manager.visual_override = (
             visual_override
@@ -902,8 +789,6 @@ class StreetlightPipeline:
             brightness_result=brightness,
 
             flickering_result=flickering,
-
-            communication_result=communication,
 
             frame_number=frame_number,
             daytime_result=daytime_result
@@ -1009,15 +894,6 @@ class StreetlightPipeline:
 
     def get_summary(self):
 
-        heartbeat_statistics = (
-
-            self.heartbeat_simulator.get_statistics()
-
-            if self.heartbeat_simulator is not None
-
-            else {}
-        )
-
         fault_records = self.get_fault_records()
 
         return {
@@ -1078,22 +954,12 @@ class StreetlightPipeline:
                 else {}
             ),
 
-            "heartbeat_statistics":
-                heartbeat_statistics,
-
             "total_fault_events":
                 len(fault_records),
 
             "visual_fault_events": sum(
 
                 event["category"] == "VISUAL"
-
-                for event in fault_records
-            ),
-
-            "communication_fault_events": sum(
-
-                event["category"] == "COMMUNICATION"
 
                 for event in fault_records
             ),
